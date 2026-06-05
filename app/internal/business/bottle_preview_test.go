@@ -29,8 +29,8 @@ var _ = Describe("PreviewBottle", func() {
 		return res.Maturity, nil
 	}
 
-	// withApogee : business doté du seul moteur d'apogée (table embarquée). Suffit
-	// aux chemins manuel/override qui n'interrogent pas le catalogue.
+	// withApogee : business doté du moteur d'apogée réduit à son socle de types.
+	// Suffit aux chemins manuel/override qui n'interrogent pas le catalogue.
 	withApogee := func() *business {
 		return &business{Options: Options{Apogee: apogee.New(apogee.Options{})}}
 	}
@@ -52,7 +52,10 @@ var _ = Describe("PreviewBottle", func() {
 		}
 		Expect(st.SeedWines(context.Background(), []*datasetv1.Wine{wine})).To(Succeed())
 
-		b := &business{Options: Options{Store: st, Apogee: apogee.New(apogee.Options{})}}
+		// La table d'apogée est distribuée par le dataset ; on fournit ici la règle
+		// d'appellation Margaux (8..20 ans, late_bell) que le moteur résout en prod.
+		margauxRule := apogee.Rule{KeyLevel: "appellation", Key: "margaux", DrinkFrom: 8, DrinkTo: 20, Profile: "late_bell", Confidence: "HIGH"}
+		b := &business{Options: Options{Store: st, Apogee: apogee.New(apogee.Options{Rules: []apogee.Rule{margauxRule}})}}
 		m, err := preview(b, &bottlev1.PreviewBottleRequest{
 			Wine:    &bottlev1.PreviewBottleRequest_WineId{WineId: "wine-margaux"},
 			Vintage: 2015,
