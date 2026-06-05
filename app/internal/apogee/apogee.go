@@ -58,6 +58,8 @@ type Bottle struct {
 	Grape          string // slug, ex. pinot_noir (optionnel)
 	Region         string // slug, ex. bourgogne (optionnel)
 	Appellation    string // slug, ex. gevrey_chambertin (optionnel)
+	Cru            string // slug de niveau hiérarchique dérivé, ex. bourgogne_grand_cru_rouge (optionnel)
+	Style          string // slug de raffinement de style, ex. champagne_millesime (optionnel)
 	Override       *Override
 	VintageQuality *float64 // modulateur optionnel (1.1 = grand millésime)
 }
@@ -150,8 +152,16 @@ func (t *Table) lookup(level, k string) (rule, bool) {
 // candidateKeys : clés candidates, du + spécifique au + générique (Annexe A).
 func candidateKeys(b Bottle) [][2]string {
 	var keys [][2]string
+	// Style : raffinement prioritaire (ex. champagne millésimé) sur l'appellation générique.
+	if b.Style != "" {
+		keys = append(keys, [2]string{"style", b.Style})
+	}
 	if b.Appellation != "" {
 		keys = append(keys, [2]string{"appellation", b.Appellation})
+	}
+	// Cru : repli de niveau hiérarchique quand l'appellation précise n'est pas dans la table.
+	if b.Cru != "" {
+		keys = append(keys, [2]string{"cru", b.Cru})
 	}
 	if b.Region != "" && b.Grape != "" {
 		keys = append(keys, [2]string{"region+grape", b.Region + "+" + b.Grape})

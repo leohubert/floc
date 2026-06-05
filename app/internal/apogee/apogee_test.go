@@ -18,6 +18,8 @@ var _ = Describe("Maturity", func() {
 		// d'appellation testée — les autres entrées retombent sur le socle.
 		tbl = New(Options{Rules: []Rule{
 			{KeyLevel: "appellation", Key: "margaux", DrinkFrom: 8, DrinkTo: 20, Profile: "late_bell", Confidence: "HIGH"},
+			{KeyLevel: "style", Key: "champagne_millesime", DrinkFrom: 6, DrinkTo: 25, Profile: "late_bell", Confidence: "INFERRED"},
+			{KeyLevel: "cru", Key: "bourgogne_grand_cru_rouge", DrinkFrom: 6, DrinkTo: 20, Profile: "late_bell", Confidence: "HIGH"},
 		}})
 	})
 
@@ -63,6 +65,32 @@ var _ = Describe("Maturity", func() {
 		Entry("doux", "doux"),
 		Entry("orange", "orange"),
 	)
+
+	It("résout un champagne millésimé sur le style de garde (corrige le bug 2006)", func() {
+		// Un champagne portant une année EST un vin de garde ; le style prioritaire
+		// l'éloigne de la fenêtre courte du champagne générique (NV-biaisé, 2-8 ans).
+		r := tbl.Maturity(Bottle{Vintage: 2006, WineTypeKey: "petillant", Style: "champagne_millesime"}, today)
+		Expect(r.Window.Source).To(Equal("reference:style"))
+		Expect(r.Window.DrinkFrom).To(Equal(6))
+		Expect(r.Window.DrinkTo).To(Equal(25))
+		Expect(r.Window.Profile).To(Equal("late_bell"))
+		Expect(r.Status).To(Equal(StatusDrinkNow))
+		Expect(r.Status).ToNot(Equal(StatusPastPeak)) // avant : un 2006 ressortait "sur le déclin"
+	})
+
+	It("retombe sur le niveau de cru quand l'appellation précise est absente", func() {
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Cru: "bourgogne_grand_cru_rouge"}, today)
+		Expect(r.Window.Source).To(Equal("reference:cru"))
+		Expect(r.Window.DrinkFrom).To(Equal(6))
+		Expect(r.Window.DrinkTo).To(Equal(20))
+	})
+
+	It("donne la priorité à l'appellation précise sur le cru", func() {
+		// Une appellation listée (margaux) prime sur la clé de cru, plus générique.
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Appellation: "margaux", Cru: "bourgogne_grand_cru_rouge"}, today)
+		Expect(r.Window.Source).To(Equal("reference:appellation"))
+		Expect(r.Window.DrinkTo).To(Equal(20))
+	})
 
 	Context("quand l'utilisateur fixe un override", func() {
 		It("prend la fenêtre de l'override avec la confiance maximale", func() {

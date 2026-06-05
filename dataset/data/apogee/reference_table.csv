@@ -189,3 +189,9 @@ type,orange,1,8,standard_bell,WSET : tannins de maceration = conservateur ; styl
 type,petillant,1,4,early_bell,Non-vintage sparkling general guidance (CIVC Champagne); drink young to a few years,LOW
 type,rose,0,2,fast_aging,Rose is an early-drinking style; CIVP Provence rose general consumption guidance,LOW
 type,rouge,2,8,standard_bell,Generic structured red default; CellarTracker drink-window heuristics for everyday reds,LOW
+style,champagne_millesime,6,25,late_bell,Derive (INFERRED) : Laurent-Perrier (millesime 5-10 ans+ apres degorgement) + Doinel (blanc de blancs 15-20 ans en cave) + elevage legal min 3 ans ; converti depuis le millesime. laurent-perrier.com + doinelchampagne.com,INFERRED
+cru,bourgogne_grand_cru_rouge,6,20,late_bell,BIVB (maturite 6-10 ans) et burgundywine.com (20 ans+) ; bourgogne-wines.com + burgundywine.com/blog/aging-burgundy-wine,HIGH
+cru,bourgogne_grand_cru_blanc,15,20,late_bell,burgundywine.com : grand cru blanc 15-20 ans (blog/aging-burgundy-wine),MEDIUM
+cru,bourgogne_premier_cru_rouge,7,15,standard_bell,burgundywine.com : premier cru 8-15 ans (blog/aging-burgundy-wine),HIGH
+cru,bourgogne_premier_cru_blanc,5,10,standard_bell,burgundywine.com : Village et Premier Cru blanc 5-10 ans (blog/aging-burgundy-wine),MEDIUM
+cru,alsace_grand_cru,3,15,twin_peak,"CIVA Grands Crus : meilleurs 5-10, Riesling GC 10-15+ (repris de l'appellation pour lieux-dits nommes)",HIGH

@@ -714,6 +714,8 @@ const (
 	ApogeeKeyLevel_APOGEE_KEY_LEVEL_GRAPE        ApogeeKeyLevel = 2
 	ApogeeKeyLevel_APOGEE_KEY_LEVEL_REGION_GRAPE ApogeeKeyLevel = 3
 	ApogeeKeyLevel_APOGEE_KEY_LEVEL_APPELLATION  ApogeeKeyLevel = 4
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_CRU          ApogeeKeyLevel = 5 // niveau hiérarchique dérivé du nom (Bourgogne/Alsace : grand cru, 1er cru, village, régional)
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_STYLE        ApogeeKeyLevel = 6 // raffinement de style (ex. champagne millésimé) prioritaire sur l'appellation générique
 )
 
 // Enum value maps for ApogeeKeyLevel.
@@ -724,6 +726,8 @@ var (
 		2: "APOGEE_KEY_LEVEL_GRAPE",
 		3: "APOGEE_KEY_LEVEL_REGION_GRAPE",
 		4: "APOGEE_KEY_LEVEL_APPELLATION",
+		5: "APOGEE_KEY_LEVEL_CRU",
+		6: "APOGEE_KEY_LEVEL_STYLE",
 	}
 	ApogeeKeyLevel_value = map[string]int32{
 		"APOGEE_KEY_LEVEL_UNSPECIFIED":  0,
@@ -731,6 +735,8 @@ var (
 		"APOGEE_KEY_LEVEL_GRAPE":        2,
 		"APOGEE_KEY_LEVEL_REGION_GRAPE": 3,
 		"APOGEE_KEY_LEVEL_APPELLATION":  4,
+		"APOGEE_KEY_LEVEL_CRU":          5,
+		"APOGEE_KEY_LEVEL_STYLE":        6,
 	}
 )
 
@@ -1848,13 +1854,15 @@ const file_floc_std_v1_std_proto_rawDesc = "" +
 	"\x19APOGEE_PROFILE_EARLY_BELL\x10\x02\x12 \n" +
 	"\x1cAPOGEE_PROFILE_STANDARD_BELL\x10\x03\x12\x1c\n" +
 	"\x18APOGEE_PROFILE_LATE_BELL\x10\x04\x12\x1c\n" +
-	"\x18APOGEE_PROFILE_TWIN_PEAK\x10\x05*\xae\x01\n" +
+	"\x18APOGEE_PROFILE_TWIN_PEAK\x10\x05*\xe4\x01\n" +
 	"\x0eApogeeKeyLevel\x12 \n" +
 	"\x1cAPOGEE_KEY_LEVEL_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15APOGEE_KEY_LEVEL_TYPE\x10\x01\x12\x1a\n" +
 	"\x16APOGEE_KEY_LEVEL_GRAPE\x10\x02\x12!\n" +
 	"\x1dAPOGEE_KEY_LEVEL_REGION_GRAPE\x10\x03\x12 \n" +
-	"\x1cAPOGEE_KEY_LEVEL_APPELLATION\x10\x04*\xc1\x01\n" +
+	"\x1cAPOGEE_KEY_LEVEL_APPELLATION\x10\x04\x12\x18\n" +
+	"\x14APOGEE_KEY_LEVEL_CRU\x10\x05\x12\x1a\n" +
+	"\x16APOGEE_KEY_LEVEL_STYLE\x10\x06*\xc1\x01\n" +
 	"\x14ApogeeReferencePoint\x12&\n" +
 	"\"APOGEE_REFERENCE_POINT_UNSPECIFIED\x10\x00\x12(\n" +
 	"$APOGEE_REFERENCE_POINT_SINCE_VINTAGE\x10\x01\x12(\n" +

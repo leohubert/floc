@@ -25,6 +25,8 @@ var apogeeKeyLevel = map[string]stdv1.ApogeeKeyLevel{
 	"grape":        stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_GRAPE,
 	"region+grape": stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_REGION_GRAPE,
 	"appellation":  stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_APPELLATION,
+	"cru":          stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_CRU,
+	"style":        stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_STYLE,
 }
 
 var apogeeConfidence = map[string]stdv1.Confidence{

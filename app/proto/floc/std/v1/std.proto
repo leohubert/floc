@@ -147,6 +147,8 @@ enum ApogeeKeyLevel {
   APOGEE_KEY_LEVEL_GRAPE = 2;
   APOGEE_KEY_LEVEL_REGION_GRAPE = 3;
   APOGEE_KEY_LEVEL_APPELLATION = 4;
+  APOGEE_KEY_LEVEL_CRU = 5;    // niveau hiérarchique dérivé du nom (Bourgogne/Alsace : grand cru, 1er cru, village, régional)
+  APOGEE_KEY_LEVEL_STYLE = 6;  // raffinement de style (ex. champagne millésimé) prioritaire sur l'appellation générique
 }
 
 // Origine du compte d'âge d'une fenêtre de garde. UNSPECIFIED = depuis le millésime

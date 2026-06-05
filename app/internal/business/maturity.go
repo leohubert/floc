@@ -57,6 +57,9 @@ func toApogeeBottle(b *bottlev1.CellarBottle) apogee.Bottle {
 	} else {
 		ab.WineTypeKey = "rouge"
 	}
+	// Raffinements (volet 2a) : style prioritaire (champagne millésimé) + niveau de cru dérivé du nom.
+	ab.Style = deriveStyle(ab, b.Vintage)
+	ab.Cru = deriveCru(ab)
 	if b.Override != nil && b.Override.Window != nil &&
 		b.Override.Window.DrinkFromYear != nil && b.Override.Window.DrinkToYear != nil {
 		// Override exprimé en années absolues → années depuis le millésime.
@@ -106,6 +109,53 @@ func slug(s string) string {
 		}
 	}
 	return strings.Trim(b.String(), "_")
+}
+
+// deriveStyle : raffinement de style prioritaire sur l'appellation générique. Aujourd'hui,
+// un champagne portant un millésime (une année sur l'étiquette = un FAIT, pas une cotation)
+// est un vin de garde, distinct du brut sans année. On ne pose le style que pour le
+// champagne générique : les sous-styles (blanc de blancs / rosé / prestige) sont déjà des
+// appellations précises et ne doivent pas être écrasés. NV (sans millésime) : différé.
+func deriveStyle(ab apogee.Bottle, vintage int32) string {
+	if vintage <= 0 || ab.WineTypeKey != "petillant" {
+		return ""
+	}
+	if ab.Region != "champagne" && !strings.HasPrefix(ab.Appellation, "champagne") {
+		return ""
+	}
+	switch ab.Appellation {
+	case "", "champagne":
+		return "champagne_millesime"
+	default:
+		return "" // sous-style déjà couvert par une appellation précise
+	}
+}
+
+// deriveCru : niveau hiérarchique dérivé du libellé d'appellation, pour les régions où
+// le rang figure dans le nom (Bourgogne, Alsace). Sert de repli quand l'appellation
+// précise n'est pas dans la table. Best-effort : ne renvoie une clé que sur signal
+// explicite (« grand cru » / « premier cru »), sinon "" (la cascade habituelle s'applique).
+func deriveCru(ab apogee.Bottle) string {
+	app := ab.Appellation
+	if ab.Region == "alsace" || strings.HasPrefix(app, "alsace") {
+		if strings.Contains(app, "grand_cru") {
+			return "alsace_grand_cru"
+		}
+		return ""
+	}
+	if ab.Region == "bourgogne" {
+		colour := "rouge"
+		if ab.WineTypeKey == "blanc_sec" {
+			colour = "blanc"
+		}
+		switch {
+		case strings.Contains(app, "grand_cru"):
+			return "bourgogne_grand_cru_" + colour
+		case strings.Contains(app, "premier_cru"), strings.Contains(app, "1er_cru"):
+			return "bourgogne_premier_cru_" + colour
+		}
+	}
+	return ""
 }
 
 func toMaturityStatus(s apogee.Status) stdv1.MaturityStatus {
