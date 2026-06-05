@@ -143,3 +143,90 @@ func LoadApogeeRules(path string) (*datasetv1.ApogeeTable, error) {
 	})
 	return &datasetv1.ApogeeTable{Rules: rules}, nil
 }
+
+var apogeeTier = map[string]stdv1.VintageQualityTier{
+	"EXCEPTIONAL": stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_EXCEPTIONAL,
+	"EXCELLENT":   stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_EXCELLENT,
+	"GOOD":        stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_GOOD,
+	"AVERAGE":     stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_AVERAGE,
+	"WEAK":        stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_WEAK,
+}
+
+// LoadVintageRatings lit le CSV de cotations qualitatives de millésime (colonnes
+// region_key, vintage, tier, source, confidence) et le mappe en VintageRating.
+// Fail loud sur donnée invalide ; tri stable (region_key, vintage) → dump déterministe.
+// Fichier absent ou vide → aucune cotation (le moteur reste neutre).
+func LoadVintageRatings(path string) ([]*datasetv1.VintageRating, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	rows, err := csv.NewReader(strings.NewReader(string(raw))).ReadAll()
+	if err != nil {
+		return nil, err
+	}
+	if len(rows) < 2 {
+		return nil, nil
+	}
+	col := map[string]int{}
+	for i, h := range rows[0] {
+		col[strings.TrimSpace(strings.TrimPrefix(h, "\ufeff"))] = i
+	}
+	for _, n := range []string{"region_key", "vintage", "tier", "source", "confidence"} {
+		if _, ok := col[n]; !ok {
+			return nil, fmt.Errorf("vintages: colonne manquante %q", n)
+		}
+	}
+	get := func(row []string, name string) string {
+		i := col[name]
+		if i >= len(row) {
+			return ""
+		}
+		return strings.TrimSpace(row[i])
+	}
+	seen := map[string]bool{}
+	var out []*datasetv1.VintageRating
+	for i, row := range rows[1:] {
+		ln := i + 2
+		region := get(row, "region_key")
+		if region == "" {
+			return nil, fmt.Errorf("vintages L%d: region_key vide", ln)
+		}
+		vintage, errV := strconv.Atoi(get(row, "vintage"))
+		if errV != nil {
+			return nil, fmt.Errorf("vintages L%d: vintage non entier %q", ln, get(row, "vintage"))
+		}
+		dedup := region + "\x00" + strconv.Itoa(vintage)
+		if seen[dedup] {
+			return nil, fmt.Errorf("vintages L%d: doublon %s/%d", ln, region, vintage)
+		}
+		seen[dedup] = true
+		tier, ok := apogeeTier[get(row, "tier")]
+		if !ok {
+			return nil, fmt.Errorf("vintages L%d: tier inconnu %q", ln, get(row, "tier"))
+		}
+		conf, ok := apogeeConfidence[get(row, "confidence")]
+		if !ok {
+			return nil, fmt.Errorf("vintages L%d: confiance inconnue %q", ln, get(row, "confidence"))
+		}
+		note := get(row, "source")
+		if note == "" {
+			return nil, fmt.Errorf("vintages L%d: source (provenance) vide", ln)
+		}
+		p := prov(stdv1.SourceCode_SOURCE_CODE_MANUAL, "", conf, stdv1.ProvenanceMethod_PROVENANCE_METHOD_MANUAL_ENTRY)
+		p.Note = note
+		out = append(out, &datasetv1.VintageRating{
+			RegionKey: region, Vintage: int32(vintage), Tier: tier, Provenance: p,
+		})
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if out[i].RegionKey != out[j].RegionKey {
+			return out[i].RegionKey < out[j].RegionKey
+		}
+		return out[i].Vintage < out[j].Vintage
+	})
+	return out, nil
+}

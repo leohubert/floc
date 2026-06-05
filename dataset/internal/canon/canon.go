@@ -189,9 +189,10 @@ type Result struct {
 
 // Config : entrées du pipeline. LWINxlsx vide ou absent → LWIN ignoré.
 type Config struct {
-	LWINxlsx  string
-	ApogeeCSV string // CSV de curation des fenêtres de garde (vide = ignoré)
-	Client    *Client
+	LWINxlsx    string
+	ApogeeCSV   string // CSV de curation des fenêtres de garde (vide = ignoré)
+	VintagesCSV string // CSV de cotations qualitatives de millésime (vide = ignoré)
+	Client      *Client
 }
 
 func srcMan(s stdv1.SourceCode, ver string, lic stdv1.LicenseCode, attr string, maintained bool) *datasetv1.SourceManifest {
@@ -272,10 +273,17 @@ func Build(cfg Config) (*Result, error) {
 		if err != nil {
 			return nil, fmt.Errorf("apogee: %w", err) // asset local → fatal
 		}
+		if cfg.VintagesCSV != "" {
+			ratings, err := LoadVintageRatings(cfg.VintagesCSV)
+			if err != nil {
+				return nil, fmt.Errorf("apogee vintages: %w", err) // asset local → fatal
+			}
+			tbl.VintageRatings = ratings
+		}
 		res.Apogee = tbl
 		sources = append(sources, srcMan(stdv1.SourceCode_SOURCE_CODE_MANUAL,
-			"Table d'apogée curée (fenêtres de garde, sources citées par règle)",
-			stdv1.LicenseCode_LICENSE_CODE_OTHER, "Curation Floc — chaque règle cite sa source", true))
+			"Table d'apogée curée (fenêtres de garde + cotations de millésime, sources citées)",
+			stdv1.LicenseCode_LICENSE_CODE_OTHER, "Curation Floc — chaque règle/cotation cite sa source", true))
 	}
 
 	// Tri stable par id → déterminisme du dump (§11.2 étape 6).

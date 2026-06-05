@@ -161,6 +161,19 @@ enum ApogeeReferencePoint {
   APOGEE_REFERENCE_POINT_AFTER_DISGORGEMENT = 3;
 }
 
+// Niveau qualitatif d'un millésime pour une région (modulateur d'apogée du volet 2b).
+// Paliers (plutôt qu'un score brut) : plus robustes entre sources hétérogènes (Porto
+// déclaré, classifications officielles espagnoles, vintage charts). Le moteur les mappe
+// vers un facteur d'étirement de fenêtre BORNÉ (garde-fou : l'effet ne peut pas exploser).
+enum VintageQualityTier {
+  VINTAGE_QUALITY_TIER_UNSPECIFIED = 0;
+  VINTAGE_QUALITY_TIER_EXCEPTIONAL = 1;  // millésime de garde exceptionnel
+  VINTAGE_QUALITY_TIER_EXCELLENT = 2;
+  VINTAGE_QUALITY_TIER_GOOD = 3;         // ~neutre
+  VINTAGE_QUALITY_TIER_AVERAGE = 4;
+  VINTAGE_QUALITY_TIER_WEAK = 5;         // à boire plus tôt
+}
+
 // ─────────────────────────────────────────────────────────────────────────
 // Messages réutilisables (partagés)
 // ─────────────────────────────────────────────────────────────────────────

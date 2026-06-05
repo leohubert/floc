@@ -822,6 +822,68 @@ func (ApogeeReferencePoint) EnumDescriptor() ([]byte, []int) {
 	return file_floc_std_v1_std_proto_rawDescGZIP(), []int{12}
 }
 
+// Niveau qualitatif d'un millésime pour une région (modulateur d'apogée du volet 2b).
+// Paliers (plutôt qu'un score brut) : plus robustes entre sources hétérogènes (Porto
+// déclaré, classifications officielles espagnoles, vintage charts). Le moteur les mappe
+// vers un facteur d'étirement de fenêtre BORNÉ (garde-fou : l'effet ne peut pas exploser).
+type VintageQualityTier int32
+
+const (
+	VintageQualityTier_VINTAGE_QUALITY_TIER_UNSPECIFIED VintageQualityTier = 0
+	VintageQualityTier_VINTAGE_QUALITY_TIER_EXCEPTIONAL VintageQualityTier = 1 // millésime de garde exceptionnel
+	VintageQualityTier_VINTAGE_QUALITY_TIER_EXCELLENT   VintageQualityTier = 2
+	VintageQualityTier_VINTAGE_QUALITY_TIER_GOOD        VintageQualityTier = 3 // ~neutre
+	VintageQualityTier_VINTAGE_QUALITY_TIER_AVERAGE     VintageQualityTier = 4
+	VintageQualityTier_VINTAGE_QUALITY_TIER_WEAK        VintageQualityTier = 5 // à boire plus tôt
+)
+
+// Enum value maps for VintageQualityTier.
+var (
+	VintageQualityTier_name = map[int32]string{
+		0: "VINTAGE_QUALITY_TIER_UNSPECIFIED",
+		1: "VINTAGE_QUALITY_TIER_EXCEPTIONAL",
+		2: "VINTAGE_QUALITY_TIER_EXCELLENT",
+		3: "VINTAGE_QUALITY_TIER_GOOD",
+		4: "VINTAGE_QUALITY_TIER_AVERAGE",
+		5: "VINTAGE_QUALITY_TIER_WEAK",
+	}
+	VintageQualityTier_value = map[string]int32{
+		"VINTAGE_QUALITY_TIER_UNSPECIFIED": 0,
+		"VINTAGE_QUALITY_TIER_EXCEPTIONAL": 1,
+		"VINTAGE_QUALITY_TIER_EXCELLENT":   2,
+		"VINTAGE_QUALITY_TIER_GOOD":        3,
+		"VINTAGE_QUALITY_TIER_AVERAGE":     4,
+		"VINTAGE_QUALITY_TIER_WEAK":        5,
+	}
+)
+
+func (x VintageQualityTier) Enum() *VintageQualityTier {
+	p := new(VintageQualityTier)
+	*p = x
+	return p
+}
+
+func (x VintageQualityTier) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (VintageQualityTier) Descriptor() protoreflect.EnumDescriptor {
+	return file_floc_std_v1_std_proto_enumTypes[13].Descriptor()
+}
+
+func (VintageQualityTier) Type() protoreflect.EnumType {
+	return &file_floc_std_v1_std_proto_enumTypes[13]
+}
+
+func (x VintageQualityTier) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use VintageQualityTier.Descriptor instead.
+func (VintageQualityTier) EnumDescriptor() ([]byte, []int) {
+	return file_floc_std_v1_std_proto_rawDescGZIP(), []int{13}
+}
+
 // Provenance d'une donnée à enjeu. Principe : "pas de chiffre inventé".
 type Provenance struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1867,7 +1929,14 @@ const file_floc_std_v1_std_proto_rawDesc = "" +
 	"\"APOGEE_REFERENCE_POINT_UNSPECIFIED\x10\x00\x12(\n" +
 	"$APOGEE_REFERENCE_POINT_SINCE_VINTAGE\x10\x01\x12(\n" +
 	"$APOGEE_REFERENCE_POINT_AFTER_RELEASE\x10\x02\x12-\n" +
-	")APOGEE_REFERENCE_POINT_AFTER_DISGORGEMENT\x10\x03B,Z*github.com/floc/floc/gen/floc/std/v1;stdv1b\x06proto3"
+	")APOGEE_REFERENCE_POINT_AFTER_DISGORGEMENT\x10\x03*\xe4\x01\n" +
+	"\x12VintageQualityTier\x12$\n" +
+	" VINTAGE_QUALITY_TIER_UNSPECIFIED\x10\x00\x12$\n" +
+	" VINTAGE_QUALITY_TIER_EXCEPTIONAL\x10\x01\x12\"\n" +
+	"\x1eVINTAGE_QUALITY_TIER_EXCELLENT\x10\x02\x12\x1d\n" +
+	"\x19VINTAGE_QUALITY_TIER_GOOD\x10\x03\x12 \n" +
+	"\x1cVINTAGE_QUALITY_TIER_AVERAGE\x10\x04\x12\x1d\n" +
+	"\x19VINTAGE_QUALITY_TIER_WEAK\x10\x05B,Z*github.com/floc/floc/gen/floc/std/v1;stdv1b\x06proto3"
 
 var (
 	file_floc_std_v1_std_proto_rawDescOnce sync.Once
@@ -1881,7 +1950,7 @@ func file_floc_std_v1_std_proto_rawDescGZIP() []byte {
 	return file_floc_std_v1_std_proto_rawDescData
 }
 
-var file_floc_std_v1_std_proto_enumTypes = make([]protoimpl.EnumInfo, 13)
+var file_floc_std_v1_std_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
 var file_floc_std_v1_std_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_floc_std_v1_std_proto_goTypes = []any{
 	(SourceCode)(0),               // 0: floc.std.v1.SourceCode
@@ -1897,42 +1966,43 @@ var file_floc_std_v1_std_proto_goTypes = []any{
 	(ApogeeProfile)(0),            // 10: floc.std.v1.ApogeeProfile
 	(ApogeeKeyLevel)(0),           // 11: floc.std.v1.ApogeeKeyLevel
 	(ApogeeReferencePoint)(0),     // 12: floc.std.v1.ApogeeReferencePoint
-	(*Provenance)(nil),            // 13: floc.std.v1.Provenance
-	(*Alias)(nil),                 // 14: floc.std.v1.Alias
-	(*Term)(nil),                  // 15: floc.std.v1.Term
-	(*ExternalId)(nil),            // 16: floc.std.v1.ExternalId
-	(*Classification)(nil),        // 17: floc.std.v1.Classification
-	(*Grape)(nil),                 // 18: floc.std.v1.Grape
-	(*Appellation)(nil),           // 19: floc.std.v1.Appellation
-	(*MediaRef)(nil),              // 20: floc.std.v1.MediaRef
-	(*VintageQuality)(nil),        // 21: floc.std.v1.VintageQuality
-	(*DrinkWindow)(nil),           // 22: floc.std.v1.DrinkWindow
-	(*AgingWindow)(nil),           // 23: floc.std.v1.AgingWindow
-	(*LabelFields)(nil),           // 24: floc.std.v1.LabelFields
-	nil,                           // 25: floc.std.v1.Term.LabelsI18nEntry
-	(*timestamppb.Timestamp)(nil), // 26: google.protobuf.Timestamp
+	(VintageQualityTier)(0),       // 13: floc.std.v1.VintageQualityTier
+	(*Provenance)(nil),            // 14: floc.std.v1.Provenance
+	(*Alias)(nil),                 // 15: floc.std.v1.Alias
+	(*Term)(nil),                  // 16: floc.std.v1.Term
+	(*ExternalId)(nil),            // 17: floc.std.v1.ExternalId
+	(*Classification)(nil),        // 18: floc.std.v1.Classification
+	(*Grape)(nil),                 // 19: floc.std.v1.Grape
+	(*Appellation)(nil),           // 20: floc.std.v1.Appellation
+	(*MediaRef)(nil),              // 21: floc.std.v1.MediaRef
+	(*VintageQuality)(nil),        // 22: floc.std.v1.VintageQuality
+	(*DrinkWindow)(nil),           // 23: floc.std.v1.DrinkWindow
+	(*AgingWindow)(nil),           // 24: floc.std.v1.AgingWindow
+	(*LabelFields)(nil),           // 25: floc.std.v1.LabelFields
+	nil,                           // 26: floc.std.v1.Term.LabelsI18nEntry
+	(*timestamppb.Timestamp)(nil), // 27: google.protobuf.Timestamp
 }
 var file_floc_std_v1_std_proto_depIdxs = []int32{
 	0,  // 0: floc.std.v1.Provenance.source:type_name -> floc.std.v1.SourceCode
-	26, // 1: floc.std.v1.Provenance.retrieved_at:type_name -> google.protobuf.Timestamp
+	27, // 1: floc.std.v1.Provenance.retrieved_at:type_name -> google.protobuf.Timestamp
 	3,  // 2: floc.std.v1.Provenance.confidence:type_name -> floc.std.v1.Confidence
 	4,  // 3: floc.std.v1.Provenance.method:type_name -> floc.std.v1.ProvenanceMethod
-	13, // 4: floc.std.v1.Alias.provenance:type_name -> floc.std.v1.Provenance
-	14, // 5: floc.std.v1.Term.aliases:type_name -> floc.std.v1.Alias
-	25, // 6: floc.std.v1.Term.labels_i18n:type_name -> floc.std.v1.Term.LabelsI18nEntry
-	13, // 7: floc.std.v1.Term.provenance:type_name -> floc.std.v1.Provenance
+	14, // 4: floc.std.v1.Alias.provenance:type_name -> floc.std.v1.Provenance
+	15, // 5: floc.std.v1.Term.aliases:type_name -> floc.std.v1.Alias
+	26, // 6: floc.std.v1.Term.labels_i18n:type_name -> floc.std.v1.Term.LabelsI18nEntry
+	14, // 7: floc.std.v1.Term.provenance:type_name -> floc.std.v1.Provenance
 	0,  // 8: floc.std.v1.ExternalId.source:type_name -> floc.std.v1.SourceCode
-	13, // 9: floc.std.v1.Classification.provenance:type_name -> floc.std.v1.Provenance
-	15, // 10: floc.std.v1.Grape.name:type_name -> floc.std.v1.Term
-	13, // 11: floc.std.v1.Grape.provenance:type_name -> floc.std.v1.Provenance
-	15, // 12: floc.std.v1.Appellation.name:type_name -> floc.std.v1.Term
-	13, // 13: floc.std.v1.Appellation.provenance:type_name -> floc.std.v1.Provenance
+	14, // 9: floc.std.v1.Classification.provenance:type_name -> floc.std.v1.Provenance
+	16, // 10: floc.std.v1.Grape.name:type_name -> floc.std.v1.Term
+	14, // 11: floc.std.v1.Grape.provenance:type_name -> floc.std.v1.Provenance
+	16, // 12: floc.std.v1.Appellation.name:type_name -> floc.std.v1.Term
+	14, // 13: floc.std.v1.Appellation.provenance:type_name -> floc.std.v1.Provenance
 	5,  // 14: floc.std.v1.MediaRef.kind:type_name -> floc.std.v1.MediaKind
 	6,  // 15: floc.std.v1.MediaRef.license:type_name -> floc.std.v1.LicenseCode
-	13, // 16: floc.std.v1.MediaRef.provenance:type_name -> floc.std.v1.Provenance
-	13, // 17: floc.std.v1.VintageQuality.provenance:type_name -> floc.std.v1.Provenance
-	22, // 18: floc.std.v1.AgingWindow.window:type_name -> floc.std.v1.DrinkWindow
-	13, // 19: floc.std.v1.AgingWindow.provenance:type_name -> floc.std.v1.Provenance
+	14, // 16: floc.std.v1.MediaRef.provenance:type_name -> floc.std.v1.Provenance
+	14, // 17: floc.std.v1.VintageQuality.provenance:type_name -> floc.std.v1.Provenance
+	23, // 18: floc.std.v1.AgingWindow.window:type_name -> floc.std.v1.DrinkWindow
+	14, // 19: floc.std.v1.AgingWindow.provenance:type_name -> floc.std.v1.Provenance
 	2,  // 20: floc.std.v1.LabelFields.color:type_name -> floc.std.v1.WineColor
 	1,  // 21: floc.std.v1.LabelFields.wine_type:type_name -> floc.std.v1.WineType
 	22, // [22:22] is the sub-list for method output_type
@@ -1955,7 +2025,7 @@ func file_floc_std_v1_std_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_floc_std_v1_std_proto_rawDesc), len(file_floc_std_v1_std_proto_rawDesc)),
-			NumEnums:      13,
+			NumEnums:      14,
 			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,

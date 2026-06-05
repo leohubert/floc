@@ -62,3 +62,25 @@ func TestLoadApogeeRulesAbsent(t *testing.T) {
 		t.Fatalf("attendu nil, obtenu %d règles", len(rules))
 	}
 }
+
+func TestLoadVintageRatings(t *testing.T) {
+	dir := t.TempDir()
+	writeApogeeDump(t, dir, &datasetv1.ApogeeTable{VintageRatings: []*datasetv1.VintageRating{{
+		RegionKey:  "rioja",
+		Vintage:    2005,
+		Tier:       stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_EXCEPTIONAL,
+		Provenance: &stdv1.Provenance{Confidence: stdv1.Confidence_CONFIDENCE_OFFICIAL},
+	}}})
+
+	ratings, err := LoadVintageRatings(dir)
+	if err != nil {
+		t.Fatalf("LoadVintageRatings: %v", err)
+	}
+	if len(ratings) != 1 {
+		t.Fatalf("attendu 1 cotation, obtenu %d", len(ratings))
+	}
+	r := ratings[0]
+	if r.RegionKey != "rioja" || r.Vintage != 2005 || r.Tier != "EXCEPTIONAL" {
+		t.Fatalf("mapping incorrect: %+v", r)
+	}
+}

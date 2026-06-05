@@ -88,8 +88,11 @@ type Result struct {
 	Window      Window
 }
 
-// Table indexe les règles par (keyLevel, key).
-type Table struct{ index map[string]rule }
+// Table indexe les règles par (keyLevel, key) et les cotations de millésime par région.
+type Table struct {
+	index         map[string]rule
+	vintageFactor map[string]map[int]float64 // region_key → vintage → facteur d'étirement borné
+}
 
 func key(level, k string) string { return level + "\x00" + k }
 
@@ -104,11 +107,38 @@ type Rule struct {
 	Confidence string // "OFFICIAL" | "HIGH" | "MEDIUM" | "LOW" | "INFERRED"
 }
 
+// VintageRating : cotation qualitative d'un millésime pour une région (volet 2b).
+// Image applicative de floc.dataset.v1.VintageRating, découplée du proto.
+type VintageRating struct {
+	RegionKey string
+	Vintage   int
+	Tier      string // "EXCEPTIONAL" | "EXCELLENT" | "GOOD" | "AVERAGE" | "WEAK"
+}
+
+// tierFactor : facteur d'étirement de la fenêtre par palier de millésime, BORNÉ par
+// construction (garde-fou : [0.80, 1.25]) — un grand millésime allonge la garde sans la
+// faire exploser ; un millésime faible la raccourcit. Palier inconnu/GOOD → 1.0 (neutre).
+func tierFactor(tier string) float64 {
+	switch tier {
+	case "EXCEPTIONAL":
+		return 1.25
+	case "EXCELLENT":
+		return 1.15
+	case "AVERAGE":
+		return 0.90
+	case "WEAK":
+		return 0.80
+	default:
+		return 1.0
+	}
+}
+
 // Options : configuration du moteur. Rules = table distribuée (dataset). Le socle
 // des 6 types (baseTypeRules) est toujours ajouté pour garantir « 0 UNKNOWN » même
 // sans dump ; les Rules fournies le recouvrent pour les mêmes clés.
 type Options struct {
-	Rules []Rule
+	Rules          []Rule
+	VintageRatings []VintageRating
 }
 
 // baseTypeRules : socle minimal des 6 types, en dur (filet « 0 UNKNOWN »). Mêmes
@@ -141,7 +171,14 @@ func New(opts Options) *Table {
 	for _, r := range opts.Rules {
 		put(r)
 	}
-	return &Table{index: idx}
+	vf := make(map[string]map[int]float64, len(opts.VintageRatings))
+	for _, vr := range opts.VintageRatings {
+		if vf[vr.RegionKey] == nil {
+			vf[vr.RegionKey] = map[int]float64{}
+		}
+		vf[vr.RegionKey][vr.Vintage] = tierFactor(vr.Tier)
+	}
+	return &Table{index: idx, vintageFactor: vf}
 }
 
 func (t *Table) lookup(level, k string) (rule, bool) {
@@ -190,12 +227,22 @@ func defaultProfile(b Bottle) string {
 	}
 }
 
-// applyVintageQuality étire (grand millésime) ou rétrécit la fenêtre ; pivot = drinkFrom.
-func applyVintageQuality(from, to int, b Bottle) (int, int) {
-	if b.VintageQuality == nil {
+// stretchWindow étire (grand millésime) ou rétrécit (faible) la fenêtre ; pivot = drinkFrom.
+// Priorité : override déclaratif (b.VintageQuality) ; sinon cotation de millésime de la
+// matrice (région + année, volet 2b) ; sinon neutre. L'effet de la matrice est borné (tierFactor).
+func (t *Table) stretchWindow(from, to int, b Bottle) (int, int) {
+	factor := 1.0
+	if b.VintageQuality != nil {
+		factor = *b.VintageQuality
+	} else if byYear, ok := t.vintageFactor[b.Region]; ok {
+		if f, ok := byYear[b.Vintage]; ok {
+			factor = f
+		}
+	}
+	if factor == 1.0 {
 		return from, to
 	}
-	span := float64(to-from) * (*b.VintageQuality)
+	span := float64(to-from) * factor
 	return from, from + int(math.Round(span))
 }
 
@@ -218,7 +265,7 @@ func (t *Table) resolveWindow(b Bottle) Window {
 	// 3. Table de référence, du + spécifique au + générique.
 	for _, kv := range candidateKeys(b) {
 		if r, ok := t.lookup(kv[0], kv[1]); ok {
-			from, to := applyVintageQuality(r.drinkFrom, r.drinkTo, b)
+			from, to := t.stretchWindow(r.drinkFrom, r.drinkTo, b)
 			return Window{
 				DrinkFrom: from, DrinkTo: to, Profile: r.profile,
 				Source: "reference:" + r.keyLevel, Confidence: r.confidence, Resolved: true,

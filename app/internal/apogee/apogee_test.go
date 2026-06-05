@@ -92,6 +92,27 @@ var _ = Describe("Maturity", func() {
 		Expect(r.Window.DrinkTo).To(Equal(20))
 	})
 
+	It("étire la fenêtre selon la cotation de millésime, de façon bornée", func() {
+		// Un grand millésime (EXCEPTIONAL → +25 %) allonge la garde sans exploser.
+		t2 := New(Options{
+			Rules:          []Rule{{KeyLevel: "appellation", Key: "rioja_reserva", DrinkFrom: 5, DrinkTo: 15, Profile: "late_bell", Confidence: "HIGH"}},
+			VintageRatings: []VintageRating{{RegionKey: "rioja", Vintage: 2005, Tier: "EXCEPTIONAL"}},
+		})
+		r := t2.Maturity(Bottle{Vintage: 2005, WineTypeKey: "rouge", Region: "rioja", Appellation: "rioja_reserva"}, today)
+		Expect(r.Window.DrinkFrom).To(Equal(5)) // pivot inchangé
+		Expect(r.Window.DrinkTo).To(Equal(18))  // 5 + round(10 * 1.25) = 18
+	})
+
+	It("ne module pas une région/année sans cotation (neutre)", func() {
+		t2 := New(Options{
+			Rules:          []Rule{{KeyLevel: "appellation", Key: "rioja_reserva", DrinkFrom: 5, DrinkTo: 15, Profile: "late_bell", Confidence: "HIGH"}},
+			VintageRatings: []VintageRating{{RegionKey: "rioja", Vintage: 2005, Tier: "EXCEPTIONAL"}},
+		})
+		r := t2.Maturity(Bottle{Vintage: 2002, WineTypeKey: "rouge", Region: "rioja", Appellation: "rioja_reserva"}, today)
+		Expect(r.Window.DrinkFrom).To(Equal(5))
+		Expect(r.Window.DrinkTo).To(Equal(15)) // 2002 non coté → fenêtre inchangée
+	})
+
 	Context("quand l'utilisateur fixe un override", func() {
 		It("prend la fenêtre de l'override avec la confiance maximale", func() {
 			from, to := int32(2020), int32(2040)

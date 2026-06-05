@@ -88,10 +88,11 @@ func Bootstrap(cmdName string, run func(ctx context.Context, env Env, services S
 	})
 
 	apogeeRules := apperr.Must(seed.LoadApogeeRules(cfg.DumpDir))
+	vintageRatings := apperr.Must(seed.LoadVintageRatings(cfg.DumpDir))
 
 	bsn := business.NewBusiness(business.Options{
 		Store:   st,
-		Apogee:  apogee.New(apogee.Options{Rules: apogeeRules}),
+		Apogee:  apogee.New(apogee.Options{Rules: apogeeRules, VintageRatings: vintageRatings}),
 		Photos:  photos,
 		OFF:     offClient,
 		Notify:  notify.New(),

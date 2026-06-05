@@ -24,6 +24,7 @@ func Build(args []string) {
 	refresh := fs.Bool("refresh", false, "re-télécharge tout (ignore le cache) → données à jour")
 	out := fs.String("out", "out", "répertoire de sortie du dump")
 	apogee := fs.String("apogee", "data/apogee/reference_table.csv", "CSV de curation des fenêtres de garde (ignoré si absent)")
+	vintages := fs.String("vintages", "data/apogee/vintages.csv", "CSV de cotations de millésime (ignoré si absent)")
 	_ = fs.Parse(args)
 
 	if _, err := os.Stat(*lwin); err != nil {
@@ -36,11 +37,17 @@ func Build(args []string) {
 		*apogee = ""
 	}
 
+	if _, err := os.Stat(*vintages); err != nil {
+		log.Printf("cotations de millésime absentes (%s) — ignorées (aucune modulation)", *vintages)
+		*vintages = ""
+	}
+
 	bsn := business.NewBusiness(business.Options{
-		Client:    canon.NewClient(canon.ClientOptions{CacheDir: *cache, Refresh: *refresh}),
-		LWINxlsx:  *lwin,
-		ApogeeCSV: *apogee,
-		OutDir:    *out,
+		Client:      canon.NewClient(canon.ClientOptions{CacheDir: *cache, Refresh: *refresh}),
+		LWINxlsx:    *lwin,
+		ApogeeCSV:   *apogee,
+		VintagesCSV: *vintages,
+		OutDir:      *out,
 	})
 
 	report, err := bsn.Build(context.Background())
@@ -54,7 +61,7 @@ func Build(args []string) {
 	fmt.Printf("  wines.pb.gz    : %d o  (%d vins)\n", report.WinesSize, len(res.Wines))
 	fmt.Printf("  vintages.pb.gz : %d o  (%d millésimes)\n", report.VintageSize, len(res.Vintages))
 	if report.ApogeeSize > 0 {
-		fmt.Printf("  apogee.pb.gz   : %d o  (%d règles)\n", report.ApogeeSize, len(res.Apogee.Rules))
+		fmt.Printf("  apogee.pb.gz   : %d o  (%d règles, %d cotations millésime)\n", report.ApogeeSize, len(res.Apogee.Rules), len(res.Apogee.VintageRatings))
 	}
 	if res.INAOAppellations > 0 {
 		fmt.Printf("INAO    : %d appellations → %d vins enrichis d'une appellation officielle\n", res.INAOAppellations, res.Enriched)

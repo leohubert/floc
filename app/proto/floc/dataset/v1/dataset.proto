@@ -135,7 +135,18 @@ message ApogeeRule {
   floc.std.v1.Provenance provenance = 6;
 }
 
+// Cotation qualitative d'un millésime pour une région (volet 2b). Module la fenêtre
+// de garde (un grand millésime se garde plus longtemps), de façon BORNÉE côté moteur.
+// Donnée factuelle/curée, provenance OBLIGATOIRE (« rien d'inventé »).
+message VintageRating {
+  string region_key = 1;                       // slug de région, doit matcher la région du vin (ex. "porto")
+  int32 vintage = 2;                           // millésime (année absolue)
+  floc.std.v1.VintageQualityTier tier = 3;
+  floc.std.v1.Provenance provenance = 4;
+}
+
 // Table d'apogée distribuée (tout-en-un ; petit jeu chargé en mémoire par l'app).
 message ApogeeTable {
   repeated ApogeeRule rules = 1;
+  repeated VintageRating vintage_ratings = 2;  // modulateurs qualité-millésime (volet 2b ; épars)
 }

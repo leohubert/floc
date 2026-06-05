@@ -24,7 +24,7 @@ type BuildReport struct {
 // Build récupère les sources EN DIRECT (cachées), produit le dump canonique
 // (manifest/wines/vintages, length-delimited gzippé) dans OutDir.
 func (b *business) Build(_ context.Context) (*BuildReport, error) {
-	res, err := canon.Build(canon.Config{LWINxlsx: b.LWINxlsx, ApogeeCSV: b.ApogeeCSV, Client: b.Client})
+	res, err := canon.Build(canon.Config{LWINxlsx: b.LWINxlsx, ApogeeCSV: b.ApogeeCSV, VintagesCSV: b.VintagesCSV, Client: b.Client})
 	if err != nil {
 		return nil, err
 	}

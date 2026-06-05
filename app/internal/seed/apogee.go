@@ -61,3 +61,36 @@ func LoadApogeeRules(dir string) ([]apogee.Rule, error) {
 	}
 	return out, nil
 }
+
+var apogeeTierLabel = map[stdv1.VintageQualityTier]string{
+	stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_EXCEPTIONAL: "EXCEPTIONAL",
+	stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_EXCELLENT:   "EXCELLENT",
+	stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_GOOD:        "GOOD",
+	stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_AVERAGE:     "AVERAGE",
+	stdv1.VintageQualityTier_VINTAGE_QUALITY_TIER_WEAK:        "WEAK",
+}
+
+// LoadVintageRatings décode les cotations de millésime de apogee.pb.gz (volet 2b).
+// Absence du fichier → (nil, nil) : aucune modulation (le moteur reste neutre).
+func LoadVintageRatings(dir string) ([]apogee.VintageRating, error) {
+	path := filepath.Join(dir, "apogee.pb.gz")
+	if _, err := os.Stat(path); err != nil {
+		if os.IsNotExist(err) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	var table datasetv1.ApogeeTable
+	if err := readOne(path, &table); err != nil {
+		return nil, err
+	}
+	out := make([]apogee.VintageRating, 0, len(table.VintageRatings))
+	for _, vr := range table.VintageRatings {
+		out = append(out, apogee.VintageRating{
+			RegionKey: vr.RegionKey,
+			Vintage:   int(vr.Vintage),
+			Tier:      apogeeTierLabel[vr.Tier],
+		})
+	}
+	return out, nil
+}
