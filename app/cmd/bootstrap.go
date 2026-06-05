@@ -87,9 +87,11 @@ func Bootstrap(cmdName string, run func(ctx context.Context, env Env, services S
 		UserAgent: "Floc/" + cfg.Version + " (self-hosted wine cellar)",
 	})
 
+	apogeeRules := apperr.Must(seed.LoadApogeeRules(cfg.DumpDir))
+
 	bsn := business.NewBusiness(business.Options{
 		Store:   st,
-		Apogee:  apogee.New(apogee.Options{}),
+		Apogee:  apogee.New(apogee.Options{Rules: apogeeRules}),
 		Photos:  photos,
 		OFF:     offClient,
 		Notify:  notify.New(),
