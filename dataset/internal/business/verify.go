@@ -20,9 +20,9 @@ import (
 // VerifyReport : synthèse de la vérification du dump (couverture + invariants).
 // Failures non vide ⇒ Verify renvoie aussi une erreur (fail loud).
 type VerifyReport struct {
-	Manifest     *datasetv1.DatasetManifest
-	WineCount    int
-	VintageCount int
+	Manifest        *datasetv1.DatasetManifest
+	WineCount       int
+	VintageCount    int
 	GrapePct        float64
 	GeoPct          float64
 	MediaPct        float64
@@ -129,7 +129,7 @@ func (b *business) Verify(_ context.Context, dir string) (*VerifyReport, error) 
 		return 100 * float64(n) / float64(len(wines))
 	}
 	report := &VerifyReport{
-		Manifest:     &manifest,
+		Manifest:        &manifest,
 		WineCount:       len(wines),
 		VintageCount:    len(vintages),
 		GrapePct:        pct(withGrape),

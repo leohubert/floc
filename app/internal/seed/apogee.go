@@ -37,7 +37,10 @@ var apogeeConfidenceLabel = map[stdv1.Confidence]string{
 func LoadApogeeRules(dir string) ([]apogee.Rule, error) {
 	path := filepath.Join(dir, "apogee.pb.gz")
 	if _, err := os.Stat(path); err != nil {
-		return nil, nil
+		if os.IsNotExist(err) {
+			return nil, nil // pas de table dans le dump → le moteur utilise son socle
+		}
+		return nil, err
 	}
 	var table datasetv1.ApogeeTable
 	if err := readOne(path, &table); err != nil {

@@ -11,10 +11,10 @@ import (
 
 // Options : dépendances de la couche business.
 type Options struct {
-	Client   *canon.Client // client HTTP caché (canon.NewClient)
-	LWINxlsx  string // fichier LWIN .xlsx (vide = ignoré)
-	ApogeeCSV string // CSV de curation des fenêtres de garde (vide = ignoré)
-	OutDir    string // répertoire de sortie du dump
+	Client    *canon.Client // client HTTP caché (canon.NewClient)
+	LWINxlsx  string        // fichier LWIN .xlsx (vide = ignoré)
+	ApogeeCSV string        // CSV de curation des fenêtres de garde (vide = ignoré)
+	OutDir    string        // répertoire de sortie du dump
 }
 
 // Business : contrat unique du pipeline dataset.

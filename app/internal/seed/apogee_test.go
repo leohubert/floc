@@ -18,7 +18,7 @@ func writeApogeeDump(t *testing.T, dir string, table *datasetv1.ApogeeTable) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer f.Close()
+	defer f.Close() //nolint:errcheck
 	gz := gzip.NewWriter(f)
 	if _, err := protodelim.MarshalTo(gz, table); err != nil {
 		t.Fatal(err)

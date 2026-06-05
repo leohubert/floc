@@ -4,20 +4,22 @@ import (
 	"os"
 	"path/filepath"
 
+	stdv1 "github.com/floc/floc/gen/floc/std/v1"
+
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
-
-	stdv1 "github.com/floc/floc/gen/floc/std/v1"
 )
 
 // En-tête + un socle 'type' complet (6 types) : prérequis de validité.
-const apogeeHeader = "key_level,key,drink_from,drink_to,profile,source,confidence\n"
-const apogeeBaseCSV = "type,rouge,2,8,standard_bell,Ref rouge,LOW\n" +
-	"type,blanc_sec,1,5,early_bell,Ref blanc,LOW\n" +
-	"type,rose,0,2,fast_aging,Ref rose,LOW\n" +
-	"type,petillant,1,4,early_bell,Ref petillant,LOW\n" +
-	"type,doux,3,15,late_bell,Ref doux,LOW\n" +
-	"type,orange,1,8,standard_bell,Ref orange,MEDIUM\n"
+const (
+	apogeeHeader  = "key_level,key,drink_from,drink_to,profile,source,confidence\n"
+	apogeeBaseCSV = "type,rouge,2,8,standard_bell,Ref rouge,LOW\n" +
+		"type,blanc_sec,1,5,early_bell,Ref blanc,LOW\n" +
+		"type,rose,0,2,fast_aging,Ref rose,LOW\n" +
+		"type,petillant,1,4,early_bell,Ref petillant,LOW\n" +
+		"type,doux,3,15,late_bell,Ref doux,LOW\n" +
+		"type,orange,1,8,standard_bell,Ref orange,MEDIUM\n"
+)
 
 func writeCSV(content string) string {
 	dir := GinkgoT().TempDir()
