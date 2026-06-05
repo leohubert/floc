@@ -22,6 +22,7 @@ type Options struct {
 type Business interface {
 	Build(ctx context.Context) (*BuildReport, error)
 	Verify(ctx context.Context, dir string) (*VerifyReport, error)
+	Coverage(ctx context.Context, dir string) (*CoverageReport, error)
 }
 
 type business struct {
