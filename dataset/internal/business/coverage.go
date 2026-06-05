@@ -8,7 +8,6 @@ import (
 	"unicode"
 
 	"golang.org/x/text/unicode/norm"
-
 	"google.golang.org/protobuf/proto"
 
 	datasetv1 "github.com/floc/floc/gen/floc/dataset/v1"
@@ -96,7 +95,12 @@ func (b *business) Coverage(_ context.Context, dir string) (*CoverageReport, err
 		if len(w.Grapes) > 0 {
 			grape = covSlug(termDisplay(w.Grapes[0].Name))
 		}
+		name := termDisplay(w.Name)
 		style := deriveStyleCov(typeKey, region, app, !w.IsNonVintage)
+		// Pétillant naturel : signal sur le nom (parité app), prioritaire sur le champagne.
+		if typeKey == "petillant" && isPetNatName(name) {
+			style = "petnat"
+		}
 		cru := deriveCruCov(region, app, typeKey)
 
 		// Cascade : style > appellation > cru > region+grape > grape > type (parité moteur).
@@ -147,7 +151,7 @@ func (b *business) Coverage(_ context.Context, dir string) (*CoverageReport, err
 		if w.GetIsBiodynamic() {
 			rep.BiodynamicCount++
 		}
-		if isPetNat(w) {
+		if isPetNatName(name) {
 			rep.PetNatCount++
 			rep.PetNatByLevel[level]++
 		}
@@ -164,11 +168,11 @@ func (b *business) Coverage(_ context.Context, dir string) (*CoverageReport, err
 	return rep, nil
 }
 
-// isPetNat : heuristique d'identification d'un pétillant naturel (méthode ancestrale).
-// Signal sur le style libre ou le nom — best-effort (les sources ne taguent pas le PetNat).
-func isPetNat(w *datasetv1.Wine) bool {
-	hay := strings.ToLower(w.Style + " " + termDisplay(w.Name))
-	hay = covFold(hay)
+// isPetNatName : pétillant naturel (méthode ancestrale) détecté sur le NOM seul.
+// Nom seul (et non le champ style) pour rester iso à app/internal/business.isPetNat :
+// l'app ne reçoit que le nom (WineRefSummary), donc le diagnostic doit en faire autant.
+func isPetNatName(name string) bool {
+	hay := covFold(strings.ToLower(name))
 	return strings.Contains(hay, "pet nat") || strings.Contains(hay, "pet-nat") ||
 		strings.Contains(hay, "petnat") || strings.Contains(hay, "petillant naturel") ||
 		strings.Contains(hay, "methode ancestrale") || strings.Contains(hay, "ancestral")
@@ -212,7 +216,7 @@ func wineTypeKey(t stdv1.WineType, c stdv1.WineColor) string {
 	case stdv1.WineType_WINE_TYPE_SWEET, stdv1.WineType_WINE_TYPE_FORTIFIED:
 		return "doux"
 	}
-	switch c { //nolint:exhaustive // défaut → rouge
+	switch c {
 	case stdv1.WineColor_WINE_COLOR_RED:
 		return "rouge"
 	case stdv1.WineColor_WINE_COLOR_ROSE:

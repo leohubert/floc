@@ -14,15 +14,19 @@ import (
 // générique (bug du 2006), et un cru non listé nommément perd son potentiel de garde.
 var _ = Describe("dérivation des clés d'apogée (volet 2a)", func() {
 	DescribeTable("deriveStyle",
-		func(typeKey, region, appellation string, vintage int32, expected string) {
+		func(typeKey, region, appellation, displayName string, vintage int32, expected string) {
 			ab := apogee.Bottle{WineTypeKey: typeKey, Region: region, Appellation: appellation}
-			Expect(deriveStyle(ab, vintage)).To(Equal(expected))
+			Expect(deriveStyle(ab, vintage, displayName)).To(Equal(expected))
 		},
-		Entry("champagne générique millésimé → style de garde", "petillant", "champagne", "", int32(2006), "champagne_millesime"),
-		Entry("champagne sans millésime (NV) → rien (différé)", "petillant", "champagne", "", int32(0), ""),
-		Entry("sous-style déjà en appellation précise → rien", "petillant", "champagne", "champagne_blanc_de_blancs", int32(2006), ""),
-		Entry("coteaux champenois (tranquille) → rien", "rouge", "champagne", "", int32(2015), ""),
-		Entry("effervescent hors champagne → rien", "petillant", "loire", "cremant", int32(2015), ""),
+		Entry("champagne générique millésimé → style de garde", "petillant", "champagne", "", "", int32(2006), "champagne_millesime"),
+		Entry("champagne sans millésime (NV) → rien (différé)", "petillant", "champagne", "", "", int32(0), ""),
+		Entry("sous-style déjà en appellation précise → rien", "petillant", "champagne", "champagne_blanc_de_blancs", "", int32(2006), ""),
+		Entry("coteaux champenois (tranquille) → rien", "rouge", "champagne", "", "", int32(2015), ""),
+		Entry("effervescent hors champagne → rien", "petillant", "loire", "cremant", "", int32(2015), ""),
+		// PetNat : signal sur le nom d'étiquette, prioritaire et indépendant du millésime.
+		Entry("pétillant naturel (nom) → style petnat", "petillant", "loire", "", "Domaine de la Garrelière Pet-Nat", int32(2022), "petnat"),
+		Entry("méthode ancestrale (nom) → style petnat", "petillant", "savoie", "", "Cuvée Méthode Ancestrale", int32(0), "petnat"),
+		Entry("effervescent sans signal petnat → rien", "petillant", "loire", "", "Vouvray Brut", int32(2020), ""),
 	)
 
 	DescribeTable("deriveCru",

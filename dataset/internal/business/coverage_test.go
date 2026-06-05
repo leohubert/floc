@@ -3,7 +3,6 @@ package business
 import (
 	"testing"
 
-	datasetv1 "github.com/floc/floc/gen/floc/dataset/v1"
 	stdv1 "github.com/floc/floc/gen/floc/std/v1"
 )
 
@@ -83,25 +82,17 @@ func TestDeriveCruCov(t *testing.T) {
 	}
 }
 
-func TestIsPetNat(t *testing.T) {
-	yes := []*datasetv1.Wine{
-		{Style: "Pét-Nat"},
-		{Name: &stdv1.Term{Display: "Pétillant Naturel Rosé"}},
-		{Style: "méthode ancestrale"},
-		{Name: &stdv1.Term{Display: "PetNat 2022"}},
-	}
-	for _, w := range yes {
-		if !isPetNat(w) {
-			t.Errorf("isPetNat devrait être vrai pour %+v", w)
+func TestIsPetNatName(t *testing.T) {
+	yes := []string{"Domaine X Pét-Nat", "Pétillant Naturel Rosé", "Cuvée Méthode Ancestrale", "PetNat 2022"}
+	for _, n := range yes {
+		if !isPetNatName(n) {
+			t.Errorf("isPetNatName devrait être vrai pour %q", n)
 		}
 	}
-	no := []*datasetv1.Wine{
-		{Style: "Brut", Name: &stdv1.Term{Display: "Champagne Grand Cru"}},
-		{Name: &stdv1.Term{Display: "Margaux"}},
-	}
-	for _, w := range no {
-		if isPetNat(w) {
-			t.Errorf("isPetNat devrait être faux pour %+v", w)
+	no := []string{"Champagne Grand Cru Brut", "Margaux", "Vouvray Sec"}
+	for _, n := range no {
+		if isPetNatName(n) {
+			t.Errorf("isPetNatName devrait être faux pour %q", n)
 		}
 	}
 }

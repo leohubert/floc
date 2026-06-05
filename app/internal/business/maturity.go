@@ -57,8 +57,13 @@ func toApogeeBottle(b *bottlev1.CellarBottle) apogee.Bottle {
 	} else {
 		ab.WineTypeKey = "rouge"
 	}
-	// Raffinements (volet 2a) : style prioritaire (champagne millésimé) + niveau de cru dérivé du nom.
-	ab.Style = deriveStyle(ab, b.Vintage)
+	// Raffinements (volet 2a) : style prioritaire (champagne millésimé / pétillant naturel)
+	// + niveau de cru dérivé du nom. La détection PetNat lit le nom d'étiquette.
+	var displayName string
+	if w != nil {
+		displayName = w.DisplayName
+	}
+	ab.Style = deriveStyle(ab, b.Vintage, displayName)
 	ab.Cru = deriveCru(ab)
 	if b.Override != nil && b.Override.Window != nil &&
 		b.Override.Window.DrinkFromYear != nil && b.Override.Window.DrinkToYear != nil {
@@ -116,8 +121,16 @@ func slug(s string) string {
 // est un vin de garde, distinct du brut sans année. On ne pose le style que pour le
 // champagne générique : les sous-styles (blanc de blancs / rosé / prestige) sont déjà des
 // appellations précises et ne doivent pas être écrasés. NV (sans millésime) : différé.
-func deriveStyle(ab apogee.Bottle, vintage int32) string {
-	if vintage <= 0 || ab.WineTypeKey != "petillant" {
+func deriveStyle(ab apogee.Bottle, vintage int32, displayName string) string {
+	if ab.WineTypeKey != "petillant" {
+		return ""
+	}
+	// Pétillant naturel (méthode ancestrale) : un FAIT revendiqué sur l'étiquette. Style de
+	// garde courte, distinct du champagne ; prioritaire sur la logique champagne ci-dessous.
+	if isPetNat(displayName) {
+		return "petnat"
+	}
+	if vintage <= 0 {
 		return ""
 	}
 	if ab.Region != "champagne" && !strings.HasPrefix(ab.Appellation, "champagne") {
@@ -129,6 +142,28 @@ func deriveStyle(ab apogee.Bottle, vintage int32) string {
 	default:
 		return "" // sous-style déjà couvert par une appellation précise
 	}
+}
+
+// isPetNat : pétillant naturel (méthode ancestrale) détecté sur le nom d'étiquette.
+// Doit rester iso à dataset/internal/business.isPetNatName (mêmes motifs, nom seul) :
+// l'app ne voit que le nom (WineRefSummary), pas le champ style du catalogue.
+func isPetNat(displayName string) bool {
+	h := foldLower(displayName)
+	return strings.Contains(h, "pet nat") || strings.Contains(h, "pet-nat") ||
+		strings.Contains(h, "petnat") || strings.Contains(h, "petillant naturel") ||
+		strings.Contains(h, "methode ancestrale") || strings.Contains(h, "ancestral")
+}
+
+// foldLower : minuscule + accents dépliés (sans toucher à la ponctuation), pour le matching.
+func foldLower(s string) string {
+	var b strings.Builder
+	for _, r := range norm.NFD.String(strings.ToLower(s)) {
+		if unicode.Is(unicode.Mn, r) {
+			continue
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
 }
 
 // deriveCru : niveau hiérarchique dérivé du libellé d'appellation, pour les régions où
