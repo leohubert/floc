@@ -45,6 +45,8 @@ var _ = Describe("LoadApogeeRules", func() {
 				Expect(r.GetProvenance()).ToNot(BeNil())
 				Expect(r.GetProvenance().GetConfidence()).To(Equal(stdv1.Confidence_CONFIDENCE_HIGH))
 				Expect(r.GetProvenance().GetNote()).To(Equal("Bordeaux Top Growth"))
+				Expect(r.GetProvenance().GetSource()).To(Equal(stdv1.SourceCode_SOURCE_CODE_MANUAL))
+				Expect(r.GetProvenance().GetMethod()).To(Equal(stdv1.ProvenanceMethod_PROVENANCE_METHOD_MANUAL_ENTRY))
 			}
 		}
 		Expect(found).To(BeTrue())
@@ -102,5 +104,43 @@ var _ = Describe("LoadApogeeRules", func() {
 		_, err := LoadApogeeRules(p)
 		Expect(err).To(HaveOccurred())
 		Expect(err.Error()).To(ContainSubstring("dupliqu"))
+	})
+
+	It("échoue sur une colonne manquante", func() {
+		p := writeCSV("key_level,key,drink_from,drink_to,profile,confidence\n" +
+			"type,rouge,2,8,standard_bell,LOW\n")
+		_, err := LoadApogeeRules(p)
+		Expect(err).To(HaveOccurred())
+		Expect(err.Error()).To(ContainSubstring("colonne"))
+	})
+
+	It("échoue sur un key_level inconnu", func() {
+		p := writeCSV(apogeeHeader + apogeeBaseCSV +
+			"cuvee,x,1,2,late_bell,Src,LOW\n")
+		_, err := LoadApogeeRules(p)
+		Expect(err).To(HaveOccurred())
+		Expect(err.Error()).To(ContainSubstring("key_level"))
+	})
+
+	It("échoue sur une clé vide", func() {
+		p := writeCSV(apogeeHeader + apogeeBaseCSV +
+			"appellation,,1,2,late_bell,Src,LOW\n")
+		_, err := LoadApogeeRules(p)
+		Expect(err).To(HaveOccurred())
+	})
+
+	It("échoue sur une fenêtre non entière", func() {
+		p := writeCSV(apogeeHeader + apogeeBaseCSV +
+			"appellation,x,huit,vingt,late_bell,Src,LOW\n")
+		_, err := LoadApogeeRules(p)
+		Expect(err).To(HaveOccurred())
+	})
+
+	It("échoue sur une confiance inconnue", func() {
+		p := writeCSV(apogeeHeader + apogeeBaseCSV +
+			"appellation,x,1,2,late_bell,Src,SUPER\n")
+		_, err := LoadApogeeRules(p)
+		Expect(err).To(HaveOccurred())
+		Expect(err.Error()).To(ContainSubstring("confiance"))
 	})
 })
