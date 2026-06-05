@@ -180,6 +180,7 @@ type Result struct {
 	Manifest          *datasetv1.DatasetManifest
 	Wines             []*datasetv1.Wine
 	Vintages          []*datasetv1.WineVintage
+	Apogee            *datasetv1.ApogeeTable
 	INAOAppellations  int
 	Enriched          int
 	GrapeAppellations int
@@ -188,8 +189,9 @@ type Result struct {
 
 // Config : entrées du pipeline. LWINxlsx vide ou absent → LWIN ignoré.
 type Config struct {
-	LWINxlsx string
-	Client   *Client
+	LWINxlsx  string
+	ApogeeCSV string // CSV de curation des fenêtres de garde (vide = ignoré)
+	Client    *Client
 }
 
 func srcMan(s stdv1.SourceCode, ver string, lic stdv1.LicenseCode, attr string, maintained bool) *datasetv1.SourceManifest {
@@ -265,6 +267,17 @@ func Build(cfg Config) (*Result, error) {
 		}
 	}
 
+	if cfg.ApogeeCSV != "" {
+		tbl, err := LoadApogeeRules(cfg.ApogeeCSV)
+		if err != nil {
+			return nil, fmt.Errorf("apogee: %w", err) // asset local → fatal
+		}
+		res.Apogee = tbl
+		sources = append(sources, srcMan(stdv1.SourceCode_SOURCE_CODE_MANUAL,
+			"Table d'apogée curée (fenêtres de garde, sources citées par règle)",
+			stdv1.LicenseCode_LICENSE_CODE_OTHER, "Curation Floc — chaque règle cite sa source", true))
+	}
+
 	// Tri stable par id → déterminisme du dump (§11.2 étape 6).
 	sort.Slice(res.Wines, func(i, j int) bool { return res.Wines[i].Id < res.Wines[j].Id })
 	sort.Slice(res.Vintages, func(i, j int) bool { return res.Vintages[i].Id < res.Vintages[j].Id })
@@ -272,7 +285,14 @@ func Build(cfg Config) (*Result, error) {
 	res.Manifest = &datasetv1.DatasetManifest{
 		SchemaVersion: "1.0.0", DatasetVersion: "v0", GeneratedAt: timestamppb.New(BuildTime),
 		DefaultLang: "en", WineCount: uint64(len(res.Wines)), VintageCount: uint64(len(res.Vintages)),
-		Sources: sources,
+		Sources: sources, ApogeeRuleCount: uint64(apogeeRuleCount(res.Apogee)),
 	}
 	return res, nil
+}
+
+func apogeeRuleCount(t *datasetv1.ApogeeTable) int {
+	if t == nil {
+		return 0
+	}
+	return len(t.Rules)
 }
