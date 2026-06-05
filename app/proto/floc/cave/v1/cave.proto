@@ -1,0 +1,103 @@
+// Floc — Service applicatif CAVES & visualisation 2D (cf. spec produit §5.1).
+//
+// Les caves et leurs emplacements sont PARTAGÉS au niveau de l'instance (modèle foyer).
+// Réutilise floc.std.v1 pour les énums (WineColor pour le rendu 2D).
+
+syntax = "proto3";
+
+package floc.cave.v1;
+
+import "google/protobuf/timestamp.proto";
+import "floc/std/v1/std.proto";
+
+option go_package = "github.com/floc/floc/gen/floc/cave/v1;cavev1";
+
+// Une cave nommée, partagée par l'instance, avec une grille d'emplacements.
+message Cave {
+  string id = 1;
+  string name = 2;
+  uint32 rows = 3;                          // dimensions de la grille…
+  uint32 columns = 4;                       // …(rows × columns emplacements)
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+// Vue d'un emplacement pour le rendu 2D.
+message SlotView {
+  uint32 row = 1;
+  uint32 column = 2;
+  bool occupied = 3;
+  string bottle_id = 4;                     // si occupé
+  floc.std.v1.WineColor color = 5;          // couleur de rendu (par type de vin)
+  string label = 6;                         // ex. "Producteur — Cuvée millésime"
+}
+
+// Rendu complet d'une cave : grille + emplacements + bouteilles non placées (sac de réception).
+message CaveLayout {
+  Cave cave = 1;
+  repeated SlotView slots = 2;
+  repeated string unplaced_bottle_ids = 3;
+}
+
+service CaveService {
+  rpc CreateCave(CreateCaveRequest) returns (CreateCaveResponse);
+  rpc GetCave(GetCaveRequest) returns (GetCaveResponse);
+  rpc ListCaves(ListCavesRequest) returns (ListCavesResponse);
+  rpc UpdateCave(UpdateCaveRequest) returns (UpdateCaveResponse);     // renommer / redimensionner
+  rpc DeleteCave(DeleteCaveRequest) returns (DeleteCaveResponse);
+  rpc GetCaveLayout(GetCaveLayoutRequest) returns (GetCaveLayoutResponse);
+
+  // Placement d'une bouteille dans la grille (la bouteille existe déjà — cf. BottleService).
+  rpc PlaceBottle(PlaceBottleRequest) returns (PlaceBottleResponse);
+  rpc MoveBottle(MoveBottleRequest) returns (MoveBottleResponse);
+  rpc UnplaceBottle(UnplaceBottleRequest) returns (UnplaceBottleResponse); // renvoie au sac
+}
+
+message CreateCaveRequest {
+  string name = 1;
+  uint32 rows = 2;
+  uint32 columns = 3;
+}
+message CreateCaveResponse { Cave cave = 1; }
+
+message GetCaveRequest { string id = 1; }
+message GetCaveResponse { Cave cave = 1; }
+
+message ListCavesRequest {}
+message ListCavesResponse { repeated Cave caves = 1; }
+
+message UpdateCaveRequest {
+  string id = 1;
+  string name = 2;
+  uint32 rows = 3;
+  uint32 columns = 4;
+}
+message UpdateCaveResponse { Cave cave = 1; }
+
+message DeleteCaveRequest { string id = 1; }
+message DeleteCaveResponse {}
+
+message GetCaveLayoutRequest { string cave_id = 1; }
+message GetCaveLayoutResponse { CaveLayout layout = 1; }
+
+message PlaceBottleRequest {
+  string cave_id = 1;
+  string bottle_id = 2;
+  uint32 row = 3;
+  uint32 column = 4;
+}
+message PlaceBottleResponse {}
+
+message MoveBottleRequest {
+  string cave_id = 1;
+  string bottle_id = 2;
+  uint32 row = 3;
+  uint32 column = 4;
+}
+message MoveBottleResponse {}
+
+message UnplaceBottleRequest {
+  string cave_id = 1;
+  string bottle_id = 2;
+}
+message UnplaceBottleResponse {}

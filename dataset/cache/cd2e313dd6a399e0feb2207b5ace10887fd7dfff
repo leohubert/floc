@@ -1,0 +1,1868 @@
+{
+  "head" : {
+    "vars" : [ "item", "itemLabel", "itemLabelEn", "countryLabel", "regionLabel", "grapes", "inao" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q384200"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chambertin"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chambertin"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "7717"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q532734"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Margaux"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Margaux AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Cantenac"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q551484"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Anjou"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Anjou wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Maine-et-Loire"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q592785"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Médoc"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Médoc AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "9218"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q669737"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Lalande-de-pomerol"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lalande-de-Pomerol AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "8207"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q763660"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Chablis"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vignoble de Chablis"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yonne"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q962618"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Blayais"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1090499"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Château La Tour Figeac"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1150971"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côtes-de-blaye"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Côtes de Blaye AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "8943"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1150979"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côtes-de-bourg"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Côtes de Bourg"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1383154"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Lussac-saint-émilion"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lussac-Saint-Émilion"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "7074"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1516318"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Listrac-médoc"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Listrac-médoc AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "8570"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1543969"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Graves"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Graves"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1640145"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint-estèphe"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Estèphe AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "7693"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1760220"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pessac-léognan"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pessac-Léognan"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2364692"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chassagne-montrachet"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chassagne-Montrachet wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "7685"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2655967"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Blaye-côtes-de-bordeaux"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Blaye"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2715616"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint-émilion"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Émilion AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "9399"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2859682"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Arbois"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vignoble d'Arbois"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Arbois"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2893254"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Beaune"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beaune wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "7696"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2943298"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "caves Bailly Lapierre"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Caves Bailly Lapierre"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint-Bris-le-Vineux"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2971512"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "château des Laurets"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Château des Laurets"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2972380"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Cilaos (IGP)"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vin de pays de l'île de la Réunion"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2998547"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Coteaux-des-baronnies"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Drôme"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3010331"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Cérons"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cérons"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "9198"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3115753"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Graves-supérieures"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "9584"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3322760"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Monthélie"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monthélie wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3325895"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Moulis-en-médoc"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moulis-en-Médoc"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "13125"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3346179"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nuits-saint-georges"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nuits-Saint-Georges wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3375509"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pernand-vergelesses"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pernand-Vergelesses wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3410751"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Puligny-montrachet"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Puligny-Montrachet wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3463541"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint-aubin"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Aubin wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3463561"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint-véran"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Véran AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saône-et-Loire"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "7741"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3472815"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Santenay"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santenay wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3501962"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vigne de Montmartre"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vignes de Montmartre"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "18th arrondissement of Paris"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3558204"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble du Blayais et du Bourgeais"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3562921"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Volnay"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Volnay wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3563208"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vougeot"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vougeot wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5289847"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Domaine Henri Milan"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint-Rémy-de-Provence"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7889954"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Meursault"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Meursault wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Meursault"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13210563"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pommard"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pommard wine"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "7702"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15273216"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Romanée-conti"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Romanée-Conti"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      },
+      "inao" : {
+        "type" : "literal",
+        "value" : "7731"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17354961"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble du Médoc"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22939993"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "château de Laborie"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Domaine de Laborie"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Castelnau-Rivière-Basse"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22979479"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "clos d'entre les Murs"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Parnay"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37756768"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "vignoble des Baux"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vignoble des Baux"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bouches-du-Rhône"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43266792"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "vignoble français"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French viticultural region"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "France"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48741819"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Domaine Montrose"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Tourbes"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q52427029"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Savigny-lès-Beaune"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q52427330"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Marsannay"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60441027"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Clos Marey-Monge"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109519534"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vigne du parc de Bercy"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bercy vineyard"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "12e arrondissement de Paris"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109523390"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Treilles du parc de Bercy"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Treilles of Parc de Bercy"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "12e arrondissement de Paris"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112675529"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vigne du parc de Belleville"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vigne du parc de Belleville"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "20e arrondissement de Paris"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113484906"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vigne du parc Georges-Brassens"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vigne du parc Georges-Brassens"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "15e arrondissement de Paris"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115575069"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Château Bernadotte"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint-Sauveur"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126727985"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Aloxe-Corton"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bourgogne-Franche-Comté"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126727991"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Bordeaux-Haut-Benauge AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728001"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Bourg ou Bourgeais AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728004"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Brochon"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728008"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Cadillac-Côtes de Bordeaux AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728012"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Canon-Fronsac AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728019"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Chambolle-Musigny"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728016"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Castillon-Côtes de Bordeaux AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728023"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Comblanchien"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728031"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Corgoloin"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728035"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Côtes-de-Bordeaux-Saint-Macaire AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728039"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Fixin"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728045"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Flagey-Echézeaux"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728049"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de France"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728063"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Francs-Côtes de Bordeaux AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728068"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Fronsac AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728074"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Gevrey-Chambertin"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728076"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Graves-de-Vayres AOC"
+      },
+      "regionLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gironde"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728115"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Ladoix-Serrigny"
+      },
+      "regionLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Côte-d'Or"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728146"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de l'Entre-Deux-Mers AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728153"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de l'Entre-deux-Mers-Haut-Benauge AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728160"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Loupiac AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728169"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Montagne-Saint-Émilion AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728174"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Morey-Saint-Denis"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728269"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Prémeaux-Prissey"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728273"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Premières-Côtes-de-Bordeaux AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728277"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Puisseguin-Saint-Émilion AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728290"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Sainte-Croix-du-Mont AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728295"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Sainte-Foy-Bordeaux AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728301"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble de Saint-Georges-Saint-Émilion AOC"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126728320"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vignoble du Fronsadais et des Côtes-de-Bordeaux"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130314173"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Château Tourril"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Château Tourril"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131224048"
+      },
+      "itemLabel" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nyetimber Vineyard Ltd"
+      },
+      "itemLabelEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nyetimber Vineyard"
+      },
+      "grapes" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    } ]
+  }
+}

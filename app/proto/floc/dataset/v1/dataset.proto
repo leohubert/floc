@@ -1,0 +1,119 @@
+// Floc — Messages propres au DATASET vin (format canonique distribué).
+//
+// Source de vérité du dump produit par le projet compagnon et consommé par Floc.
+// Les énums et types réutilisables vivent dans floc.std.v1 (std.proto).
+//
+// Règles d'évolution : additif par défaut (compat ascendante) ; tout changement
+// cassant ⇒ floc.dataset.v2. La version fine vit dans DatasetManifest.schema_version.
+
+syntax = "proto3";
+
+package floc.dataset.v1;
+
+import "google/protobuf/timestamp.proto";
+import "floc/std/v1/std.proto";
+
+option go_package = "github.com/floc/floc/gen/floc/dataset/v1;datasetv1";
+
+// ─────────────────────────────────────────────────────────────────────────
+// Entités maîtresses
+// ─────────────────────────────────────────────────────────────────────────
+
+// Un vin au grain producteur+cuvée (≈ LWIN-7), indépendant du millésime.
+// C'est l'entité que Floc miroite en WineRef.
+message Wine {
+  // — Identité & clés —
+  string id = 1;                       // ULID : PK neutre stable (JAMAIS le LWIN)
+  string lwin = 2;                     // LWIN-7 d'interop (peut être vide)
+  repeated floc.std.v1.ExternalId external_ids = 3;
+  repeated string gtin = 4;            // codes-barres (surtout sur WineVintage)
+
+  // — Identité descriptive —
+  floc.std.v1.Term name = 5;
+  floc.std.v1.Term producer = 6;
+  string producer_id = 7;              // réf. future entité Producer (V1 : vide)
+  string cuvee = 8;
+  string lang = 9;                     // langue principale du display (BCP-47)
+
+  // — Classification & type —
+  floc.std.v1.WineType wine_type = 10;
+  string wine_type_raw = 11;           // valeur source si non mappée
+  floc.std.v1.WineColor color = 12;
+  string style = 13;                   // sous-style libre (dry, champagne, port…)
+  repeated floc.std.v1.Classification classifications = 14;
+  optional bool is_organic = 15;
+  optional bool is_biodynamic = 16;
+
+  // — Géographie & appellation —
+  string country = 17;                 // ISO 3166-1 alpha-2
+  floc.std.v1.Term region = 18;
+  floc.std.v1.Term subregion = 19;
+  floc.std.v1.Appellation appellation = 20;
+
+  // — Cépage (multi-valué, épars en V1) —
+  repeated floc.std.v1.Grape grapes = 21;
+
+  // — Bornes de millésime (plausibilité) —
+  optional int32 first_vintage = 22;
+  optional int32 last_vintage = 23;
+  bool is_non_vintage = 24;            // vrai pour les NV (champagnes sans année)
+
+  // — Médias —
+  repeated floc.std.v1.MediaRef media = 25;
+
+  // — Métadonnées d'enregistrement —
+  floc.std.v1.SourceCode primary_source = 26;
+  floc.std.v1.Confidence record_confidence = 27;
+  floc.std.v1.WineStatus status = 28;
+  string merged_into_id = 29;          // si status = MERGED
+  google.protobuf.Timestamp created_at = 30;
+  google.protobuf.Timestamp updated_at = 31;
+}
+
+// Un vin × un millésime (≈ LWIN-11). Optionnel, épars : ne porte QUE ce qui varie
+// par millésime. Le millésime "courant" d'une bouteille vit côté Floc (CellarBottle).
+message WineVintage {
+  string id = 1;                       // ULID
+  string wine_id = 2;                  // FK -> Wine.id
+  int32 vintage = 3;
+  string lwin11 = 4;                   // LWIN-11 d'interop
+  repeated string gtin = 5;            // codes-barres (souvent par millésime)
+  optional floc.std.v1.VintageQuality vintage_quality = 6;
+  optional floc.std.v1.AgingWindow aging_window = 7;
+  repeated floc.std.v1.MediaRef media = 8;
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Manifeste & conteneur de distribution
+// ─────────────────────────────────────────────────────────────────────────
+
+// Une source incluse dans un build, avec sa licence/attribution (traçabilité + obligations légales).
+message SourceManifest {
+  floc.std.v1.SourceCode source = 1;
+  string version = 2;                          // version/snapshot de la source
+  google.protobuf.Timestamp snapshot_at = 3;
+  floc.std.v1.LicenseCode license = 4;
+  string attribution = 5;                      // ex. "Contains LWIN data © Liv-ex, CC BY 4.0"
+  bool is_maintained = 6;                      // false = bootstrap figé (X-Wines)
+}
+
+// En-tête global d'un dump. Porte la version du format (le contrat).
+message DatasetManifest {
+  string schema_version = 1;                   // semver du format canonique
+  string dataset_version = 2;                  // version du build distribué
+  google.protobuf.Timestamp generated_at = 3;
+  repeated SourceManifest sources = 4;
+  string default_lang = 5;                     // BCP-47
+  uint64 wine_count = 6;
+  uint64 vintage_count = 7;
+}
+
+// Conteneur "tout-en-un" — pour petits jeux/tests uniquement.
+// Pour la distribution réelle, préférer un flux length-delimited :
+//   manifest.pb (un DatasetManifest) + wines.pb (Wine*) + vintages.pb (WineVintage*),
+//   chacun gzippé. Évite de charger ~200k enregistrements en mémoire sur Raspberry Pi.
+message WineCatalog {
+  DatasetManifest manifest = 1;
+  repeated Wine wines = 2;
+  repeated WineVintage vintages = 3;
+}

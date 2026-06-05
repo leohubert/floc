@@ -1,0 +1,87 @@
+// Floc — Service applicatif SYNC & CATALOGUE : synchronisation du dataset compagnon
+// + requêtes sur le catalogue local seedé. Cf. spec produit §5.3, §7.
+//
+// Réutilise floc.dataset.v1 (renvoie directement des Wine/WineVintage du catalogue)
+// et floc.std.v1. Toutes les lectures fonctionnent hors-ligne ; la sync n'est jamais bloquante.
+
+syntax = "proto3";
+
+package floc.sync.v1;
+
+import "google/protobuf/timestamp.proto";
+import "floc/std/v1/std.proto";
+import "floc/dataset/v1/dataset.proto";
+
+option go_package = "github.com/floc/floc/gen/floc/sync/v1;syncv1";
+
+// État de la synchronisation du dataset.
+enum SyncState {
+  SYNC_STATE_UNSPECIFIED = 0;
+  SYNC_STATE_UP_TO_DATE = 1;
+  SYNC_STATE_UPDATE_AVAILABLE = 2;
+  SYNC_STATE_SYNCING = 3;
+  SYNC_STATE_OFFLINE = 4;        // pas de réseau — fonctions cœur intactes
+  SYNC_STATE_ERROR = 5;
+}
+
+message DatasetStatus {
+  string installed_version = 1;             // dataset_version seedé localement
+  string schema_version = 2;                // version du format canonique
+  string latest_version = 3;                // version dispo sur le repo (si connue)
+  SyncState state = 4;
+  google.protobuf.Timestamp last_checked_at = 5;
+  uint64 wine_count = 6;
+}
+
+// Candidat de recherche : un vin du catalogue + son score de matching.
+message WineCandidate {
+  floc.dataset.v1.Wine wine = 1;
+  double score = 2;                         // 0..1
+}
+
+service SyncService {
+  // — Synchronisation du dataset —
+  rpc GetDatasetStatus(GetDatasetStatusRequest) returns (GetDatasetStatusResponse);
+  rpc CheckForUpdate(CheckForUpdateRequest) returns (CheckForUpdateResponse);
+  rpc SyncNow(SyncNowRequest) returns (SyncNowResponse);   // déclenche un re-seed (non bloquant)
+
+  // — Catalogue local (hors-ligne) —
+  rpc SearchCatalog(SearchCatalogRequest) returns (SearchCatalogResponse);
+  rpc GetWine(GetWineRequest) returns (GetWineResponse);
+
+  // — Lookup code-barres Open Food Facts (live, mis en cache ; jamais fusionné) —
+  rpc LookupBarcode(LookupBarcodeRequest) returns (LookupBarcodeResponse);
+}
+
+message GetDatasetStatusRequest {}
+message GetDatasetStatusResponse { DatasetStatus status = 1; }
+
+message CheckForUpdateRequest {}
+message CheckForUpdateResponse { DatasetStatus status = 1; }
+
+message SyncNowRequest {}
+message SyncNowResponse { DatasetStatus status = 1; }
+
+message SearchCatalogRequest {
+  string query = 1;                         // texte libre (nom / producteur)
+  floc.std.v1.LabelFields hints = 2;        // optionnel (résolveur d'étiquette)
+  uint32 page_size = 3;
+  string page_token = 4;
+}
+message SearchCatalogResponse {
+  repeated WineCandidate candidates = 1;
+  string next_page_token = 2;
+}
+
+message GetWineRequest { string wine_id = 1; }
+message GetWineResponse {
+  floc.dataset.v1.Wine wine = 1;
+  repeated floc.dataset.v1.WineVintage vintages = 2;
+}
+
+message LookupBarcodeRequest { string gtin = 1; }
+message LookupBarcodeResponse {
+  floc.dataset.v1.Wine wine = 1;            // résultat mappé (catalogue ou OFF)
+  bool from_open_food_facts = 2;            // true si résolu via OFF en live
+  bool found = 3;
+}

@@ -1,0 +1,27 @@
+version: "3"
+
+# Pipeline dataset (github.com/floc/floc-dataset). Voir README.md.
+tasks:
+  build:
+    desc: Produit le dump canonique (out/)
+    cmd: go run . build
+  verify:
+    desc: Décode le dump et vérifie invariants + couverture
+    cmd: go run . verify
+  dataset:
+    desc: build + verify
+    cmds:
+      - task: build
+      - task: verify
+  test:
+    desc: Tests
+    cmd: go test ./...
+  lint:
+    desc: Lint
+    cmd: golangci-lint run
+  format:
+    desc: Formate (gofumpt + gci)
+    cmd: golangci-lint fmt .
+  docker:
+    desc: Construit l'image Docker (contexte = racine du dépôt monorepo ; cf. Dockerfile)
+    cmd: docker build -f Dockerfile -t floc-dataset:latest ..

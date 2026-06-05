@@ -1,0 +1,96 @@
+// Floc — Service applicatif IAM : modèle « foyer » (§6, O-4).
+//
+// Instance self-hostée multi-utilisateurs : plusieurs comptes partagent les mêmes
+// caves et bouteilles. Les comptes servent à l'AUTHENTIFICATION et à l'ATTRIBUTION
+// (added_by_user_id), pas à cloisonner les caves. Pas de rôles fins : seul le 1er
+// compte (créé au 1er lancement) est « admin » et peut gérer les membres du foyer.
+//
+// Auth = sessions serveur (cookie HttpOnly) + interceptor Connect. Pas de JWT/OIDC.
+// Mots de passe hachés (bcrypt). Pas de SMTP : l'admin crée les comptes directement.
+
+syntax = "proto3";
+
+package floc.iam.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/floc/floc/gen/floc/iam/v1;iamv1";
+
+service IamService {
+  // — Public (autorisés sans session par l'interceptor) —
+
+  // État d'amorçage : indique si l'instance a déjà un compte (sinon → écran Setup).
+  rpc GetSetupStatus(GetSetupStatusRequest) returns (GetSetupStatusResponse);
+  // Crée le tout premier compte (admin du foyer). Refusé si un compte existe déjà.
+  // Ouvre une session (pose le cookie) dans la foulée.
+  rpc Setup(SetupRequest) returns (SetupResponse);
+  // Ouvre une session : vérifie email+mot de passe, pose le cookie de session.
+  rpc Login(LoginRequest) returns (LoginResponse);
+
+  // — Authentifié (session requise) —
+
+  rpc Logout(LogoutRequest) returns (LogoutResponse);
+  rpc GetCurrentUser(GetCurrentUserRequest) returns (GetCurrentUserResponse);
+  // Change SON propre mot de passe (ancien requis).
+  rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
+
+  // — Gestion des membres du foyer (admin uniquement pour create/delete) —
+
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  // L'admin ajoute un membre (nom + email + mot de passe initial). Pas d'email envoyé.
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  // L'admin retire un membre. Le dernier admin ne peut pas se supprimer (fail loud).
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+}
+
+// Compte du foyer. Jamais de hash de mot de passe exposé.
+message User {
+  string id = 1;
+  string name = 2;                          // nom d'affichage
+  string email = 3;                         // identifiant de connexion (non vérifié)
+  bool is_admin = 4;                        // propriétaire de l'instance (1er compte)
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message GetSetupStatusRequest {}
+message GetSetupStatusResponse {
+  bool needs_setup = 1;                     // true si aucun compte (→ écran Setup)
+}
+
+message SetupRequest {
+  string name = 1;
+  string email = 2;
+  string password = 3;
+}
+message SetupResponse { User user = 1; }
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+message LoginResponse { User user = 1; }
+
+message LogoutRequest {}
+message LogoutResponse {}
+
+message GetCurrentUserRequest {}
+message GetCurrentUserResponse { User user = 1; }
+
+message ChangePasswordRequest {
+  string current_password = 1;
+  string new_password = 2;
+}
+message ChangePasswordResponse {}
+
+message ListUsersRequest {}
+message ListUsersResponse { repeated User users = 1; }
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+  string password = 3;                      // mot de passe initial fixé par l'admin
+}
+message CreateUserResponse { User user = 1; }
+
+message DeleteUserRequest { string id = 1; }
+message DeleteUserResponse {}

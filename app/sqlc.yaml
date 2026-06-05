@@ -1,0 +1,19 @@
+version: "2"
+sql:
+  - engine: "sqlite"
+    # FTS5 (0002_fts.sql) exclu : sqlc ne parse pas les tables virtuelles.
+    # La recherche FTS est une requête écrite à la main (internal/database/search.go).
+    schema:
+      - "internal/database/migrations/0001_init.sql"
+      # 0002_fts.sql exclu (table virtuelle). 0003 = colonne scan_photo_ext.
+      - "internal/database/migrations/0003_bottle_scan_photo.sql"
+      # 0004 = IAM foyer (tables user + session).
+      - "internal/database/migrations/0004_iam.sql"
+      # 0005 = notifications (agents Shoutrrr + ledger anti-doublon).
+      - "internal/database/migrations/0005_notification.sql"
+    queries: "internal/database/queries"
+    gen:
+      go:
+        package: "database"
+        out: "internal/database"
+        emit_interface: true

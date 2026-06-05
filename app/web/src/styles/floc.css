@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* Mode sombre piloté par [data-theme="dark"] (et non la classe .dark de Tailwind). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Tokens de mode (CSS vars) — basculent en light/dark ──────────────────────
+   Ils restent des variables car ils changent au runtime ; @theme les expose
+   ensuite comme utilities (bg-surface, text-muted, rounded-lg, …). */
+:root {
+  --bg: oklch(0.984 0.003 155);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.975 0.004 155);
+  --surface-3: oklch(0.955 0.005 155);
+  --border: oklch(0.915 0.005 155);
+  --border-strong: oklch(0.86 0.007 155);
+  --text: oklch(0.255 0.012 158);
+  --text-muted: oklch(0.52 0.011 158);
+  --text-faint: oklch(0.66 0.009 158);
+  --overlay: rgba(28, 32, 30, 0.42);
+
+  --accent: oklch(0.58 0.085 158);
+  --accent-ink: #ffffff;
+  --accent-soft: color-mix(in oklch, var(--accent) 13%, var(--surface));
+  --accent-line: color-mix(in oklch, var(--accent) 34%, var(--surface));
+
+  --st-keep: oklch(0.55 0.045 248);
+  --st-near: oklch(0.66 0.115 76);
+  --st-now: oklch(0.56 0.105 158);
+  --st-soon: oklch(0.62 0.15 47);
+  --st-decline: oklch(0.55 0.155 26);
+
+  --shadow-sm: 0 1px 2px rgba(20, 30, 25, 0.05), 0 1px 1px rgba(20, 30, 25, 0.04);
+  --shadow-md: 0 2px 6px rgba(20, 30, 25, 0.06), 0 8px 24px rgba(20, 30, 25, 0.07);
+  --shadow-lg: 0 8px 24px rgba(20, 30, 25, 0.1), 0 24px 64px rgba(20, 30, 25, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: oklch(0.165 0.007 158);
+  --surface: oklch(0.212 0.009 158);
+  --surface-2: oklch(0.245 0.01 158);
+  --surface-3: oklch(0.285 0.011 158);
+  --border: oklch(0.305 0.01 158);
+  --border-strong: oklch(0.375 0.012 158);
+  --text: oklch(0.955 0.004 155);
+  --text-muted: oklch(0.7 0.01 155);
+  --text-faint: oklch(0.55 0.009 155);
+  --overlay: rgba(0, 0, 0, 0.55);
+  --accent-soft: color-mix(in oklch, var(--accent) 20%, var(--surface));
+  --accent-line: color-mix(in oklch, var(--accent) 42%, var(--surface));
+  --st-keep: oklch(0.72 0.07 248);
+  --st-near: oklch(0.8 0.115 80);
+  --st-now: oklch(0.74 0.11 158);
+  --st-soon: oklch(0.74 0.145 50);
+  --st-decline: oklch(0.68 0.16 26);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.34), 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Exposition des tokens en utilities Tailwind ──────────────────────────── */
+@theme inline {
+  --font-sans: "Geist Variable", -apple-system, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-overlay: var(--overlay);
+
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+
+  --color-st-keep: var(--st-keep);
+  --color-st-near: var(--st-near);
+  --color-st-now: var(--st-now);
+  --color-st-soon: var(--st-soon);
+  --color-st-decline: var(--st-decline);
+
+  --radius-xs: 7px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+}
+
+/* ── Exceptions légitimes : keyframes (impossibles en utilities) ───────────── */
+@keyframes floc-fade-up {
+  from { transform: translateY(9px); opacity: 0.001; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes floc-fade {
+  from { opacity: 0.001; }
+  to { opacity: 1; }
+}
+@keyframes floc-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes floc-slide-r {
+  from { transform: translateX(28px); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}

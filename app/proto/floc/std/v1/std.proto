@@ -1,0 +1,238 @@
+// Floc — Types et énumérations PARTAGÉS (std).
+//
+// Ce module regroupe TOUS les énums et les messages réutilisables, consommés
+// aussi bien par le dataset (floc.dataset.v1) que par les services applicatifs
+// de Floc. Il ne dépend que des well-known types protobuf.
+//
+// Conventions :
+//   - Énums "fermés-extensibles" : *_UNSPECIFIED = 0, *_OTHER = 99, + un champ
+//     *_raw côté message porteur quand la valeur source ne mappe sur rien de connu.
+//   - Provenance EMBARQUÉE dans les types à enjeu (Term, Grape, Appellation,
+//     Classification, MediaRef) — principe "pas de chiffre inventé".
+
+syntax = "proto3";
+
+package floc.std.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/floc/floc/gen/floc/std/v1;stdv1";
+
+// ─────────────────────────────────────────────────────────────────────────
+// Énumérations (toutes ici)
+// ─────────────────────────────────────────────────────────────────────────
+
+// Source d'une donnée. Sert la provenance et l'attribution de licence.
+enum SourceCode {
+  SOURCE_CODE_UNSPECIFIED = 0;
+  SOURCE_CODE_LWIN = 1;                 // Liv-ex LWIN (CC BY 4.0)
+  SOURCE_CODE_WIKIDATA = 2;             // CC0
+  SOURCE_CODE_INAO = 3;                 // Licence Ouverte
+  SOURCE_CODE_EAMBROSIA = 4;            // registre UE (licence à vérifier)
+  SOURCE_CODE_VIVC = 5;                 // ampélographie (licence à vérifier)
+  SOURCE_CODE_TTB = 6;                  // AVA US (domaine public)
+  SOURCE_CODE_X_WINES = 7;              // CC0, bootstrap figé
+  SOURCE_CODE_OPEN_FOOD_FACTS = 8;      // ODbL — lookup live, jamais fusionné
+  SOURCE_CODE_WIKIMEDIA_COMMONS = 9;    // médias
+  SOURCE_CODE_MANUAL = 10;              // saisie humaine
+  SOURCE_CODE_AGGREGATOR_SCRAPE = 11;   // scraping vignerons (futur)
+  SOURCE_CODE_API_BYO = 12;             // API tierce via clé utilisateur
+  SOURCE_CODE_OTHER = 99;
+}
+
+// Catégorie fonctionnelle du vin (clé la plus générique de la cascade d'apogée).
+enum WineType {
+  WINE_TYPE_UNSPECIFIED = 0;
+  WINE_TYPE_STILL = 1;        // tranquille
+  WINE_TYPE_SPARKLING = 2;    // effervescent (champagne, crémant, prosecco…)
+  WINE_TYPE_FORTIFIED = 3;    // muté (porto, madère…)
+  WINE_TYPE_SWEET = 4;        // doux / liquoreux
+  WINE_TYPE_ORANGE = 5;       // macération pelliculaire
+  WINE_TYPE_OTHER = 99;
+}
+
+// Couleur — axe SÉPARÉ du type (un effervescent peut être rouge/blanc/rosé).
+enum WineColor {
+  WINE_COLOR_UNSPECIFIED = 0;
+  WINE_COLOR_RED = 1;
+  WINE_COLOR_WHITE = 2;
+  WINE_COLOR_ROSE = 3;
+  WINE_COLOR_ORANGE = 4;
+  WINE_COLOR_OTHER = 99;
+}
+
+// Niveau de confiance d'une donnée (paliers — plus stables entre sources qu'un float).
+enum Confidence {
+  CONFIDENCE_UNSPECIFIED = 0;
+  CONFIDENCE_OFFICIAL = 1;    // source officielle / déterministe
+  CONFIDENCE_HIGH = 2;
+  CONFIDENCE_MEDIUM = 3;
+  CONFIDENCE_LOW = 4;
+  CONFIDENCE_INFERRED = 5;    // inféré (ex. appellation -> cépages autorisés)
+}
+
+// Comment la valeur a été obtenue.
+enum ProvenanceMethod {
+  PROVENANCE_METHOD_UNSPECIFIED = 0;
+  PROVENANCE_METHOD_EXACT_IMPORT = 1;
+  PROVENANCE_METHOD_NORMALIZED = 2;
+  PROVENANCE_METHOD_INFERRED = 3;
+  PROVENANCE_METHOD_MANUAL_ENTRY = 4;
+  PROVENANCE_METHOD_SCRAPED = 5;
+}
+
+enum MediaKind {
+  MEDIA_KIND_UNSPECIFIED = 0;
+  MEDIA_KIND_LABEL = 1;          // étiquette
+  MEDIA_KIND_BOTTLE = 2;         // bouteille entière
+  MEDIA_KIND_PRODUCER_LOGO = 3;
+}
+
+// Licence d'un média — conditionne sa redistribution dans le dump.
+enum LicenseCode {
+  LICENSE_CODE_UNSPECIFIED = 0;
+  LICENSE_CODE_CC0 = 1;
+  LICENSE_CODE_CC_BY = 2;
+  LICENSE_CODE_CC_BY_SA = 3;        // share-alike -> exclu du dump fusionné
+  LICENSE_CODE_PUBLIC_DOMAIN = 4;
+  LICENSE_CODE_LICENCE_OUVERTE = 5;
+  LICENSE_CODE_PROPRIETARY = 6;     // -> lookup live uniquement
+  LICENSE_CODE_OTHER = 99;
+}
+
+// Cycle de vie d'un enregistrement (gère dédup/refonte sans casser les FK consommateur).
+enum WineStatus {
+  WINE_STATUS_UNSPECIFIED = 0;
+  WINE_STATUS_ACTIVE = 1;
+  WINE_STATUS_DEPRECATED = 2;
+  WINE_STATUS_MERGED = 3;       // voir merged_into_id
+}
+
+// Statut de maturité d'une bouteille — DÉRIVÉ dynamiquement (dépend de l'année courante).
+// App-level, partagé par les services bouteille / tableau de bord / notifications.
+enum MaturityStatus {
+  MATURITY_STATUS_UNSPECIFIED = 0;
+  MATURITY_STATUS_TO_KEEP = 1;            // À garder
+  MATURITY_STATUS_APPROACHING_PEAK = 2;   // Apogée proche
+  MATURITY_STATUS_DRINK_NOW = 3;          // À boire maintenant
+  MATURITY_STATUS_DRINK_SOON = 4;         // À boire vite
+  MATURITY_STATUS_PAST_PEAK = 5;          // Sur le déclin
+  MATURITY_STATUS_UNKNOWN = 6;            // fenêtre indéterminée (fail loud)
+}
+
+// Origine de la fenêtre d'apogée (cascade de provenance du moteur, cf. Floc §5.4).
+enum ApogeeSource {
+  APOGEE_SOURCE_UNSPECIFIED = 0;
+  APOGEE_SOURCE_OVERRIDE = 1;     // override déclaratif utilisateur (confiance max)
+  APOGEE_SOURCE_EXTERNAL = 2;     // API tierce BYO-key
+  APOGEE_SOURCE_REFERENCE = 3;    // table de référence seedée
+  APOGEE_SOURCE_UNKNOWN = 4;      // aucune estimation possible
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Messages réutilisables (partagés)
+// ─────────────────────────────────────────────────────────────────────────
+
+// Provenance d'une donnée à enjeu. Principe : "pas de chiffre inventé".
+message Provenance {
+  SourceCode source = 1;
+  string source_ref = 2;                       // id natif (QID Wikidata, code INAO, URL scrapée…)
+  google.protobuf.Timestamp retrieved_at = 3;
+  Confidence confidence = 4;
+  ProvenanceMethod method = 5;
+  string note = 6;
+}
+
+// Variante orthographique / traduction d'un libellé (clé du résolveur d'étiquette).
+message Alias {
+  string value_display = 1;
+  string value_normalized = 2;
+  string lang = 3;                 // BCP-47
+  Provenance provenance = 4;
+}
+
+// Libellé "matchable" à triple facette : affichage / forme normalisée / alias.
+// Réutilisé pour nom, producteur, région, appellation, cépage.
+message Term {
+  string display = 1;                  // libellé propre pour l'UI
+  string normalized = 2;               // forme canonique pour index/matching
+  repeated Alias aliases = 3;
+  map<string, string> labels_i18n = 4; // optionnel : BCP-47 -> libellé
+  Provenance provenance = 5;
+}
+
+// Identifiant dans une source externe (interop).
+message ExternalId {
+  SourceCode source = 1;
+  string value = 2;
+}
+
+// Classement (multi-valué : un vin peut en cumuler).
+message Classification {
+  string scheme = 1;     // ex. "BORDEAUX_1855", "BURGUNDY_GRAND_CRU", "INAO_AOC"
+  string rank = 2;
+  Provenance provenance = 3;
+}
+
+// Cépage.
+message Grape {
+  Term name = 1;
+  string vivc_id = 2;             // identifiant ampélographique (VIVC) si connu
+  optional double percentage = 3; // [0..100] part d'assemblage si connue
+  bool is_primary = 4;            // cépage dominant (utile quand percentage absent)
+  Provenance provenance = 5;
+}
+
+// Appellation (clé la plus spécifique de la cascade d'apogée).
+message Appellation {
+  Term name = 1;
+  string official_id = 2;        // code INAO / eAmbrosia
+  Provenance provenance = 3;
+}
+
+// Référence média. license + provenance obligatoires (filtre redistribution).
+message MediaRef {
+  MediaKind kind = 1;
+  string url = 2;
+  string content_hash = 3;       // si le dump embarque le binaire (sinon vide)
+  uint32 width = 4;
+  uint32 height = 5;
+  LicenseCode license = 6;
+  string attribution = 7;        // requis si CC BY / CC BY-SA
+  Provenance provenance = 8;
+}
+
+// Qualité d'un millésime — modulateur optionnel du moteur d'apogée (jamais propriétaire embarqué).
+message VintageQuality {
+  double score = 1;
+  string scale = 2;              // ex. "0-100", "0-5"
+  Provenance provenance = 3;
+}
+
+// Fenêtre de garde [drink_from_year, drink_to_year] en années absolues.
+// Type unique réutilisé partout où une fenêtre d'apogée est portée :
+// AgingWindow (dataset), Maturity (fenêtre résolue) et ApogeeOverride (override).
+// Bornes optionnelles : un override peut ne fixer qu'une seule borne.
+message DrinkWindow {
+  optional int32 drink_from_year = 1;
+  optional int32 drink_to_year = 2;
+}
+
+// Fenêtre de garde par-vin-par-millésime (EXCEPTION : seule donnée d'apogée portée
+// par le dataset, et seulement si une source externe la fournit), avec provenance.
+message AgingWindow {
+  DrinkWindow window = 1;
+  Provenance provenance = 2;
+}
+
+// Champs structurés d'identité partielle d'un vin. Type unique réutilisé par le
+// résolveur d'étiquette (sortie d'extraction) et la recherche catalogue (indices).
+// Tous les champs sont optionnels / best-effort.
+message LabelFields {
+  string producer = 1;
+  string cuvee = 2;
+  string appellation = 3;
+  optional int32 vintage = 4;
+  WineColor color = 5;
+  WineType wine_type = 6;
+}

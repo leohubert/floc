@@ -1,0 +1,9 @@
+go 1.26.4
+
+// Espace de travail DEV LOCAL uniquement : permet de construire les deux modules
+// ensemble (app fournit le contrat proto/gen à dataset). À la séparation en deux
+// repos git, supprimer ce fichier ; dataset utilisera un require versionné de app.
+use (
+	./app
+	./dataset
+)

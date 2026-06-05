@@ -1,0 +1,290 @@
+// Package apogee porte le moteur d'apogée (POC Python data/apogee/apogee.py →
+// Go) : architecture à 2 étages, cascade de provenance, courbe non-linéaire à
+// pics multiples. Fidèle à l'Annexe A du README. Aucun chiffre figé en base :
+// la maturité est calculée dynamiquement à partir de l'année courante.
+package apogee
+
+import (
+	"encoding/csv"
+	"math"
+	"strconv"
+	"strings"
+
+	_ "embed"
+)
+
+// ── Paramètres globaux (lèvent O-2 ; identiques au POC) ──────────────────────
+
+const (
+	leadYears = 1    // années avant l'ouverture où "À garder" → "Apogée proche"
+	tailFrac  = 0.15 // dernier 15 % de la fenêtre = "À boire vite"
+	sigma     = 0.28 // largeur des cloches gaussiennes (fraction de fenêtre)
+)
+
+// profilePeaks : position(s) du/des pic(s) dans la fenêtre, ∈ [0,1].
+var profilePeaks = map[string][]float64{
+	"fast_aging":    {0.15},
+	"early_bell":    {0.35},
+	"standard_bell": {0.50},
+	"late_bell":     {0.70},
+	"twin_peak":     {0.20, 0.75},
+}
+
+// Niveaux de clé, du + spécifique au + générique (cascade étage 1).
+// Le 'type' est le socle : couverture 100 %, jamais de trou.
+
+// Statut interne (calculé dynamiquement). Mappé vers MaturityStatus à l'adaptation.
+type Status string
+
+const (
+	StatusToKeep       Status = "TO_KEEP"
+	StatusApproachPeak Status = "APPROACHING_PEAK"
+	StatusDrinkNow     Status = "DRINK_NOW"
+	StatusDrinkSoon    Status = "DRINK_SOON"
+	StatusPastPeak     Status = "PAST_PEAK"
+	StatusUnknown      Status = "UNKNOWN"
+)
+
+// confidenceLabels (du + au - sûr) : conservés tels quels pour repasser au proto.
+
+// ── Données ──────────────────────────────────────────────────────────────────
+
+type rule struct {
+	keyLevel   string
+	key        string
+	drinkFrom  int
+	drinkTo    int
+	profile    string
+	confidence string
+}
+
+// Bottle : entrée normalisée du moteur (slugs FR alignés sur la table de référence).
+type Bottle struct {
+	Vintage        int
+	WineTypeKey    string // rouge|blanc_sec|rose|petillant|doux (clé socle)
+	Grape          string // slug, ex. pinot_noir (optionnel)
+	Region         string // slug, ex. bourgogne (optionnel)
+	Appellation    string // slug, ex. gevrey_chambertin (optionnel)
+	Override       *Override
+	VintageQuality *float64 // modulateur optionnel (1.1 = grand millésime)
+}
+
+type Override struct {
+	DrinkFrom int
+	DrinkTo   int
+	Profile   string // optionnel
+}
+
+// Window : fenêtre résolue à l'étage 1 (années depuis le millésime).
+type Window struct {
+	DrinkFrom  int
+	DrinkTo    int
+	Profile    string
+	Source     string // "override" | "external" | "reference:<level>" | "unknown"
+	Confidence string // OFFICIAL|HIGH|MEDIUM|LOW|INFERRED|"" (pour le proto)
+	Resolved   bool   // false = aucune estimation (fail loud)
+}
+
+// Result : sortie de l'étage 2.
+type Result struct {
+	Status      Status
+	WindowUsed  float64 // position dans la fenêtre, 0..1 (linéaire)
+	MaturityPct float64 // 0..1, ~1.0 au(x) pic(s)
+	Window      Window
+}
+
+// ── Table de référence (embarquée) ───────────────────────────────────────────
+
+//go:embed reference_table.csv
+var referenceCSV []byte
+
+// Table indexe les règles par (keyLevel, key).
+type Table struct{ index map[string]rule }
+
+func key(level, k string) string { return level + "\x00" + k }
+
+// Options : configuration du moteur d'apogée. Vide aujourd'hui (la table est
+// embarquée) ; extensible (ex. chemin CSV override) sans casser les appelants.
+type Options struct{}
+
+// New charge la table embarquée (seedée, citée). Panique si le CSV embarqué est
+// corrompu — c'est un asset de build, son intégrité est non négociable.
+func New(_ Options) *Table {
+	r := csv.NewReader(strings.NewReader(string(referenceCSV)))
+	rows, err := r.ReadAll()
+	if err != nil {
+		panic("apogee: table de référence embarquée illisible: " + err.Error())
+	}
+	idx := make(map[string]rule, len(rows))
+	for i, row := range rows {
+		if i == 0 || len(row) < 7 { // en-tête / ligne courte
+			continue
+		}
+		from, _ := strconv.Atoi(strings.TrimSpace(row[2]))
+		to, _ := strconv.Atoi(strings.TrimSpace(row[3]))
+		ru := rule{
+			keyLevel:   strings.TrimSpace(row[0]),
+			key:        strings.TrimSpace(row[1]),
+			drinkFrom:  from,
+			drinkTo:    to,
+			profile:    strings.TrimSpace(row[4]),
+			confidence: strings.TrimSpace(row[6]),
+		}
+		idx[key(ru.keyLevel, ru.key)] = ru
+	}
+	return &Table{index: idx}
+}
+
+func (t *Table) lookup(level, k string) (rule, bool) {
+	r, ok := t.index[key(level, k)]
+	return r, ok
+}
+
+// candidateKeys : clés candidates, du + spécifique au + générique (Annexe A).
+func candidateKeys(b Bottle) [][2]string {
+	var keys [][2]string
+	if b.Appellation != "" {
+		keys = append(keys, [2]string{"appellation", b.Appellation})
+	}
+	if b.Region != "" && b.Grape != "" {
+		keys = append(keys, [2]string{"region+grape", b.Region + "+" + b.Grape})
+	}
+	if b.Grape != "" {
+		keys = append(keys, [2]string{"grape", b.Grape})
+	}
+	keys = append(keys, [2]string{"type", b.WineTypeKey}) // socle
+	return keys
+}
+
+func defaultProfile(b Bottle) string {
+	switch b.WineTypeKey {
+	case "rouge":
+		return "standard_bell"
+	case "blanc_sec":
+		return "early_bell"
+	case "rose":
+		return "fast_aging"
+	case "petillant":
+		return "early_bell"
+	case "doux":
+		return "late_bell"
+	default:
+		return "standard_bell"
+	}
+}
+
+// applyVintageQuality étire (grand millésime) ou rétrécit la fenêtre ; pivot = drinkFrom.
+func applyVintageQuality(from, to int, b Bottle) (int, int) {
+	if b.VintageQuality == nil {
+		return from, to
+	}
+	span := float64(to-from) * (*b.VintageQuality)
+	return from, from + int(math.Round(span))
+}
+
+// ── Étage 1 : resolveWindow ──────────────────────────────────────────────────
+
+func (t *Table) resolveWindow(b Bottle) Window {
+	// 1. Override déclaratif utilisateur — confiance max.
+	if b.Override != nil {
+		prof := b.Override.Profile
+		if prof == "" {
+			prof = defaultProfile(b)
+		}
+		return Window{
+			DrinkFrom: b.Override.DrinkFrom, DrinkTo: b.Override.DrinkTo,
+			Profile: prof, Source: "override", Confidence: "OFFICIAL", Resolved: true,
+		}
+	}
+	// 2. (API externe BYO-key : non câblée dans ce squelette — différée.)
+
+	// 3. Table de référence, du + spécifique au + générique.
+	for _, kv := range candidateKeys(b) {
+		if r, ok := t.lookup(kv[0], kv[1]); ok {
+			from, to := applyVintageQuality(r.drinkFrom, r.drinkTo, b)
+			return Window{
+				DrinkFrom: from, DrinkTo: to, Profile: r.profile,
+				Source: "reference:" + r.keyLevel, Confidence: r.confidence, Resolved: true,
+			}
+		}
+	}
+	// Fail loud : inatteignable en pratique ('type' couvre 100 %).
+	return Window{Source: "unknown", Resolved: false}
+}
+
+// ── Étage 2 : courbe non-linéaire ────────────────────────────────────────────
+
+// bellEnvelope : enveloppe de cloches gaussiennes (max sur les pics), 1.0 au pic.
+func bellEnvelope(x float64, peaks []float64) float64 {
+	best := 0.0
+	for _, p := range peaks {
+		v := math.Exp(-((x - p) * (x - p)) / (2 * sigma * sigma))
+		if v > best {
+			best = v
+		}
+	}
+	return best
+}
+
+// Maturity calcule statut + % de maturité pour une bouteille à l'année courante.
+func (t *Table) Maturity(b Bottle, todayYear int) Result {
+	w := t.resolveWindow(b)
+	if !w.Resolved {
+		return Result{Status: StatusUnknown, Window: w}
+	}
+
+	age := todayYear - b.Vintage
+	span := w.DrinkTo - w.DrinkFrom
+
+	// Fenêtre dégénérée (span <= 0) : traitée comme un point unique.
+	if span <= 0 {
+		switch {
+		case age < w.DrinkFrom:
+			st := StatusToKeep
+			if age >= w.DrinkFrom-leadYears {
+				st = StatusApproachPeak
+			}
+			return Result{Status: st, WindowUsed: 0, MaturityPct: 0, Window: w}
+		case age > w.DrinkTo:
+			return Result{Status: StatusPastPeak, WindowUsed: 1, MaturityPct: 0, Window: w}
+		default:
+			return Result{Status: StatusDrinkNow, WindowUsed: 1, MaturityPct: 1, Window: w}
+		}
+	}
+
+	// Avant la fenêtre (inclut les millésimes futurs, age < 0).
+	if age < w.DrinkFrom {
+		st := StatusToKeep
+		if age >= w.DrinkFrom-leadYears {
+			st = StatusApproachPeak
+		}
+		return Result{Status: st, WindowUsed: 0, MaturityPct: 0, Window: w}
+	}
+
+	// Après la fenêtre : sur le déclin, maturité plafonnée à 100 %.
+	if age > w.DrinkTo {
+		return Result{Status: StatusPastPeak, WindowUsed: 1, MaturityPct: 1, Window: w}
+	}
+
+	// Dans la fenêtre.
+	used := float64(age-w.DrinkFrom) / float64(span)
+	peaks := profilePeaks[w.Profile]
+	nearest := peaks[0]
+	for _, p := range peaks {
+		if math.Abs(p-used) < math.Abs(nearest-used) {
+			nearest = p
+		}
+	}
+	mpct := bellEnvelope(used, peaks)
+
+	var st Status
+	switch {
+	case used >= 1-tailFrac:
+		st = StatusDrinkSoon
+	case used >= nearest:
+		st = StatusDrinkNow // au pic ou juste après
+	default:
+		st = StatusApproachPeak // en approche du (premier) pic
+	}
+	return Result{Status: st, WindowUsed: used, MaturityPct: mpct, Window: w}
+}

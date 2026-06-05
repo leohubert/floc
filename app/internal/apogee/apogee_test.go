@@ -1,0 +1,75 @@
+package apogee
+
+import (
+	. "github.com/onsi/ginkgo/v2"
+	. "github.com/onsi/gomega"
+)
+
+// Ces specs verrouillent la parité avec le moteur de référence Python
+// (data/apogee/apogee.py). Les attendus sont produits par ce POC à today=2026 ;
+// toute divergence du port Go casse une spec (Règle 9 : le test encode le POURQUOI
+// — maturité non-linéaire, pic non centré, fallback 'type' à 100 % de couverture).
+var _ = Describe("Maturity", func() {
+	const today = 2026
+	var tbl *Table
+
+	BeforeEach(func() {
+		tbl = New(Options{})
+	})
+
+	DescribeTable("parité avec le moteur Python (today=2026)",
+		func(b Bottle, status Status, used, pct float64, from, to int, profile string) {
+			r := tbl.Maturity(b, today)
+			Expect(r.Status).To(Equal(status))
+			Expect(r.WindowUsed).To(BeNumerically("~", used, 1e-5))
+			Expect(r.MaturityPct).To(BeNumerically("~", pct, 1e-5))
+			Expect(r.Window.Resolved).To(BeTrue())
+			Expect(r.Window.DrinkFrom).To(Equal(from))
+			Expect(r.Window.DrinkTo).To(Equal(to))
+			Expect(r.Window.Profile).To(Equal(profile))
+		},
+		Entry("Margaux (appellation) — en approche du pic tardif",
+			Bottle{Vintage: 2015, WineTypeKey: "rouge", Appellation: "margaux"},
+			StatusApproachPeak, 0.25, 0.274871, 8, 20, "late_bell"),
+		Entry("rosé en toute fin de fenêtre — à boire vite, maturité quasi nulle",
+			Bottle{Vintage: 2024, WineTypeKey: "rose"},
+			StatusDrinkSoon, 1.0, 0.009974, 0, 2, "fast_aging"),
+		Entry("rouge (fallback type) sur le déclin",
+			Bottle{Vintage: 2010, WineTypeKey: "rouge"},
+			StatusPastPeak, 1.0, 1.0, 2, 8, "standard_bell"),
+		Entry("doux (fallback type) sur le déclin",
+			Bottle{Vintage: 2000, WineTypeKey: "doux"},
+			StatusPastPeak, 1.0, 1.0, 3, 15, "late_bell"),
+		Entry("millésime futur — à garder",
+			Bottle{Vintage: 2030, WineTypeKey: "rouge"},
+			StatusToKeep, 0.0, 0.0, 2, 8, "standard_bell"),
+	)
+
+	// Le socle 'type' garantit 0 UNKNOWN en pratique (cible README §14).
+	DescribeTable("le fallback 'type' couvre toujours (jamais UNKNOWN)",
+		func(typ string) {
+			r := tbl.Maturity(Bottle{Vintage: 2018, WineTypeKey: typ}, today)
+			Expect(r.Status).ToNot(Equal(StatusUnknown))
+			Expect(r.Window.Resolved).To(BeTrue())
+		},
+		Entry("rouge", "rouge"),
+		Entry("blanc sec", "blanc_sec"),
+		Entry("rosé", "rose"),
+		Entry("pétillant", "petillant"),
+		Entry("doux", "doux"),
+		Entry("orange", "orange"),
+	)
+
+	Context("quand l'utilisateur fixe un override", func() {
+		It("prend la fenêtre de l'override avec la confiance maximale", func() {
+			from, to := int32(2020), int32(2040)
+			b := Bottle{
+				Vintage: 2015, WineTypeKey: "rouge",
+				Override: &Override{DrinkFrom: int(from) - 2015, DrinkTo: int(to) - 2015},
+			}
+			r := tbl.Maturity(b, today)
+			Expect(r.Window.Source).To(Equal("override"))
+			Expect(r.Window.Confidence).To(Equal("OFFICIAL"))
+		})
+	})
+})

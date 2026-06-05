@@ -1,0 +1,48 @@
+version: "3"
+
+# Backend Floc (github.com/floc/floc). Voir README.md.
+tasks:
+  web:install:
+    desc: Installe les dépendances du front
+    cmd: pnpm -C web install
+  web:dev:
+    desc: Front en dev (Vite, proxy RPC → :8080)
+    cmd: pnpm -C web dev
+  web:build:
+    desc: Build le front (SPA → internal/webui/dist, embarquée par le binaire)
+    cmd: pnpm -C web build
+  run:
+    desc: Lance le serveur (seed le catalogue depuis DUMP_DIR si la base est vide)
+    cmd: go run .
+  build:
+    desc: Build le front puis compile le binaire (SPA embarquée)
+    cmds:
+      - task: web:build
+      - go build -o bin/floc .
+  test:
+    desc: Tests (dont parité du moteur d'apogée)
+    cmd: go test ./...
+  lint:
+    desc: Lint
+    cmd: golangci-lint run
+  lint:fix:
+    desc: Lint + corrections
+    cmd: golangci-lint run --fix
+  format:
+    desc: Formate (gofumpt + gci)
+    cmd: golangci-lint fmt .
+  generate:
+    desc: Régénère le code proto Go + TS depuis proto/
+    cmd: buf generate
+  sqlc:
+    desc: Régénère le code d'accès SQLite (sqlc)
+    cmd: sqlc generate
+  apogee:sync:
+    desc: Resynchronise la table d'apogée embarquée depuis l'asset cité (data/apogee)
+    cmd: cp ../data/apogee/reference_table.csv internal/apogee/reference_table.csv
+  docker:
+    desc: Construit l'image Docker
+    cmd: docker build -t floc:latest .
+  check:
+    desc: lint + test + build
+    deps: [lint, test, build]

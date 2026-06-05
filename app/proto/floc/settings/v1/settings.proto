@@ -1,0 +1,37 @@
+// Floc — Service applicatif SETTINGS : réglages serveur persistés, exposés à l'UI.
+//
+// Réglages stockés localement (base SQLite de l'instance). Source de vérité = la
+// base : les variables d'env (FLOC_VLM_*) ne servent qu'à amorcer au 1er démarrage.
+// La clé API n'est JAMAIS renvoyée par le service ; seul `configured` l'indique.
+
+syntax = "proto3";
+
+package floc.settings.v1;
+
+option go_package = "github.com/floc/floc/gen/floc/settings/v1;settingsv1";
+
+service SettingsService {
+  // Réglages du scan d'étiquette (VLM cloud — cf. bottle.v1.ExtractLabelFields).
+  rpc GetVlmSettings(GetVlmSettingsRequest) returns (GetVlmSettingsResponse);
+  rpc UpdateVlmSettings(UpdateVlmSettingsRequest) returns (UpdateVlmSettingsResponse);
+}
+
+// VlmSettings : état de la config VLM exposé à l'UI. Pas de clé en clair.
+message VlmSettings {
+  string provider = 1;  // "anthropic" | "openai"
+  string model = 2;     // vide = modèle vision par défaut du provider
+  bool configured = 3;  // true si une clé API est enregistrée
+}
+
+message GetVlmSettingsRequest {}
+message GetVlmSettingsResponse { VlmSettings settings = 1; }
+
+message UpdateVlmSettingsRequest {
+  string provider = 1;
+  string model = 2;
+  // Clé API. Vide = conserver la clé existante (changer provider/modèle sans la
+  // re-saisir). Pour effacer la clé enregistrée, utiliser clear_api_key.
+  string api_key = 3;
+  bool clear_api_key = 4;
+}
+message UpdateVlmSettingsResponse { VlmSettings settings = 1; }

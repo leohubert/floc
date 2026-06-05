@@ -1,0 +1,67 @@
+// Floc — Service applicatif NOTIFICATION : alertes d'apogée par utilisateur (§7.5, O-15/O-16).
+//
+// Chaque utilisateur du foyer configure ses propres « agents » de sortie (façon
+// Overseerr) basés sur Shoutrrr (Discord, Telegram, Pushover, Slack, ntfy, Gotify,
+// webhook générique…). Un évaluateur périodique côté serveur déclenche les alertes
+// quand une bouteille entre dans un palier de maturité surveillé. L'URL Shoutrrr
+// contient un secret (token) → elle n'est JAMAIS renvoyée en clair ; `configured`
+// indique seulement qu'une URL est enregistrée (même principe que la clé VLM).
+
+syntax = "proto3";
+
+package floc.notification.v1;
+
+import "google/protobuf/timestamp.proto";
+import "floc/std/v1/std.proto";
+
+option go_package = "github.com/floc/floc/gen/floc/notification/v1;notificationv1";
+
+service NotificationService {
+  // Agents de l'utilisateur courant (auth via interceptor ; chaque user voit les siens).
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+  rpc CreateAgent(CreateAgentRequest) returns (CreateAgentResponse);
+  rpc UpdateAgent(UpdateAgentRequest) returns (UpdateAgentResponse);
+  rpc DeleteAgent(DeleteAgentRequest) returns (DeleteAgentResponse);
+  // Envoie une notification de test via l'agent (valide l'URL Shoutrrr ; fail loud).
+  rpc TestAgent(TestAgentRequest) returns (TestAgentResponse);
+}
+
+// Agent = un canal de sortie Shoutrrr appartenant à un utilisateur.
+message Agent {
+  string id = 1;
+  string name = 2;                                   // libellé libre ("Mon Discord")
+  string kind = 3;                                   // hint UI : discord|telegram|ntfy|pushover|slack|gotify|generic
+  bool enabled = 4;
+  // Paliers de maturité qui déclenchent une alerte (ex. DRINK_NOW, DRINK_SOON).
+  repeated floc.std.v1.MaturityStatus triggers = 5;
+  bool configured = 6;                               // true si une URL Shoutrrr est enregistrée
+  google.protobuf.Timestamp created_at = 7;
+}
+
+message ListAgentsRequest {}
+message ListAgentsResponse { repeated Agent agents = 1; }
+
+message CreateAgentRequest {
+  string name = 1;
+  string kind = 2;
+  string url = 3;                                    // URL Shoutrrr (secret, requise à la création)
+  bool enabled = 4;
+  repeated floc.std.v1.MaturityStatus triggers = 5;
+}
+message CreateAgentResponse { Agent agent = 1; }
+
+message UpdateAgentRequest {
+  string id = 1;
+  string name = 2;
+  string kind = 3;
+  string url = 4;                                    // vide = conserver l'URL existante
+  bool enabled = 5;
+  repeated floc.std.v1.MaturityStatus triggers = 6;
+}
+message UpdateAgentResponse { Agent agent = 1; }
+
+message DeleteAgentRequest { string id = 1; }
+message DeleteAgentResponse {}
+
+message TestAgentRequest { string id = 1; }
+message TestAgentResponse {}

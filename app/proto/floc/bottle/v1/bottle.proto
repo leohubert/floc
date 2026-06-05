@@ -1,0 +1,184 @@
+// Floc — Service applicatif BOUTEILLES : ajout (résolveur), inventaire, ouvrir/retirer,
+// et maturité (moteur d'apogée). Cf. spec produit §5.2, §5.4, §5.6.
+//
+// Réutilise floc.std.v1 (WineType/WineColor, MediaRef, MaturityStatus, ApogeeSource,
+// Confidence, DrinkWindow, LabelFields). La bouteille référence un vin du catalogue par
+// wine_id + un résumé dénormalisé (la cave survit à un re-seed du catalogue).
+
+syntax = "proto3";
+
+package floc.bottle.v1;
+
+import "google/protobuf/timestamp.proto";
+import "floc/std/v1/std.proto";
+
+option go_package = "github.com/floc/floc/gen/floc/bottle/v1;bottlev1";
+
+// Format de contenant.
+enum BottleFormat {
+  BOTTLE_FORMAT_UNSPECIFIED = 0;
+  BOTTLE_FORMAT_HALF = 1;       // 37,5 cl
+  BOTTLE_FORMAT_STANDARD = 2;   // 75 cl
+  BOTTLE_FORMAT_MAGNUM = 3;     // 1,5 L
+  BOTTLE_FORMAT_JEROBOAM = 4;   // 3 L
+  BOTTLE_FORMAT_OTHER = 99;
+}
+
+// Résumé d'identité dénormalisé d'un vin (issu du catalogue ou d'une saisie manuelle).
+message WineRefSummary {
+  string wine_id = 1;                       // id du Wine du catalogue (vide si saisie manuelle locale)
+  string display_name = 2;
+  string producer = 3;
+  floc.std.v1.WineType wine_type = 4;
+  floc.std.v1.WineColor color = 5;
+  string region = 6;
+  string appellation = 7;
+  repeated string grapes = 8;
+  floc.std.v1.MediaRef photo = 9;           // photo (souvent la photo de scan, cf. §5.2)
+}
+
+// Override déclaratif de l'utilisateur (confiance max dans la cascade).
+message ApogeeOverride {
+  floc.std.v1.DrinkWindow window = 1;       // une seule borne peut être fixée
+  string note = 2;
+}
+
+// État de maturité calculé dynamiquement (lecture seule) — sortie du moteur §5.4.
+message Maturity {
+  floc.std.v1.MaturityStatus status = 1;
+  double window_used = 2;                   // position dans la fenêtre, 0..1
+  double maturity_pct = 3;                  // 0..100
+  floc.std.v1.ApogeeSource source = 4;      // provenance de la fenêtre
+  string source_detail = 5;                 // ex. "reference:appellation"
+  floc.std.v1.Confidence confidence = 6;
+  floc.std.v1.DrinkWindow window = 7;       // fenêtre résolue (absente si UNKNOWN)
+  string profile = 8;                       // profil de courbe (ex. "late_bell") → tracé client
+}
+
+// Une bouteille (ou un lot identique via quantity) dans une cave.
+message CellarBottle {
+  string id = 1;
+  WineRefSummary wine = 2;
+  int32 vintage = 3;
+  BottleFormat format = 4;
+  uint32 quantity = 5;
+  string cave_id = 6;
+  bool placed = 7;                          // false = dans le sac de réception
+  uint32 row = 8;
+  uint32 column = 9;
+  ApogeeOverride override = 10;
+  Maturity maturity = 11;                   // dérivé, lecture seule
+  google.protobuf.Timestamp added_at = 12;
+  string added_by_user_id = 13;
+  // Photo scannée de l'exemplaire (source primaire — cf. §7.2). URL servie par
+  // l'instance (`/photo/{id}`) ; vide si aucune photo n'a été enregistrée.
+  string scan_photo_url = 14;
+}
+
+// Moteur de lecture d'étiquette demandé.
+enum ExtractionMode {
+  EXTRACTION_MODE_UNSPECIFIED = 0;
+  EXTRACTION_MODE_CLOUD_VLM = 1;    // VLM via clé utilisateur (BYO-key)
+  EXTRACTION_MODE_LOCAL_VLM = 2;    // VLM on-device
+  EXTRACTION_MODE_OCR_GEOMETRIC = 3; // détection + dewarp + OCR (fallback léger)
+}
+
+service BottleService {
+  // Résolveur — extraction des champs d'une photo d'étiquette. Le front matche ensuite
+  // ces champs sur le catalogue via SyncService.SearchCatalog.
+  rpc ExtractLabelFields(ExtractLabelFieldsRequest) returns (ExtractLabelFieldsResponse);
+
+  // Enregistre (ou remplace) la photo scannée d'une bouteille. Octets déjà
+  // redimensionnés côté client ; stockés sur disque, servis via `/photo/{id}`.
+  rpc SetBottlePhoto(SetBottlePhotoRequest) returns (SetBottlePhotoResponse);
+
+  rpc AddBottle(AddBottleRequest) returns (AddBottleResponse);
+
+  // Apogée pré-calculée AVANT enregistrement (écran de confirmation §7.2) : même
+  // identité que AddBottle (vin du catalogue ou saisie manuelle) + millésime +
+  // override éventuel, renvoie la Maturity calculée par le moteur SANS rien
+  // persister. Permet de montrer la fenêtre de garde et le statut au moment de
+  // l'ajout. Idempotent, lecture seule.
+  rpc PreviewBottle(PreviewBottleRequest) returns (PreviewBottleResponse);
+
+  rpc GetBottle(GetBottleRequest) returns (GetBottleResponse);
+  rpc ListBottles(ListBottlesRequest) returns (ListBottlesResponse);
+  rpc UpdateBottle(UpdateBottleRequest) returns (UpdateBottleResponse); // édition + override d'apogée
+
+  // Ouvrir / retirer : décrémente la quantité ; libère l'emplacement si elle tombe à 0 (§5.6).
+  rpc OpenBottle(OpenBottleRequest) returns (OpenBottleResponse);
+  rpc DeleteBottle(DeleteBottleRequest) returns (DeleteBottleResponse);
+}
+
+message ExtractLabelFieldsRequest {
+  bytes image = 1;
+  ExtractionMode mode = 2;
+}
+message ExtractLabelFieldsResponse { floc.std.v1.LabelFields fields = 1; }
+
+message SetBottlePhotoRequest {
+  string bottle_id = 1;
+  bytes photo = 2;
+}
+message SetBottlePhotoResponse { CellarBottle bottle = 1; }
+
+message AddBottleRequest {
+  // Identité : soit un vin du catalogue, soit une saisie manuelle locale.
+  oneof wine {
+    string wine_id = 1;
+    WineRefSummary manual_wine = 2;
+  }
+  int32 vintage = 3;
+  BottleFormat format = 4;
+  uint32 quantity = 5;
+  string cave_id = 6;
+  // Placement optionnel ; si absent, la bouteille va dans le sac de réception.
+  optional uint32 row = 7;
+  optional uint32 column = 8;
+  ApogeeOverride override = 9;
+}
+message AddBottleResponse { CellarBottle bottle = 1; }
+
+// Aperçu d'apogée sans persistance : sous-ensemble de AddBottleRequest réduit aux
+// seuls champs qui influent sur le calcul (identité + millésime + override).
+message PreviewBottleRequest {
+  oneof wine {
+    string wine_id = 1;
+    WineRefSummary manual_wine = 2;
+  }
+  int32 vintage = 3;
+  ApogeeOverride override = 4;              // optionnel : aperçu avec fenêtre manuelle
+}
+message PreviewBottleResponse {
+  Maturity maturity = 1;                    // calculée dynamiquement, jamais enregistrée
+}
+
+message GetBottleRequest { string id = 1; }
+message GetBottleResponse { CellarBottle bottle = 1; }
+
+message ListBottlesRequest {
+  // Filtres optionnels (tableau de bord / recherche).
+  string cave_id = 1;
+  floc.std.v1.WineType wine_type = 2;
+  string region = 3;
+  floc.std.v1.MaturityStatus maturity_status = 4;
+}
+message ListBottlesResponse { repeated CellarBottle bottles = 1; }
+
+message UpdateBottleRequest {
+  string id = 1;
+  int32 vintage = 2;
+  BottleFormat format = 3;
+  uint32 quantity = 4;
+  ApogeeOverride override = 5;
+}
+message UpdateBottleResponse { CellarBottle bottle = 1; }
+
+message OpenBottleRequest {
+  string id = 1;
+  uint32 count = 2;             // nombre d'exemplaires ouverts (défaut 1)
+}
+message OpenBottleResponse { CellarBottle bottle = 1; } // bottle.quantity mis à jour (vide si supprimée)
+
+message DeleteBottleRequest { string id = 1; }
+message DeleteBottleResponse {}
