@@ -31,6 +31,7 @@ func Verify(args []string) {
 		fmt.Printf("%s(%s, maintained=%v) ", s.Source, s.License, s.IsMaintained)
 	}
 	fmt.Printf("\nVins : %d | Millésimes : %d\n", report.WineCount, report.VintageCount)
+	fmt.Printf("Règles d'apogée : %d\n", report.ApogeeRuleCount)
 	fmt.Printf("Couverture — cépage : %.1f%% | région/appellation : %.1f%% | photo : %.1f%%\n",
 		report.GrapePct, report.GeoPct, report.MediaPct)
 
