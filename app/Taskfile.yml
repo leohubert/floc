@@ -37,9 +37,6 @@ tasks:
   sqlc:
     desc: Régénère le code d'accès SQLite (sqlc)
     cmd: sqlc generate
-  apogee:sync:
-    desc: Resynchronise la table d'apogée embarquée depuis l'asset cité (data/apogee)
-    cmd: cp ../data/apogee/reference_table.csv internal/apogee/reference_table.csv
   docker:
     desc: Construit l'image Docker
     cmd: docker build -t floc:latest .
