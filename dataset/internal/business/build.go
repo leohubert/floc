@@ -18,12 +18,13 @@ type BuildReport struct {
 	ManifestSize int64
 	WinesSize    int64
 	VintageSize  int64
+	ApogeeSize   int64
 }
 
 // Build récupère les sources EN DIRECT (cachées), produit le dump canonique
 // (manifest/wines/vintages, length-delimited gzippé) dans OutDir.
 func (b *business) Build(_ context.Context) (*BuildReport, error) {
-	res, err := canon.Build(canon.Config{LWINxlsx: b.LWINxlsx, Client: b.Client})
+	res, err := canon.Build(canon.Config{LWINxlsx: b.LWINxlsx, ApogeeCSV: b.ApogeeCSV, Client: b.Client})
 	if err != nil {
 		return nil, err
 	}
@@ -44,7 +45,15 @@ func (b *business) Build(_ context.Context) (*BuildReport, error) {
 		return nil, err
 	}
 
-	return &BuildReport{Result: res, ManifestSize: manSize, WinesSize: wineSize, VintageSize: vinSize}, nil
+	var apogeeSize int64
+	if res.Apogee != nil {
+		apogeeSize, err = writeDelimited(filepath.Join(b.OutDir, "apogee.pb.gz"), []proto.Message{res.Apogee})
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	return &BuildReport{Result: res, ManifestSize: manSize, WinesSize: wineSize, VintageSize: vinSize, ApogeeSize: apogeeSize}, nil
 }
 
 func msgs[T proto.Message](in []T) []proto.Message {
