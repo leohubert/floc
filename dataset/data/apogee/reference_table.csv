@@ -10,6 +10,7 @@ appellation,amarone_della_valpolicella,8,25,late_bell,"Consorzio Valpolicella : 
 appellation,anjou,2,6,fast_aging,"Vins de Loire : Anjou blanc, quelques annees",MEDIUM
 appellation,arbois,3,10,standard_bell,"jura-vins.com / Hachette : rouge 3-5, bons millesimes 10",MEDIUM
 appellation,auxey_duresses,5,10,standard_bell,"Guide Hachette : AOC Auxey-Duresses, potentiel de garde rouge 5 a 10 ans",HIGH
+appellation,bandol,4,15,late_bell,"Guide Hachette : AOC Bandol (generique domine rouge), potentiel de garde rouge 10 a 15 ans",HIGH
 appellation,bandol_rose,1,5,fast_aging,Bandol rose : garde atypique 2-5 ans,MEDIUM
 appellation,bandol_rouge,5,20,late_bell,Maison des Vins de Bandol (Mourvedre) : garde 10-20+ ans,HIGH
 appellation,barbaresco,5,20,late_bell,"Decanter / Vintec : 5-10 min, top 15-20 ans",HIGH
@@ -21,11 +22,13 @@ appellation,beaujolais,0,2,fast_aging,Beaujolais (incl. Nouveau) drink young; In
 appellation,beaune,4,12,standard_bell,"Cote de Beaune : Beaune rouge, garde moyenne",MEDIUM
 appellation,bergerac,2,8,early_bell,"La Grande Cave : Bergerac, garde courte 2-8 ans",MEDIUM
 appellation,bolgheri_superiore,5,20,late_bell,"Profil Super Tuscan (assemblage bordelais), 5-15+ ans",MEDIUM
+appellation,bonnes_mares,10,20,late_bell,"Guide Hachette : AOC Bonnes-Mares, potentiel de garde 10 a 20 ans",HIGH
 appellation,bordeaux,3,5,early_bell,"Doretdevins : Bordeaux (AOC regionale rouge), entree de gamme, 3 a 5 ans",MEDIUM
 appellation,bordeaux_superieur,3,8,standard_bell,Bordeaux Superieur AOC; CIVB drink-window guidance,HIGH
 appellation,bourgogne,2,4,standard_bell,"Bourgogne regional AOC, early drinking; BIVB drink-window guidance",HIGH
 appellation,bourgogne_aligote,1,3,fast_aging,"Guide Hachette : AOC Bourgogne-Aligote, potentiel de garde 1 a 3 ans",HIGH
 appellation,bourgogne_grand_cru,8,25,late_bell,Bourgogne Grand Cru long aging; BIVB drink-window guidance,HIGH
+appellation,bourgogne_passe_tout_grains,1,2,fast_aging,"Guide Hachette : AOC Bourgogne-passetoutgrain, potentiel de garde 1 a 2 ans",HIGH
 appellation,bourgogne_premier_cru_blanc,3,12,early_bell,"BIVB : Premier Cru blanc Chardonnay, ~3-12 ans",MEDIUM
 appellation,bourgogne_premier_cru_rouge,4,15,standard_bell,"BIVB : Premiers Crus rouges, garde ~5-15 ans",HIGH
 appellation,bourgogne_village,4,10,standard_bell,Bourgogne Village level; BIVB drink-window guidance,HIGH
@@ -39,6 +42,7 @@ appellation,chablis,2,6,early_bell,Chablis (Chardonnay) general aging; BIVB guid
 appellation,chablis_grand_cru,4,15,late_bell,Chablis Grand Cru extended aging; BIVB guidance,HIGH
 appellation,chablis_premier_cru,5,15,early_bell,"chablis.fr : apogee 5-10, jusqu'a 15",HIGH
 appellation,chambertin,10,20,late_bell,"Guide Hachette : AOC Chambertin (grand cru), garde 10 a 20 ans (jusqu'a 50 ans grands millesimes)",HIGH
+appellation,chambertin_clos_de_beze,10,20,late_bell,"Guide Hachette : AOC Chambertin-Clos de Beze, potentiel de garde 10 a 20 ans",HIGH
 appellation,chambolle_musigny,3,15,standard_bell,Total Grand Cru : Chambolle village 3-15 ans,HIGH
 appellation,champagne,2,8,twin_peak,Vintage Champagne aging; CIVC general guidance,HIGH
 appellation,champagne_blanc_de_blancs,5,20,twin_peak,The Finest Bubble / Decanter : BdB apogee 15-20 ans,HIGH
@@ -47,19 +51,27 @@ appellation,champagne_rose,3,15,twin_peak,The Finest Bubble : rose vintage 15-20
 appellation,charmes_chambertin,10,15,late_bell,"Guide Hachette : AOC Charmes-Chambertin (grand cru), garde 10 a 15 ans (jusqu'a 50 ans grands millesimes)",HIGH
 appellation,chassagne_montrachet,4,14,late_bell,bourgogne-wines.com : style entre Puligny et Meursault,MEDIUM
 appellation,chateauneuf_du_pape,5,20,twin_peak,Chateauneuf-du-Pape (Grenache blend) twin-peak aging; Inter Rhone guidance,HIGH
+appellation,chenas,4,8,standard_bell,"Guide Hachette : AOC Chenas, potentiel de garde 4 a 8 ans",HIGH
+appellation,chevalier_montrachet,7,15,late_bell,"Guide Hachette : AOC Chevalier-Montrachet, potentiel de garde 7 a 15 ans",HIGH
 appellation,chianti,1,6,early_bell,"Chianti DOCG de base, fruite, boire jeune",MEDIUM
 appellation,chianti_classico,4,12,standard_bell,Consorzio Chianti Classico : Annata 4-12 ans (WSET),HIGH
 appellation,chianti_classico_gran_selezione,8,25,late_bell,Consorzio (Gran Selezione min 30 mois) : 15-30 ans,HIGH
 appellation,chianti_classico_riserva,6,15,late_bell,Consorzio (Riserva min 24 mois) : 10-15 ans,HIGH
 appellation,chinon,3,15,standard_bell,"French Wine Explorers : Cab Franc, 5-10, top sites 10-15",MEDIUM
+appellation,chorey_les_beaune,3,10,standard_bell,"Guide Hachette : AOC Chorey-les-Beaune, potentiel de garde rouge 3 a 10 ans",HIGH
 appellation,clos_de_la_roche,10,20,late_bell,"Guide Hachette : AOC Clos de la Roche (grand cru), garde 10 a 20 ans (30 a 50 ans grands millesimes)",HIGH
+appellation,clos_saint_denis,10,20,late_bell,"Guide Hachette : AOC Clos-Saint-Denis, potentiel de garde 10 a 20 ans",HIGH
 appellation,collines_rhodaniennes,2,5,standard_bell,"Guide Hachette : IGP Collines Rhodaniennes (Syrah), arme pour durer 2-5 ans",MEDIUM
 appellation,condrieu,1,4,early_bell,Inter Rhone (Viognier) : a boire jeune <3-4 ans,HIGH
 appellation,corbieres,2,5,standard_bell,"Guide Hachette : Corbieres rouge 2-5 ans (au-dela de 10 ans grands millesimes)",HIGH
 appellation,cornas,5,15,late_bell,"Negoce : apogee Cornas ~12 ans, garde 15+",HIGH
 appellation,corton,8,15,late_bell,"Guide Hachette : AOC Corton (grand cru), potentiel de garde rouge 8 a 15 ans",HIGH
 appellation,corton_charlemagne,6,25,late_bell,"Decanter : grand cru blanc, garde 20-25 ans",HIGH
+appellation,costieres_de_nimes,2,5,standard_bell,"Guide Hachette : AOC Costieres-de-Nimes, potentiel de garde rouge 4 a 5 ans",HIGH
+appellation,cote_de_brouilly,3,6,standard_bell,"Guide Hachette : AOC Cote-de-Brouilly, potentiel de garde 3 a 6 ans",HIGH
 appellation,cote_rotie,4,18,late_bell,Inter Rhone : Cote-Rotie ~15 ans de garde,HIGH
+appellation,coteaux_champenois,1,5,early_bell,"Guide Hachette : AOC Coteaux-Champenois, potentiel de garde 3 a 5 ans",HIGH
+appellation,coteaux_d_aix_en_provence,2,8,standard_bell,"Guide Hachette : AOC Coteaux-d-Aix-en-Provence, potentiel de garde rouge 5 a 8 ans",HIGH
 appellation,coteaux_du_layon,5,40,late_bell,Vins de Loire : 5 ans a plusieurs decennies,MEDIUM
 appellation,cotes_de_bordeaux,3,10,standard_bell,"Ma-cave-a-vin : Cotes de Bordeaux, garde 3-10 ans",MEDIUM
 appellation,cotes_de_gascogne,1,3,fast_aging,"ma-cave-a-vin.fr / Orcades : blanc sec d'assemblage, jeune 1-3 ans",MEDIUM
@@ -69,6 +81,7 @@ appellation,cotes_du_jura,3,8,standard_bell,"jura-vins.com : rouge/blanc 3-5 ans
 appellation,cotes_du_rhone,1,3,standard_bell,"Inter Rhone : Cotes du Rhone generique, jeune 1-3 ans",HIGH
 appellation,cotes_du_rhone_villages,2,6,standard_bell,Inter Rhone : Cotes du Rhone Villages 3-6 ans,HIGH
 appellation,cotes_du_roussillon,1,5,standard_bell,"Guide Hachette : Cotes du Roussillon rouge 1-5 ans",HIGH
+appellation,cotes_du_roussillon_villages,2,8,standard_bell,"Guide Hachette : AOC Cotes-du-Roussillon-Villages, potentiel de garde rouge 3 a 8 ans",HIGH
 appellation,cremant,1,5,fast_aging,"BBR / Decanter : methode traditionnelle, boire 1-5 ans",MEDIUM
 appellation,cremant_d_alsace,1,5,fast_aging,"BBR : Cremant 12 mois lies min, boire 1-5 ans",MEDIUM
 appellation,cremant_de_bourgogne,1,4,fast_aging,"cremantbourgogne.fr : brut, 2-5 ans apres mise",HIGH
@@ -76,6 +89,7 @@ appellation,crozes_hermitage,2,8,standard_bell,Caves specialisees : Crozes-Hermi
 appellation,dolcetto_d_alba,1,4,fast_aging,"WineWiki : meilleur 1-3 ans, Superiore 5",MEDIUM
 appellation,douro,5,15,late_bell,"Wine Folly : Douro reds, tannins fermes 10-15 ans+",HIGH
 appellation,echezeaux,10,15,late_bell,"Guide Hachette : AOC Echezeaux (grand cru), garde 10 a 15 ans (jusqu'a 20 ans grands millesimes)",HIGH
+appellation,entre_deux_mers,1,3,fast_aging,"Guide Hachette (sous-appellation Haut-Benauge) : Entre-deux-Mers blanc sec 2 a 3 ans",MEDIUM
 appellation,etna_rosso,4,15,standard_bell,Nerello Mascalese : 5-15 ans selon producteur,MEDIUM
 appellation,fixin,5,10,standard_bell,"Guide Hachette : AOC Fixin, potentiel de garde rouge 5 a 10 ans",HIGH
 appellation,fleurie,2,5,fast_aging,"beaujolais.com : Fleurie, ideal 2-4 ans",HIGH
@@ -84,25 +98,35 @@ appellation,fronsac,5,15,late_bell,"Bordeaux.com : Fronsac, tres bon potentiel d
 appellation,gevrey_chambertin,6,18,late_bell,Gevrey-Chambertin village/premier cru aging; BIVB guidance,HIGH
 appellation,gigondas,4,15,twin_peak,Inter Rhone : Gigondas 10-15 ans,HIGH
 appellation,givry,3,8,standard_bell,idealwine / Hachette : Givry rouge 5-8 ans,HIGH
+appellation,grands_echezeaux,10,15,late_bell,"Guide Hachette : AOC Grands-Echezeaux, potentiel de garde 10 a 15 ans",HIGH
 appellation,graves,4,15,late_bell,"La Grande Cave : Graves rouge, garde 5-15 ans",MEDIUM
 appellation,haut_medoc,5,15,late_bell,"Goutdivin : Haut-Medoc, apogee 8-15 ans",MEDIUM
 appellation,hermitage,8,30,late_bell,Hermitage rouge (Syrah) long aging; Inter Rhone guidance,HIGH
 appellation,hermitage_blanc,4,20,twin_peak,Inter Rhone (Marsanne) : Hermitage blanc garde des decennies,HIGH
 appellation,jerez_fino,0,2,fast_aging,"Consejo Jerez : fino (vieillissement biologique) frais, sur sortie",HIGH
 appellation,jerez_oloroso,2,20,late_bell,"Consejo Jerez : oloroso (oxydatif), tres longue vie",MEDIUM
+appellation,julienas,3,7,standard_bell,"Guide Hachette : AOC Julienas, potentiel de garde 3 a 7 ans",HIGH
 appellation,jurancon,3,15,late_bell,"Vinatis : Jurancon moelleux, 2-15 ans voire decennies",MEDIUM
+appellation,ladoix,5,8,standard_bell,"Guide Hachette : AOC Ladoix, potentiel de garde rouge 5 a 8 ans",HIGH
 appellation,lalande_de_pomerol,5,10,standard_bell,"Vinatis : Lalande-de-Pomerol (Merlot), patienter 5 a 10 ans",HIGH
 appellation,langhe_nebbiolo,2,8,standard_bell,Profil Nebbiolo declasse / early-drinking,INFERRED
 appellation,languedoc,2,4,standard_bell,"Guide Hachette : Languedoc rouge 2-4 ans (jusqu'a 8-10 ans grands millesimes)",HIGH
+appellation,latricieres_chambertin,10,15,late_bell,"Guide Hachette : AOC Latricieres-Chambertin, potentiel de garde 10 a 15 ans",HIGH
 appellation,lirac,3,10,twin_peak,"Cru Sud Rhone : Lirac, garde 10-15 ans",MEDIUM
 appellation,listrac,5,15,late_bell,"Chateau Lamouline : Listrac-Medoc, apogee 8-15 ans",MEDIUM
+appellation,luberon,2,5,standard_bell,"Guide Hachette : AOC Luberon, potentiel de garde rouge 5 ans",HIGH
+appellation,lussac_saint_emilion,3,10,standard_bell,"Guide Hachette : AOC Lussac-Saint-Emilion, potentiel de garde rouge 5 a 10 ans",HIGH
 appellation,macon,2,5,early_bell,"bourgogne-wines.com : Macon, consommation jeune 2-5 ans",MEDIUM
 appellation,madeira,5,50,late_bell,"IVM Madeira : estufagem/canteiro, longevite extreme",MEDIUM
 appellation,madiran,5,20,late_bell,"Sommelier Update : Madiran (Tannat), longue garde tannique",HIGH
+appellation,maranges,2,5,early_bell,"Guide Hachette : AOC Maranges, potentiel de garde rouge 2 a 5 ans",HIGH
 appellation,margaux,8,20,late_bell,"Bordeaux Top Growth : Margaux, garde 10-20 ans (50+ grands crus)",HIGH
 appellation,marsannay,5,10,standard_bell,"Guide Hachette : AOC Marsannay, garde rouge 5 a 10 ans (jusqu'a 15 ans grands millesimes)",HIGH
+appellation,mazis_chambertin,10,15,late_bell,"Guide Hachette : AOC Mazis-Chambertin, potentiel de garde 10 a 15 ans",HIGH
+appellation,mediterranee,1,3,fast_aging,"Vin de Bacchus (caviste) : IGP Mediterranee, rouges a consommer jeunes",MEDIUM
 appellation,medoc,3,10,standard_bell,"Bordeaux Top Growth : Medoc generique, garde 3-10 ans",HIGH
 appellation,medoc_cru_classe,8,30,late_bell,Medoc Cru Classe (1855 classed growths) long aging; CIVB guidance,HIGH
+appellation,menetou_salon,1,3,early_bell,"Guide Hachette : AOC Menetou-Salon, potentiel de garde blanc 1 a 3 ans",HIGH
 appellation,mercurey,3,10,standard_bell,"idealwine : rouge 6-8, 1er cru 15-20",HIGH
 appellation,meursault,4,12,early_bell,"BBR : Meursault village ~5 ans, 1er cru 10-15+",HIGH
 appellation,minervois,2,4,standard_bell,"Guide Hachette : Minervois rouge 2-4 ans (jusqu'a 8-10 ans grands millesimes)",HIGH
@@ -111,6 +135,7 @@ appellation,montagne_saint_emilion,5,10,standard_bell,"Guide Hachette : Montagne
 appellation,montagny,3,6,early_bell,"Guide Hachette : AOC Montagny, potentiel de garde blanc 3 a 6 ans",HIGH
 appellation,montepulciano_d_abruzzo,3,10,standard_bell,"Meilleurs jusqu'a 15 ans, typique 4-7",MEDIUM
 appellation,monthelie,5,10,standard_bell,"Guide Hachette : AOC Monthelie, potentiel de garde rouge 5 a 10 ans",HIGH
+appellation,montlouis_sur_loire,2,5,standard_bell,"Guide Hachette : AOC Montlouis-sur-Loire, potentiel de garde sec 5 ans",HIGH
 appellation,montrachet,8,30,twin_peak,"Decanter : grand cru blanc, ouvre ~10 ans, garde 30+",HIGH
 appellation,morey_saint_denis,5,15,standard_bell,"Cote de Nuits : Morey-Saint-Denis, structure de garde",MEDIUM
 appellation,morgon,4,12,standard_bell,"Toutlevin : cru du Beaujolais de garde, ~10 ans",HIGH
@@ -118,6 +143,7 @@ appellation,moulin_a_vent,5,15,standard_bell,"Toutlevin : cru le plus de garde, 
 appellation,moulis,5,15,late_bell,"Guide Hachette : Moulis-en-Medoc, bon potentiel de garde",MEDIUM
 appellation,muscadet,2,10,early_bell,Vinous : cuvees de qualite vieillissent comme bourgogne village,MEDIUM
 appellation,muscadet_sevre_et_maine,2,7,early_bell,"Chambers Street Wines : Muscadet Sevre et Maine sur lie, boire 3-5 ans, top cuvees 10-20+",MEDIUM
+appellation,musigny,10,20,late_bell,"Guide Hachette : AOC Musigny, potentiel de garde rouge 10 a 50 ans selon le millesime (plafonne a 20)",HIGH
 appellation,nuits_saint_georges,5,15,standard_bell,"vins-bourgogne.fr : village 5-10, 1er cru 10-30",HIGH
 appellation,pauillac,8,25,late_bell,"CIVB / Bordeaux Top Growth : Pauillac, garde 15-25 ans",HIGH
 appellation,pays_d_herault,1,3,early_bell,"ma-cave-a-vin.fr : vins du Languedoc (IGP Pays d'Herault), garde 2-3 ans",MEDIUM
@@ -135,17 +161,22 @@ appellation,pouilly_fuisse,4,15,early_bell,"Guide Hachette : vin de garde, jusqu
 appellation,pouilly_fume,2,8,early_bell,"Vinous / Decanter : 2-3 ans, meilleurs 20-30 ans",MEDIUM
 appellation,priorat,5,20,late_bell,"Decanter : Garnacha/Carinena puissants, longue structure",MEDIUM
 appellation,prosecco,0,3,fast_aging,"Prosecco DOC/DOCG : ~1 an, hill wines 3-5",HIGH
+appellation,puisseguin_saint_emilion,3,10,standard_bell,"Guide Hachette : AOC Puisseguin-Saint-Emilion, potentiel de garde rouge 5 a 10 ans",HIGH
 appellation,puligny_montrachet,5,15,late_bell,Decanter / BBR : Puligny blanc 5-15 ans+,HIGH
 appellation,quarts_de_chaume,8,50,late_bell,"Quarts de Chaume Grand Cru (botrytis Chenin), multi-decennies",HIGH
 appellation,rasteau,4,12,twin_peak,Cru Sud Rhone (Grenache) : garde 10-15 ans,MEDIUM
 appellation,rias_baixas,1,6,early_bell,"DO Rias Baixas : Albarino sur lies, quelques annees",MEDIUM
 appellation,ribera_del_duero,5,20,late_bell,"Wine Scholar Guild : Reserva 10-15, Gran Reserva 20-25",HIGH
+appellation,richebourg,10,20,late_bell,"Guide Hachette : AOC Richebourg, potentiel de garde 10 a 20 ans",HIGH
 appellation,rioja_crianza,3,8,standard_bell,"Consejo Regulador Rioja : Crianza, cave 3-5 ans post-sortie",HIGH
 appellation,rioja_gran_reserva,8,30,late_bell,Consejo Regulador Rioja : Gran Reserva 10-30 ans,HIGH
 appellation,rioja_reserva,5,15,late_bell,"Consejo Regulador Rioja : Reserva, cave 8-10 ans",HIGH
+appellation,romanee_saint_vivant,10,20,late_bell,"Guide Hachette : AOC Romanee-Saint-Vivant, potentiel de garde 10 a 20 ans",HIGH
 appellation,rosso_di_montalcino,3,10,standard_bell,Consorzio : Sangiovese early-drinking (1 an min),MEDIUM
 appellation,rully,4,5,early_bell,"Guide Hachette : AOC Rully, potentiel de garde rouge 4 a 5 ans, blanc 3 ans",HIGH
+appellation,saint_amour,1,4,standard_bell,"Guide Hachette : AOC Saint-Amour, potentiel de garde 1 a 4 ans",HIGH
 appellation,saint_aubin,6,10,standard_bell,"Guide Hachette : AOC Saint-Aubin, garde blanc 6 a 10 ans (jusqu'a 15 ans grands millesimes)",HIGH
+appellation,saint_chinian,2,5,standard_bell,"Guide Hachette : AOC Saint-Chinian, potentiel de garde rouge 4 a 5 ans",HIGH
 appellation,saint_emilion,5,15,late_bell,"La Grande Cave : Saint-Emilion, garde 10-15 ans",HIGH
 appellation,saint_emilion_grand_cru,8,25,late_bell,"Guide Hachette : Saint-Emilion Grand Cru, apogee 8-25 ans",HIGH
 appellation,saint_estephe,8,25,late_bell,"Bordeaux Top Growth : Saint-Estephe, structure robuste, longue garde",HIGH
@@ -165,6 +196,7 @@ appellation,savennieres,5,20,early_bell,"InterLoire : Chenin sec schiste, blanc 
 appellation,savigny_les_beaune,5,15,standard_bell,"Guide Hachette : AOC Savigny-les-Beaune, potentiel de garde rouge 5 a 15 ans",HIGH
 appellation,taurasi,8,25,late_bell,"Min 3 ans, 'Barolo du Sud' (Aglianico), 10-30 ans",HIGH
 appellation,tavel,1,4,fast_aging,CIVP / Tavel : rose de garde 2-4 ans,HIGH
+appellation,terrasses_du_larzac,2,10,standard_bell,"Carrefour Ma Cave : AOP Terrasses du Larzac, garde 3 a 5 ans, meilleurs vins plus de 10 ans",MEDIUM
 appellation,toro,5,18,late_bell,Tinta de Toro : rouges tanniques intenses,MEDIUM
 appellation,touraine,1,4,fast_aging,"La Cave Eclairee : Touraine (dominante Sauvignon blanc), a boire jeune 3-5 ans max",MEDIUM
 appellation,vacqueyras,3,12,twin_peak,Crus Sud Rhone : Vacqueyras 10-15 ans,HIGH
@@ -175,6 +207,7 @@ appellation,ventoux,3,5,standard_bell,"Guide Hachette : Ventoux rouge 3-5 ans",H
 appellation,vin_jaune,8,50,late_bell,Percee du Vin Jaune : garde plusieurs decennies,HIGH
 appellation,vinho_verde,1,5,early_bell,"The Wine Society : surtout jeune, Alvarinho 5-10 ans",MEDIUM
 appellation,vino_nobile_di_montepulciano,4,15,late_bell,Min 2 ans ; 10-20 ans grands millesimes,MEDIUM
+appellation,vire_clesse,5,6,early_bell,"Guide Hachette : AOC Vire-Clesse, potentiel de garde 5 a 6 ans",HIGH
 appellation,volnay,4,12,standard_bell,Club Amphores : Volnay rouge 5-10 ans,HIGH
 appellation,vosne_romanee,6,20,late_bell,"Total Grand Cru : village 10-20, 1er cru 15-30",HIGH
 appellation,vougeot,6,18,late_bell,Clos de Vougeot : garde 10-30 grand cru,MEDIUM
