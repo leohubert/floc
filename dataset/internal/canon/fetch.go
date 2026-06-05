@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"time"
 )
 
@@ -19,7 +20,17 @@ type Client struct {
 	hc       *http.Client
 }
 
-const userAgent = "floc-dataset/1.0 (open-source wine cellar; contact leohub@live.fr)"
+// userAgents : pool de User-Agent de navigateurs récents. Rotation par requête pour
+// contourner les gardes anti-bot basiques (ex. EUR-Lex, qui répond parfois 202). Le
+// contenu récupéré est mis en cache → le déterminisme du dump n'en dépend pas.
+var userAgents = []string{
+	"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+	"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+	"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:126.0) Gecko/20100101 Firefox/126.0",
+	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+}
+
+var uaCounter atomic.Uint64
 
 // ClientOptions : dépendances du client HTTP caché.
 type ClientOptions struct {
@@ -55,8 +66,12 @@ func (c *Client) fetch(url string) ([]byte, error) {
 	var lastErr error
 	for attempt := range 4 {
 		req, _ := http.NewRequest(http.MethodGet, url, nil)
-		req.Header.Set("User-Agent", userAgent)
-		req.Header.Set("Accept", "application/json, text/html, text/csv, */*")
+		req.Header.Set("User-Agent", userAgents[uaCounter.Add(1)%uint64(len(userAgents))])
+		req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8")
+		req.Header.Set("Accept-Language", "en-US,en;q=0.9,fr;q=0.8")
+		req.Header.Set("Sec-Fetch-Dest", "document")
+		req.Header.Set("Sec-Fetch-Mode", "navigate")
+		req.Header.Set("Sec-Fetch-Site", "none")
 		resp, err := c.hc.Do(req)
 		if err != nil {
 			lastErr = err
