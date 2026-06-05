@@ -4,14 +4,7 @@
 // la maturité est calculée dynamiquement à partir de l'année courante.
 package apogee
 
-import (
-	"encoding/csv"
-	"math"
-	"strconv"
-	"strings"
-
-	_ "embed"
-)
+import "math"
 
 // ── Paramètres globaux (lèvent O-2 ; identiques au POC) ──────────────────────
 
@@ -93,44 +86,58 @@ type Result struct {
 	Window      Window
 }
 
-// ── Table de référence (embarquée) ───────────────────────────────────────────
-
-//go:embed reference_table.csv
-var referenceCSV []byte
-
 // Table indexe les règles par (keyLevel, key).
 type Table struct{ index map[string]rule }
 
 func key(level, k string) string { return level + "\x00" + k }
 
-// Options : configuration du moteur d'apogée. Vide aujourd'hui (la table est
-// embarquée) ; extensible (ex. chemin CSV override) sans casser les appelants.
-type Options struct{}
+// Rule : une règle de fenêtre de garde fournie au moteur (slugs FR déjà résolus).
+// Image applicative de floc.dataset.v1.ApogeeRule, découplée du proto.
+type Rule struct {
+	KeyLevel   string // "type" | "grape" | "region+grape" | "appellation"
+	Key        string
+	DrinkFrom  int
+	DrinkTo    int
+	Profile    string // "fast_aging" | "early_bell" | "standard_bell" | "late_bell" | "twin_peak"
+	Confidence string // "OFFICIAL" | "HIGH" | "MEDIUM" | "LOW" | "INFERRED"
+}
 
-// New charge la table embarquée (seedée, citée). Panique si le CSV embarqué est
-// corrompu — c'est un asset de build, son intégrité est non négociable.
-func New(_ Options) *Table {
-	r := csv.NewReader(strings.NewReader(string(referenceCSV)))
-	rows, err := r.ReadAll()
-	if err != nil {
-		panic("apogee: table de référence embarquée illisible: " + err.Error())
+// Options : configuration du moteur. Rules = table distribuée (dataset). Le socle
+// des 6 types (baseTypeRules) est toujours ajouté pour garantir « 0 UNKNOWN » même
+// sans dump ; les Rules fournies le recouvrent pour les mêmes clés.
+type Options struct {
+	Rules []Rule
+}
+
+// baseTypeRules : socle minimal des 6 types, en dur (filet « 0 UNKNOWN »). Mêmes
+// valeurs que les lignes 'type' de la table distribuée — qui les recouvre quand le
+// dump est présent. Seul vestige volontaire de données dans le binaire.
+func baseTypeRules() []Rule {
+	return []Rule{
+		{"type", "rouge", 2, 8, "standard_bell", "LOW"},
+		{"type", "blanc_sec", 1, 5, "early_bell", "LOW"},
+		{"type", "rose", 0, 2, "fast_aging", "LOW"},
+		{"type", "petillant", 1, 4, "early_bell", "LOW"},
+		{"type", "doux", 3, 15, "late_bell", "LOW"},
+		{"type", "orange", 1, 8, "standard_bell", "MEDIUM"},
 	}
-	idx := make(map[string]rule, len(rows))
-	for i, row := range rows {
-		if i == 0 || len(row) < 7 { // en-tête / ligne courte
-			continue
+}
+
+// New construit la table de lookup. Le socle des types est posé en premier, puis la
+// table distribuée le recouvre/complète (dernier écrit gagne par clé).
+func New(opts Options) *Table {
+	idx := make(map[string]rule, len(opts.Rules)+6)
+	put := func(r Rule) {
+		idx[key(r.KeyLevel, r.Key)] = rule{
+			keyLevel: r.KeyLevel, key: r.Key, drinkFrom: r.DrinkFrom,
+			drinkTo: r.DrinkTo, profile: r.Profile, confidence: r.Confidence,
 		}
-		from, _ := strconv.Atoi(strings.TrimSpace(row[2]))
-		to, _ := strconv.Atoi(strings.TrimSpace(row[3]))
-		ru := rule{
-			keyLevel:   strings.TrimSpace(row[0]),
-			key:        strings.TrimSpace(row[1]),
-			drinkFrom:  from,
-			drinkTo:    to,
-			profile:    strings.TrimSpace(row[4]),
-			confidence: strings.TrimSpace(row[6]),
-		}
-		idx[key(ru.keyLevel, ru.key)] = ru
+	}
+	for _, r := range baseTypeRules() {
+		put(r)
+	}
+	for _, r := range opts.Rules {
+		put(r)
 	}
 	return &Table{index: idx}
 }

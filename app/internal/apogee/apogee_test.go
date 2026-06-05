@@ -14,7 +14,11 @@ var _ = Describe("Maturity", func() {
 	var tbl *Table
 
 	BeforeEach(func() {
-		tbl = New(Options{})
+		// Le socle des 6 types est fourni par New(). On n'injecte que la règle
+		// d'appellation testée — les autres entrées retombent sur le socle.
+		tbl = New(Options{Rules: []Rule{
+			{KeyLevel: "appellation", Key: "margaux", DrinkFrom: 8, DrinkTo: 20, Profile: "late_bell", Confidence: "HIGH"},
+		}})
 	})
 
 	DescribeTable("parité avec le moteur Python (today=2026)",
