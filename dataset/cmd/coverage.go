@@ -28,7 +28,7 @@ func Coverage(args []string) {
 	fmt.Printf("Spécificité   : %.1f%% résolus mieux que le socle 'type'\n\n", rep.SpecificPct)
 
 	fmt.Println("Résolution par niveau (du + précis au + vague) :")
-	for _, lvl := range []string{"style", "appellation", "cru", "region+grape", "grape", "type"} {
+	for _, lvl := range []string{"style", "appellation", "cru", "region+grape", "grape", "region+color", "type"} {
 		n := rep.ByLevel[lvl]
 		fmt.Printf("  %-13s %8d  (%.1f%%)\n", lvl, n, pctOf(n, rep.WineCount))
 	}
@@ -37,7 +37,7 @@ func Coverage(args []string) {
 		rep.BiodynamicCount, rep.PetNatCount)
 	if rep.PetNatCount > 0 {
 		fmt.Printf("  PetNat résolvent aujourd'hui : ")
-		for _, lvl := range []string{"style", "appellation", "cru", "region+grape", "grape", "type"} {
+		for _, lvl := range []string{"style", "appellation", "cru", "region+grape", "grape", "region+color", "type"} {
 			if n := rep.PetNatByLevel[lvl]; n > 0 {
 				fmt.Printf("%s=%d ", lvl, n)
 			}

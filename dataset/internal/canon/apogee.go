@@ -27,6 +27,7 @@ var apogeeKeyLevel = map[string]stdv1.ApogeeKeyLevel{
 	"appellation":  stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_APPELLATION,
 	"cru":          stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_CRU,
 	"style":        stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_STYLE,
+	"region+color": stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_REGION_COLOR,
 }
 
 var apogeeConfidence = map[string]stdv1.Confidence{

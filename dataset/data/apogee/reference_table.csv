@@ -296,3 +296,23 @@ cru,bourgogne_grand_cru_blanc,15,20,late_bell,burgundywine.com : grand cru blanc
 cru,bourgogne_premier_cru_rouge,7,15,standard_bell,burgundywine.com : premier cru 8-15 ans (blog/aging-burgundy-wine),HIGH
 cru,bourgogne_premier_cru_blanc,5,10,standard_bell,burgundywine.com : Village et Premier Cru blanc 5-10 ans (blog/aging-burgundy-wine),MEDIUM
 cru,alsace_grand_cru,3,15,twin_peak,"CIVA Grands Crus : meilleurs 5-10, Riesling GC 10-15+ (repris de l'appellation pour lieux-dits nommes)",HIGH
+region+color,alsace+blanc_sec,3,15,twin_peak,"Alsace blanc : Riesling cepage le plus plante (21%, cepage noble) ; Riesling jeune puis 2e apogee, 20 ans+ (Wikipedia Alsace + Wine Enthusiast)",MEDIUM
+region+color,bordeaux+rouge,4,15,standard_bell,"Bordeaux rouge domine par le Merlot (62% des surfaces) assemble au Cabernet ; Merlot garde 3-12 ans (Wikipedia Bordeaux wine + Heritage Vine)",LOW
+region+color,burgundy+blanc_sec,2,8,early_bell,"Bourgogne blanc = Chardonnay quasi exclusif (~97-100%) ; Chardonnay garde 2-8 ans (Wikipedia Burgundy wine + Heritage Vine)",MEDIUM
+region+color,burgundy+rouge,3,10,standard_bell,"Bourgogne rouge = Pinot Noir a 100% ; Pinot Noir garde ~3-10 ans (Wikipedia Burgundy wine + Heritage Vine)",MEDIUM
+region+color,castilla_y_leon+rouge,5,18,late_bell,"Castille-et-Leon rouge domine par le Tempranillo (~95% en Ribera del Duero) ; Reserva 10-15 ans, Gran Reserva 20-25 (WineTourism + Vivino)",MEDIUM
+region+color,loire+blanc_sec,2,8,early_bell,"Loire blanc : Sauvignon Blanc le plus plante (Sancerre/styles secs jeunes) ; boire 2-8 ans (Wikipedia Loire Valley + Vinous)",LOW
+region+color,mendoza+rouge,3,12,standard_bell,"Mendoza rouge domine par le Malbec (~75% du Malbec argentin) ; Malbec garde 5-10 ans typique (Wine-Searcher + Wine Folly)",MEDIUM
+region+color,mosel+blanc_sec,3,15,twin_peak,"Mosel blanc domine par le Riesling (~60% des surfaces) ; Riesling jeune puis 2e apogee, 20 ans+ (Wikipedia Mosel + Wine Enthusiast)",MEDIUM
+region+color,niederosterreich+blanc_sec,2,12,early_bell,"Basse-Autriche blanc domine par le Gruner Veltliner (44% des plants) ; classique 2 ans, top Wachau longue garde (austrianwine.com)",MEDIUM
+region+color,oregon+rouge,3,12,standard_bell,"Oregon rouge domine par le Pinot Noir (59% des surfaces) ; Pinot Noir garde ~3-12 ans (Oregon Wine Board + Decanter)",MEDIUM
+region+color,piedmont+rouge,6,20,late_bell,"Piemont rouge : style dominant Nebbiolo (Barolo/Barbaresco) ; Nebbiolo garde 6-20 ans (Wikipedia Piedmont wine + Decanter)",MEDIUM
+region+color,rhone+rouge,4,15,twin_peak,"Rhone rouge domine par le Grenache (plus de 90% des Cotes du Rhone) en GSM ; Grenache 5-20 ans dumb-stage puis plateau (cotesdurhone.com)",LOW
+region+color,rioja+rouge,4,15,late_bell,"Rioja rouge domine par le Tempranillo (87% des surfaces rouges) ; Reserva 8-10 ans, plus pour Gran Reserva (Wikipedia Rioja + Vivino)",MEDIUM
+region+color,sicily+rouge,4,10,standard_bell,"Sicile rouge domine par le Nero d'Avola (cepage rouge le plus important de l'ile) ; garde 4-10 ans (Wikipedia Nero d'Avola + Vinovest)",MEDIUM
+region+color,south_australia+rouge,5,20,late_bell,"South Australia rouge domine par le Shiraz (coeur en Barossa) ; garde 20 ans standard, 30+ courant (Wine Australia + Club Oenologique)",MEDIUM
+region+color,tuscany+rouge,3,12,standard_bell,"Toscane rouge domine par le Sangiovese (Chianti/Brunello) ; garde moyenne 3-12 ans (Wikipedia Sangiovese + Consorzio Chianti/WSET)",MEDIUM
+region+color,veneto+rouge,1,6,early_bell,"Venetie rouge domine par la Corvina (Valpolicella/Bardolino, vins legers) ; boire jeune quelques annees (Wikipedia Corvina)",LOW
+region+color,victoria+rouge,4,15,late_bell,"Victoria rouge : Shiraz cepage rouge dominant (plus de 25% du crush) ; Shiraz garde 4-15 ans (SevenFifty Daily + Wine Australia)",LOW
+region+color,washington+rouge,5,18,late_bell,"Washington rouge domine par le Cabernet Sauvignon (28% de la production) ; Cabernet garde 7-20 ans (Washington Wine Commission)",LOW
+region+color,western_australia+rouge,5,20,late_bell,"Western Australia rouge : Cabernet Sauvignon phare (Margaret River) ; Cabernet garde 7-20 ans (Wine Australia + Heritage Vine)",LOW

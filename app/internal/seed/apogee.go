@@ -16,6 +16,7 @@ var apogeeKeyLevelSlug = map[stdv1.ApogeeKeyLevel]string{
 	stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_APPELLATION:  "appellation",
 	stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_CRU:          "cru",
 	stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_STYLE:        "style",
+	stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_REGION_COLOR: "region+color",
 }
 
 var apogeeProfileSlug = map[stdv1.ApogeeProfile]string{

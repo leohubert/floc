@@ -116,6 +116,8 @@ func (b *business) Coverage(_ context.Context, dir string) (*CoverageReport, err
 			level = "region+grape"
 		case has("grape", grape):
 			level = "grape"
+		case region != "" && has("region+color", region+"+"+typeKey):
+			level = "region+color"
 		}
 		rep.ByLevel[level]++
 
@@ -193,6 +195,8 @@ func apogeeLevelSlug(l stdv1.ApogeeKeyLevel) string {
 		return "cru"
 	case stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_STYLE:
 		return "style"
+	case stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_REGION_COLOR:
+		return "region+color"
 	default:
 		return "unspecified"
 	}

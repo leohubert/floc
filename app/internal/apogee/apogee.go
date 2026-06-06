@@ -206,6 +206,12 @@ func candidateKeys(b Bottle) [][2]string {
 	if b.Grape != "" {
 		keys = append(keys, [2]string{"grape", b.Grape})
 	}
+	// Filet grossier : région × couleur (style régional dominant), juste au-dessus du
+	// socle. Capte les vins sans appellation/cépage fiable mais à région connue
+	// (New World surtout). Confiance volontairement MEDIUM/LOW dans la table.
+	if b.Region != "" && b.WineTypeKey != "" {
+		keys = append(keys, [2]string{"region+color", b.Region + "+" + b.WineTypeKey})
+	}
 	keys = append(keys, [2]string{"type", b.WineTypeKey}) // socle
 	return keys
 }

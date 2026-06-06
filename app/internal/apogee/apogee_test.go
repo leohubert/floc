@@ -20,6 +20,7 @@ var _ = Describe("Maturity", func() {
 			{KeyLevel: "appellation", Key: "margaux", DrinkFrom: 8, DrinkTo: 20, Profile: "late_bell", Confidence: "HIGH"},
 			{KeyLevel: "style", Key: "champagne_millesime", DrinkFrom: 6, DrinkTo: 25, Profile: "late_bell", Confidence: "INFERRED"},
 			{KeyLevel: "cru", Key: "bourgogne_grand_cru_rouge", DrinkFrom: 6, DrinkTo: 20, Profile: "late_bell", Confidence: "HIGH"},
+			{KeyLevel: "region+color", Key: "piedmont+rouge", DrinkFrom: 6, DrinkTo: 20, Profile: "late_bell", Confidence: "MEDIUM"},
 		}})
 	})
 
@@ -83,6 +84,29 @@ var _ = Describe("Maturity", func() {
 		Expect(r.Window.Source).To(Equal("reference:cru"))
 		Expect(r.Window.DrinkFrom).To(Equal(6))
 		Expect(r.Window.DrinkTo).To(Equal(20))
+	})
+
+	It("retombe sur region+color quand ni appellation ni cépage ne matchent (filet New World)", func() {
+		// Un vin sans appellation ni cépage fiable mais à région connue : le filet
+		// région×couleur l'éloigne du socle 'type' vague.
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Region: "piedmont"}, today)
+		Expect(r.Window.Source).To(Equal("reference:region+color"))
+		Expect(r.Window.DrinkFrom).To(Equal(6))
+		Expect(r.Window.DrinkTo).To(Equal(20))
+	})
+
+	It("le cépage (et l'appellation) priment sur le filet region+color", func() {
+		t2 := New(Options{Rules: []Rule{
+			{KeyLevel: "grape", Key: "nebbiolo", DrinkFrom: 6, DrinkTo: 20, Profile: "late_bell", Confidence: "MEDIUM"},
+			{KeyLevel: "region+color", Key: "piedmont+rouge", DrinkFrom: 3, DrinkTo: 8, Profile: "standard_bell", Confidence: "LOW"},
+		}})
+		r := t2.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Region: "piedmont", Grape: "nebbiolo"}, today)
+		Expect(r.Window.Source).To(Equal("reference:grape")) // plus spécifique que le filet régional
+	})
+
+	It("sans région, region+color ne s'applique pas — on garde le socle type", func() {
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge"}, today)
+		Expect(r.Window.Source).To(Equal("reference:type"))
 	})
 
 	It("donne la priorité à l'appellation précise sur le cru", func() {
