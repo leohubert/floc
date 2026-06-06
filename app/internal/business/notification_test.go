@@ -17,8 +17,9 @@ import (
 	"github.com/floc/floc/internal/store"
 )
 
-// apogeeForTest : moteur d'apogée réel (table embarquée) ; le socle « type »
-// couvre 100 % donc tout vin rouge résout vers un palier connu.
+// apogeeForTest : moteur d'apogée réduit à son socle de types (la table complète
+// vient du dump en prod) ; le socle « type » couvre 100 % donc tout vin rouge
+// résout vers un palier connu.
 func apogeeForTest() *apogee.Table { return apogee.New(apogee.Options{}) }
 
 // testBottle : une bouteille de rouge en cave, millésime ancien pour garantir

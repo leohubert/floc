@@ -14,7 +14,14 @@ var _ = Describe("Maturity", func() {
 	var tbl *Table
 
 	BeforeEach(func() {
-		tbl = New(Options{})
+		// Le socle des 6 types est fourni par New(). On n'injecte que la règle
+		// d'appellation testée — les autres entrées retombent sur le socle.
+		tbl = New(Options{Rules: []Rule{
+			{KeyLevel: "appellation", Key: "margaux", DrinkFrom: 8, DrinkTo: 20, Profile: "late_bell", Confidence: "HIGH"},
+			{KeyLevel: "style", Key: "champagne_millesime", DrinkFrom: 6, DrinkTo: 25, Profile: "late_bell", Confidence: "INFERRED"},
+			{KeyLevel: "cru", Key: "bourgogne_grand_cru_rouge", DrinkFrom: 6, DrinkTo: 20, Profile: "late_bell", Confidence: "HIGH"},
+			{KeyLevel: "region+color", Key: "piedmont+rouge", DrinkFrom: 6, DrinkTo: 20, Profile: "late_bell", Confidence: "MEDIUM"},
+		}})
 	})
 
 	DescribeTable("parité avec le moteur Python (today=2026)",
@@ -59,6 +66,98 @@ var _ = Describe("Maturity", func() {
 		Entry("doux", "doux"),
 		Entry("orange", "orange"),
 	)
+
+	It("résout un champagne millésimé sur le style de garde (corrige le bug 2006)", func() {
+		// Un champagne portant une année EST un vin de garde ; le style prioritaire
+		// l'éloigne de la fenêtre courte du champagne générique (NV-biaisé, 2-8 ans).
+		r := tbl.Maturity(Bottle{Vintage: 2006, WineTypeKey: "petillant", Style: "champagne_millesime"}, today)
+		Expect(r.Window.Source).To(Equal("reference:style"))
+		Expect(r.Window.DrinkFrom).To(Equal(6))
+		Expect(r.Window.DrinkTo).To(Equal(25))
+		Expect(r.Window.Profile).To(Equal("late_bell"))
+		Expect(r.Status).To(Equal(StatusDrinkNow))
+		Expect(r.Status).ToNot(Equal(StatusPastPeak)) // avant : un 2006 ressortait "sur le déclin"
+	})
+
+	It("retombe sur le niveau de cru quand l'appellation précise est absente", func() {
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Cru: "bourgogne_grand_cru_rouge"}, today)
+		Expect(r.Window.Source).To(Equal("reference:cru"))
+		Expect(r.Window.DrinkFrom).To(Equal(6))
+		Expect(r.Window.DrinkTo).To(Equal(20))
+	})
+
+	It("retombe sur region+color quand ni appellation ni cépage ne matchent (filet New World)", func() {
+		// Un vin sans appellation ni cépage fiable mais à région connue : le filet
+		// région×couleur l'éloigne du socle 'type' vague.
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Region: "piedmont"}, today)
+		Expect(r.Window.Source).To(Equal("reference:region+color"))
+		Expect(r.Window.DrinkFrom).To(Equal(6))
+		Expect(r.Window.DrinkTo).To(Equal(20))
+	})
+
+	It("le cépage (et l'appellation) priment sur le filet region+color", func() {
+		t2 := New(Options{Rules: []Rule{
+			{KeyLevel: "grape", Key: "nebbiolo", DrinkFrom: 6, DrinkTo: 20, Profile: "late_bell", Confidence: "MEDIUM"},
+			{KeyLevel: "region+color", Key: "piedmont+rouge", DrinkFrom: 3, DrinkTo: 8, Profile: "standard_bell", Confidence: "LOW"},
+		}})
+		r := t2.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Region: "piedmont", Grape: "nebbiolo"}, today)
+		Expect(r.Window.Source).To(Equal("reference:grape")) // plus spécifique que le filet régional
+	})
+
+	It("sans région, region+color ne s'applique pas — on garde le socle type", func() {
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge"}, today)
+		Expect(r.Window.Source).To(Equal("reference:type"))
+	})
+
+	It("donne la priorité à l'appellation précise sur le cru", func() {
+		// Une appellation listée (margaux) prime sur la clé de cru, plus générique.
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Appellation: "margaux", Cru: "bourgogne_grand_cru_rouge"}, today)
+		Expect(r.Window.Source).To(Equal("reference:appellation"))
+		Expect(r.Window.DrinkTo).To(Equal(20))
+	})
+
+	It("étire la fenêtre selon la cotation de millésime, de façon bornée", func() {
+		// Un grand millésime (EXCEPTIONAL → +25 %) allonge la garde sans exploser.
+		t2 := New(Options{
+			Rules:          []Rule{{KeyLevel: "appellation", Key: "rioja_reserva", DrinkFrom: 5, DrinkTo: 15, Profile: "late_bell", Confidence: "HIGH"}},
+			VintageRatings: []VintageRating{{RegionKey: "rioja", Vintage: 2005, Tier: "EXCEPTIONAL"}},
+		})
+		r := t2.Maturity(Bottle{Vintage: 2005, WineTypeKey: "rouge", Region: "rioja", Appellation: "rioja_reserva"}, today)
+		Expect(r.Window.DrinkFrom).To(Equal(5)) // pivot inchangé
+		Expect(r.Window.DrinkTo).To(Equal(18))  // 5 + round(10 * 1.25) = 18
+	})
+
+	It("ne module pas une région/année sans cotation (neutre)", func() {
+		t2 := New(Options{
+			Rules:          []Rule{{KeyLevel: "appellation", Key: "rioja_reserva", DrinkFrom: 5, DrinkTo: 15, Profile: "late_bell", Confidence: "HIGH"}},
+			VintageRatings: []VintageRating{{RegionKey: "rioja", Vintage: 2005, Tier: "EXCEPTIONAL"}},
+		})
+		r := t2.Maturity(Bottle{Vintage: 2002, WineTypeKey: "rouge", Region: "rioja", Appellation: "rioja_reserva"}, today)
+		Expect(r.Window.DrinkFrom).To(Equal(5))
+		Expect(r.Window.DrinkTo).To(Equal(15)) // 2002 non coté → fenêtre inchangée
+	})
+
+	It("une garde par-vin externe fixe la borne haute réelle, en gardant l'entrée de la référence", func() {
+		// Vinatis 'to_drink_until' sur CE vin → borne haute réelle ; l'entrée (8) et le
+		// profil restent ceux de l'appellation margaux (8-20). Confiance HIGH, source externe.
+		du := 18
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Appellation: "margaux", DrinkUntil: &du}, today)
+		Expect(r.Window.Source).To(Equal("external"))
+		Expect(r.Window.Confidence).To(Equal("HIGH"))
+		Expect(r.Window.DrinkFrom).To(Equal(8))
+		Expect(r.Window.DrinkTo).To(Equal(18))
+		Expect(r.Window.Profile).To(Equal("late_bell"))
+	})
+
+	It("l'override déclaratif prime sur la garde par-vin externe", func() {
+		du := 18
+		r := tbl.Maturity(Bottle{
+			Vintage: 2015, WineTypeKey: "rouge", Appellation: "margaux", DrinkUntil: &du,
+			Override: &Override{DrinkFrom: 5, DrinkTo: 25},
+		}, today)
+		Expect(r.Window.Source).To(Equal("override"))
+		Expect(r.Window.DrinkTo).To(Equal(25))
+	})
 
 	Context("quand l'utilisateur fixe un override", func() {
 		It("prend la fenêtre de l'override avec la confiance maximale", func() {

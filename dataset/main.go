@@ -15,8 +15,10 @@ import (
 
 func main() {
 	commands := map[string]func(args []string){
-		"build":  cmd.Build,
-		"verify": cmd.Verify,
+		"build":      cmd.Build,
+		"verify":     cmd.Verify,
+		"coverage":   cmd.Coverage,
+		"matchprobe": cmd.MatchProbe,
 	}
 	cmdName := "build"
 	if len(os.Args) >= 2 {

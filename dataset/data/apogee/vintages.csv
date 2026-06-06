@@ -1,0 +1,46 @@
+region_key,vintage,tier,source,confidence
+porto,1945,EXCELLENT,Millesime de Porto en declaration generale (IVDP + maisons) - en.wikipedia.org/wiki/Vintage_Port,HIGH
+porto,1947,EXCELLENT,Millesime de Porto en declaration generale (IVDP + maisons) - en.wikipedia.org/wiki/Vintage_Port,HIGH
+porto,1955,EXCELLENT,Millesime de Porto en declaration generale (IVDP + maisons) - en.wikipedia.org/wiki/Vintage_Port,HIGH
+porto,1960,EXCELLENT,Millesime de Porto en declaration generale (IVDP + maisons) - en.wikipedia.org/wiki/Vintage_Port,HIGH
+porto,1963,EXCELLENT,Millesime de Porto en declaration generale (IVDP + Symington/Taylor) - taylor.pt/en/port-wine/classic-vintage,HIGH
+porto,1966,EXCELLENT,Millesime de Porto en declaration generale (IVDP + Symington/Taylor) - taylor.pt/en/port-wine/classic-vintage,HIGH
+porto,1970,EXCELLENT,Millesime de Porto en declaration generale (IVDP + Symington/Taylor) - taylor.pt/en/port-wine/classic-vintage,HIGH
+porto,1975,EXCELLENT,Millesime de Porto en declaration generale (IVDP + Symington/Taylor) - taylor.pt/en/port-wine/classic-vintage,HIGH
+porto,1977,EXCELLENT,Millesime de Porto en declaration generale (IVDP + Symington/Taylor) - taylor.pt/en/port-wine/classic-vintage,HIGH
+porto,1980,EXCELLENT,Millesime de Porto en declaration generale (IVDP + Symington/Taylor) - taylor.pt/en/port-wine/classic-vintage,HIGH
+porto,1983,EXCELLENT,Millesime de Porto en declaration generale (IVDP + Symington/Taylor) - taylor.pt/en/port-wine/classic-vintage,HIGH
+porto,1985,EXCELLENT,Millesime de Porto en declaration generale (IVDP + Symington/Taylor) - taylor.pt/en/port-wine/classic-vintage,HIGH
+porto,1994,EXCELLENT,Millesime de Porto en declaration generale (IVDP + maisons) - en.wikipedia.org/wiki/Vintage_Port,HIGH
+porto,1997,EXCELLENT,Millesime de Porto en declaration generale (IVDP + maisons) - en.wikipedia.org/wiki/Vintage_Port,HIGH
+porto,2000,EXCELLENT,Millesime de Porto en declaration generale (Symington how-we-decide) - symington.com,HIGH
+porto,2003,EXCELLENT,Millesime de Porto en declaration generale (Symington how-we-decide) - symington.com,HIGH
+porto,2007,EXCELLENT,Millesime de Porto en declaration generale (Symington how-we-decide) - symington.com,HIGH
+porto,2011,EXCELLENT,Millesime de Porto en declaration generale (Symington how-we-decide) - symington.com,HIGH
+porto,2016,EXCELLENT,Millesime de Porto en declaration generale (Symington how-we-decide) - symington.com,HIGH
+porto,2017,EXCELLENT,Millesime de Porto en declaration generale (Symington how-we-decide) - symington.com,HIGH
+rioja,2001,EXCEPTIONAL,DOCa Rioja calificacion oficial Excelente (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2002,GOOD,DOCa Rioja calificacion oficial Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2003,GOOD,DOCa Rioja calificacion oficial Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2004,EXCEPTIONAL,DOCa Rioja calificacion oficial Excelente (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2005,EXCEPTIONAL,DOCa Rioja calificacion oficial Excelente (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2006,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2007,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2008,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2009,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2010,EXCEPTIONAL,DOCa Rioja calificacion oficial Excelente (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2011,EXCEPTIONAL,DOCa Rioja calificacion oficial Excelente (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2012,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2013,GOOD,DOCa Rioja calificacion oficial Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2014,GOOD,DOCa Rioja calificacion oficial Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2015,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2016,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2017,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2018,GOOD,DOCa Rioja calificacion oficial Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2019,EXCEPTIONAL,DOCa Rioja calificacion oficial Excelente (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2020,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2021,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2022,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2023,EXCELLENT,DOCa Rioja calificacion oficial Muy Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2024,GOOD,DOCa Rioja calificacion oficial Buena (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL
+rioja,2025,EXCEPTIONAL,DOCa Rioja calificacion oficial Excelente (Consejo Regulador) - riojawine.com/en/discover-rioja-wine/quality-and-the-controls/vintages,OFFICIAL

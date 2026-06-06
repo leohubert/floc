@@ -253,7 +253,7 @@ func (b *business) EvaluateNotifications(ctx context.Context) error {
 	year := time.Now().Year()
 	statuses := make([]bottleStatus, 0, len(bottles))
 	for _, bottle := range bottles {
-		m := computeMaturity(b.Apogee, bottle, year)
+		m := computeMaturity(b.Apogee, b.AgingWindows, bottle, year)
 		if m.Status == stdv1.MaturityStatus_MATURITY_STATUS_UNKNOWN ||
 			m.Status == stdv1.MaturityStatus_MATURITY_STATUS_UNSPECIFIED {
 			continue

@@ -87,13 +87,18 @@ func Bootstrap(cmdName string, run func(ctx context.Context, env Env, services S
 		UserAgent: "Floc/" + cfg.Version + " (self-hosted wine cellar)",
 	})
 
+	apogeeRules := apperr.Must(seed.LoadApogeeRules(cfg.DumpDir))
+	vintageRatings := apperr.Must(seed.LoadVintageRatings(cfg.DumpDir))
+	agingWindows := apperr.Must(seed.LoadAgingWindows(cfg.DumpDir))
+
 	bsn := business.NewBusiness(business.Options{
-		Store:   st,
-		Apogee:  apogee.New(apogee.Options{}),
-		Photos:  photos,
-		OFF:     offClient,
-		Notify:  notify.New(),
-		DumpDir: cfg.DumpDir,
+		Store:        st,
+		Apogee:       apogee.New(apogee.Options{Rules: apogeeRules, VintageRatings: vintageRatings}),
+		AgingWindows: agingWindows,
+		Photos:       photos,
+		OFF:          offClient,
+		Notify:       notify.New(),
+		DumpDir:      cfg.DumpDir,
 	})
 
 	run(ctx, cfg, Services{Business: bsn, Photos: photos, Store: st})

@@ -1,6 +1,10 @@
-# Artefacts générés / cache (régénérables via `task dataset`)
-/dataset/out/      # dump produit par le pipeline
-/dataset/cache/    # cache HTTP des sources live (Wikidata/INAO/eAmbrosia/X-Wines)
+# Artefacts générés / cache (régénérables via `task dataset`).
+# NB : Git ne gère pas les commentaires en fin de ligne dans .gitignore — chaque
+# motif doit être seul sur sa ligne, sinon il ne matche rien.
+# Dump produit par le pipeline :
+/dataset/out/
+# Cache HTTP des sources live (Wikidata/INAO/eAmbrosia/X-Wines) :
+/dataset/cache/
 
 # Outils / dépendances
 node_modules/
@@ -9,19 +13,24 @@ __pycache__/
 
 # Go
 *.test
-bin/               # binaires compilés (task build)
+# binaires compilés (task build)
+bin/
 
 # Front (app/web) — node_modules déjà couvert plus haut
-/app/web/dist/                  # sortie Vite héritée (le build sort vers internal/webui/dist)
-/app/internal/webui/dist/*      # SPA buildée (artefact) — embarquée au build
-!/app/internal/webui/dist/.gitkeep   # …mais on garde le dossier pour que go:embed fonctionne
+# sortie Vite héritée (le build sort vers internal/webui/dist)
+/app/web/dist/
+# SPA buildée (artefact) — embarquée au build
+/app/internal/webui/dist/*
+# …mais on garde le dossier pour que go:embed fonctionne
+!/app/internal/webui/dist/.gitkeep
 # Note : web/src/gen (TS généré par buf) EST versionné, comme gen/floc (Go).
 
 # Backend Floc — base SQLite locale (re-seedée depuis le dump)
 *.db
 *.db-wal
 *.db-shm
-/app/data/         # photos scannées des exemplaires (PHOTO_DIR, données utilisateur)
+# photos scannées des exemplaires (PHOTO_DIR, données utilisateur)
+/app/data/
 
 # Note : le fichier LWIN (.xlsx Liv-ex) EST versionné (dataset/data/LWINdatabase.xlsx,
 # CC BY 4.0 ⇒ redistribuable) pour rejouer le dataset n'importe où, y compris en CI.

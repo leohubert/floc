@@ -14,7 +14,7 @@ import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { AgingWindow, Appellation, Classification, Confidence, ExternalId, Grape, LicenseCode, MediaRef, SourceCode, Term, VintageQuality, WineColor, WineStatus, WineType } from "../../std/v1/std_pb";
+import type { AgingWindow, ApogeeKeyLevel, ApogeeProfile, ApogeeReferencePoint, Appellation, Classification, Confidence, DrinkWindow, ExternalId, Grape, LicenseCode, MediaRef, Provenance, SourceCode, Term, VintageQuality, VintageQualityTier, WineColor, WineStatus, WineType } from "../../std/v1/std_pb";
 import { file_floc_std_v1_std } from "../../std/v1/std_pb";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -22,7 +22,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file floc/dataset/v1/dataset.proto.
  */
 export const file_floc_dataset_v1_dataset: GenFile = /*@__PURE__*/
-  fileDesc("Ch1mbG9jL2RhdGFzZXQvdjEvZGF0YXNldC5wcm90bxIPZmxvYy5kYXRhc2V0LnYxIqMICgRXaW5lEgoKAmlkGAEgASgJEgwKBGx3aW4YAiABKAkSLQoMZXh0ZXJuYWxfaWRzGAMgAygLMhcuZmxvYy5zdGQudjEuRXh0ZXJuYWxJZBIMCgRndGluGAQgAygJEh8KBG5hbWUYBSABKAsyES5mbG9jLnN0ZC52MS5UZXJtEiMKCHByb2R1Y2VyGAYgASgLMhEuZmxvYy5zdGQudjEuVGVybRITCgtwcm9kdWNlcl9pZBgHIAEoCRINCgVjdXZlZRgIIAEoCRIMCgRsYW5nGAkgASgJEigKCXdpbmVfdHlwZRgKIAEoDjIVLmZsb2Muc3RkLnYxLldpbmVUeXBlEhUKDXdpbmVfdHlwZV9yYXcYCyABKAkSJQoFY29sb3IYDCABKA4yFi5mbG9jLnN0ZC52MS5XaW5lQ29sb3ISDQoFc3R5bGUYDSABKAkSNAoPY2xhc3NpZmljYXRpb25zGA4gAygLMhsuZmxvYy5zdGQudjEuQ2xhc3NpZmljYXRpb24SFwoKaXNfb3JnYW5pYxgPIAEoCEgAiAEBEhoKDWlzX2Jpb2R5bmFtaWMYECABKAhIAYgBARIPCgdjb3VudHJ5GBEgASgJEiEKBnJlZ2lvbhgSIAEoCzIRLmZsb2Muc3RkLnYxLlRlcm0SJAoJc3VicmVnaW9uGBMgASgLMhEuZmxvYy5zdGQudjEuVGVybRItCgthcHBlbGxhdGlvbhgUIAEoCzIYLmZsb2Muc3RkLnYxLkFwcGVsbGF0aW9uEiIKBmdyYXBlcxgVIAMoCzISLmZsb2Muc3RkLnYxLkdyYXBlEhoKDWZpcnN0X3ZpbnRhZ2UYFiABKAVIAogBARIZCgxsYXN0X3ZpbnRhZ2UYFyABKAVIA4gBARIWCg5pc19ub25fdmludGFnZRgYIAEoCBIkCgVtZWRpYRgZIAMoCzIVLmZsb2Muc3RkLnYxLk1lZGlhUmVmEi8KDnByaW1hcnlfc291cmNlGBogASgOMhcuZmxvYy5zdGQudjEuU291cmNlQ29kZRIyChFyZWNvcmRfY29uZmlkZW5jZRgbIAEoDjIXLmZsb2Muc3RkLnYxLkNvbmZpZGVuY2USJwoGc3RhdHVzGBwgASgOMhcuZmxvYy5zdGQudjEuV2luZVN0YXR1cxIWCg5tZXJnZWRfaW50b19pZBgdIAEoCRIuCgpjcmVhdGVkX2F0GB4gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GB8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEINCgtfaXNfb3JnYW5pY0IQCg5faXNfYmlvZHluYW1pY0IQCg5fZmlyc3RfdmludGFnZUIPCg1fbGFzdF92aW50YWdlIpQCCgtXaW5lVmludGFnZRIKCgJpZBgBIAEoCRIPCgd3aW5lX2lkGAIgASgJEg8KB3ZpbnRhZ2UYAyABKAUSDgoGbHdpbjExGAQgASgJEgwKBGd0aW4YBSADKAkSOQoPdmludGFnZV9xdWFsaXR5GAYgASgLMhsuZmxvYy5zdGQudjEuVmludGFnZVF1YWxpdHlIAIgBARIzCgxhZ2luZ193aW5kb3cYByABKAsyGC5mbG9jLnN0ZC52MS5BZ2luZ1dpbmRvd0gBiAEBEiQKBW1lZGlhGAggAygLMhUuZmxvYy5zdGQudjEuTWVkaWFSZWZCEgoQX3ZpbnRhZ2VfcXVhbGl0eUIPCg1fYWdpbmdfd2luZG93ItIBCg5Tb3VyY2VNYW5pZmVzdBInCgZzb3VyY2UYASABKA4yFy5mbG9jLnN0ZC52MS5Tb3VyY2VDb2RlEg8KB3ZlcnNpb24YAiABKAkSLwoLc25hcHNob3RfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEikKB2xpY2Vuc2UYBCABKA4yGC5mbG9jLnN0ZC52MS5MaWNlbnNlQ29kZRITCgthdHRyaWJ1dGlvbhgFIAEoCRIVCg1pc19tYWludGFpbmVkGAYgASgIIucBCg9EYXRhc2V0TWFuaWZlc3QSFgoOc2NoZW1hX3ZlcnNpb24YASABKAkSFwoPZGF0YXNldF92ZXJzaW9uGAIgASgJEjAKDGdlbmVyYXRlZF9hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMAoHc291cmNlcxgEIAMoCzIfLmZsb2MuZGF0YXNldC52MS5Tb3VyY2VNYW5pZmVzdBIUCgxkZWZhdWx0X2xhbmcYBSABKAkSEgoKd2luZV9jb3VudBgGIAEoBBIVCg12aW50YWdlX2NvdW50GAcgASgEIpcBCgtXaW5lQ2F0YWxvZxIyCghtYW5pZmVzdBgBIAEoCzIgLmZsb2MuZGF0YXNldC52MS5EYXRhc2V0TWFuaWZlc3QSJAoFd2luZXMYAiADKAsyFS5mbG9jLmRhdGFzZXQudjEuV2luZRIuCgh2aW50YWdlcxgDIAMoCzIcLmZsb2MuZGF0YXNldC52MS5XaW5lVmludGFnZUI0WjJnaXRodWIuY29tL2Zsb2MvZmxvYy9nZW4vZmxvYy9kYXRhc2V0L3YxO2RhdGFzZXR2MWIGcHJvdG8z", [file_google_protobuf_timestamp, file_floc_std_v1_std]);
+  fileDesc("Ch1mbG9jL2RhdGFzZXQvdjEvZGF0YXNldC5wcm90bxIPZmxvYy5kYXRhc2V0LnYxIqMICgRXaW5lEgoKAmlkGAEgASgJEgwKBGx3aW4YAiABKAkSLQoMZXh0ZXJuYWxfaWRzGAMgAygLMhcuZmxvYy5zdGQudjEuRXh0ZXJuYWxJZBIMCgRndGluGAQgAygJEh8KBG5hbWUYBSABKAsyES5mbG9jLnN0ZC52MS5UZXJtEiMKCHByb2R1Y2VyGAYgASgLMhEuZmxvYy5zdGQudjEuVGVybRITCgtwcm9kdWNlcl9pZBgHIAEoCRINCgVjdXZlZRgIIAEoCRIMCgRsYW5nGAkgASgJEigKCXdpbmVfdHlwZRgKIAEoDjIVLmZsb2Muc3RkLnYxLldpbmVUeXBlEhUKDXdpbmVfdHlwZV9yYXcYCyABKAkSJQoFY29sb3IYDCABKA4yFi5mbG9jLnN0ZC52MS5XaW5lQ29sb3ISDQoFc3R5bGUYDSABKAkSNAoPY2xhc3NpZmljYXRpb25zGA4gAygLMhsuZmxvYy5zdGQudjEuQ2xhc3NpZmljYXRpb24SFwoKaXNfb3JnYW5pYxgPIAEoCEgAiAEBEhoKDWlzX2Jpb2R5bmFtaWMYECABKAhIAYgBARIPCgdjb3VudHJ5GBEgASgJEiEKBnJlZ2lvbhgSIAEoCzIRLmZsb2Muc3RkLnYxLlRlcm0SJAoJc3VicmVnaW9uGBMgASgLMhEuZmxvYy5zdGQudjEuVGVybRItCgthcHBlbGxhdGlvbhgUIAEoCzIYLmZsb2Muc3RkLnYxLkFwcGVsbGF0aW9uEiIKBmdyYXBlcxgVIAMoCzISLmZsb2Muc3RkLnYxLkdyYXBlEhoKDWZpcnN0X3ZpbnRhZ2UYFiABKAVIAogBARIZCgxsYXN0X3ZpbnRhZ2UYFyABKAVIA4gBARIWCg5pc19ub25fdmludGFnZRgYIAEoCBIkCgVtZWRpYRgZIAMoCzIVLmZsb2Muc3RkLnYxLk1lZGlhUmVmEi8KDnByaW1hcnlfc291cmNlGBogASgOMhcuZmxvYy5zdGQudjEuU291cmNlQ29kZRIyChFyZWNvcmRfY29uZmlkZW5jZRgbIAEoDjIXLmZsb2Muc3RkLnYxLkNvbmZpZGVuY2USJwoGc3RhdHVzGBwgASgOMhcuZmxvYy5zdGQudjEuV2luZVN0YXR1cxIWCg5tZXJnZWRfaW50b19pZBgdIAEoCRIuCgpjcmVhdGVkX2F0GB4gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GB8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEINCgtfaXNfb3JnYW5pY0IQCg5faXNfYmlvZHluYW1pY0IQCg5fZmlyc3RfdmludGFnZUIPCg1fbGFzdF92aW50YWdlIpQCCgtXaW5lVmludGFnZRIKCgJpZBgBIAEoCRIPCgd3aW5lX2lkGAIgASgJEg8KB3ZpbnRhZ2UYAyABKAUSDgoGbHdpbjExGAQgASgJEgwKBGd0aW4YBSADKAkSOQoPdmludGFnZV9xdWFsaXR5GAYgASgLMhsuZmxvYy5zdGQudjEuVmludGFnZVF1YWxpdHlIAIgBARIzCgxhZ2luZ193aW5kb3cYByABKAsyGC5mbG9jLnN0ZC52MS5BZ2luZ1dpbmRvd0gBiAEBEiQKBW1lZGlhGAggAygLMhUuZmxvYy5zdGQudjEuTWVkaWFSZWZCEgoQX3ZpbnRhZ2VfcXVhbGl0eUIPCg1fYWdpbmdfd2luZG93ItIBCg5Tb3VyY2VNYW5pZmVzdBInCgZzb3VyY2UYASABKA4yFy5mbG9jLnN0ZC52MS5Tb3VyY2VDb2RlEg8KB3ZlcnNpb24YAiABKAkSLwoLc25hcHNob3RfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEikKB2xpY2Vuc2UYBCABKA4yGC5mbG9jLnN0ZC52MS5MaWNlbnNlQ29kZRITCgthdHRyaWJ1dGlvbhgFIAEoCRIVCg1pc19tYWludGFpbmVkGAYgASgIIoICCg9EYXRhc2V0TWFuaWZlc3QSFgoOc2NoZW1hX3ZlcnNpb24YASABKAkSFwoPZGF0YXNldF92ZXJzaW9uGAIgASgJEjAKDGdlbmVyYXRlZF9hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMAoHc291cmNlcxgEIAMoCzIfLmZsb2MuZGF0YXNldC52MS5Tb3VyY2VNYW5pZmVzdBIUCgxkZWZhdWx0X2xhbmcYBSABKAkSEgoKd2luZV9jb3VudBgGIAEoBBIVCg12aW50YWdlX2NvdW50GAcgASgEEhkKEWFwb2dlZV9ydWxlX2NvdW50GAggASgEIpcBCgtXaW5lQ2F0YWxvZxIyCghtYW5pZmVzdBgBIAEoCzIgLmZsb2MuZGF0YXNldC52MS5EYXRhc2V0TWFuaWZlc3QSJAoFd2luZXMYAiADKAsyFS5mbG9jLmRhdGFzZXQudjEuV2luZRIuCgh2aW50YWdlcxgDIAMoCzIcLmZsb2MuZGF0YXNldC52MS5XaW5lVmludGFnZSKJAgoKQXBvZ2VlUnVsZRIuCglrZXlfbGV2ZWwYASABKA4yGy5mbG9jLnN0ZC52MS5BcG9nZWVLZXlMZXZlbBILCgNrZXkYAiABKAkSKAoGd2luZG93GAMgASgLMhguZmxvYy5zdGQudjEuRHJpbmtXaW5kb3cSKwoHcHJvZmlsZRgEIAEoDjIaLmZsb2Muc3RkLnYxLkFwb2dlZVByb2ZpbGUSOgoPcmVmZXJlbmNlX3BvaW50GAUgASgOMiEuZmxvYy5zdGQudjEuQXBvZ2VlUmVmZXJlbmNlUG9pbnQSKwoKcHJvdmVuYW5jZRgGIAEoCzIXLmZsb2Muc3RkLnYxLlByb3ZlbmFuY2UikAEKDVZpbnRhZ2VSYXRpbmcSEgoKcmVnaW9uX2tleRgBIAEoCRIPCgd2aW50YWdlGAIgASgFEi0KBHRpZXIYAyABKA4yHy5mbG9jLnN0ZC52MS5WaW50YWdlUXVhbGl0eVRpZXISKwoKcHJvdmVuYW5jZRgEIAEoCzIXLmZsb2Muc3RkLnYxLlByb3ZlbmFuY2UicgoLQXBvZ2VlVGFibGUSKgoFcnVsZXMYASADKAsyGy5mbG9jLmRhdGFzZXQudjEuQXBvZ2VlUnVsZRI3Cg92aW50YWdlX3JhdGluZ3MYAiADKAsyHi5mbG9jLmRhdGFzZXQudjEuVmludGFnZVJhdGluZ0I0WjJnaXRodWIuY29tL2Zsb2MvZmxvYy9nZW4vZmxvYy9kYXRhc2V0L3YxO2RhdGFzZXR2MWIGcHJvdG8z", [file_google_protobuf_timestamp, file_floc_std_v1_std]);
 
 /**
  * Un vin au grain producteur+cuvée (≈ LWIN-7), indépendant du millésime.
@@ -389,6 +389,13 @@ export type DatasetManifest = Message<"floc.dataset.v1.DatasetManifest"> & {
    * @generated from field: uint64 vintage_count = 7;
    */
   vintageCount: bigint;
+
+  /**
+   * nb de règles d'apogée distribuées
+   *
+   * @generated from field: uint64 apogee_rule_count = 8;
+   */
+  apogeeRuleCount: bigint;
 };
 
 /**
@@ -429,4 +436,120 @@ export type WineCatalog = Message<"floc.dataset.v1.WineCatalog"> & {
  */
 export const WineCatalogSchema: GenMessage<WineCatalog> = /*@__PURE__*/
   messageDesc(file_floc_dataset_v1_dataset, 4);
+
+/**
+ * Une règle de fenêtre de garde (étage 1 du moteur d'apogée). Remplace une ligne
+ * de l'ancien reference_table.csv embarqué côté app. La provenance est OBLIGATOIRE
+ * (principe « rien d'inventé »).
+ *
+ * @generated from message floc.dataset.v1.ApogeeRule
+ */
+export type ApogeeRule = Message<"floc.dataset.v1.ApogeeRule"> & {
+  /**
+   * @generated from field: floc.std.v1.ApogeeKeyLevel key_level = 1;
+   */
+  keyLevel: ApogeeKeyLevel;
+
+  /**
+   * slug normalisé (ex. "gevrey_chambertin")
+   *
+   * @generated from field: string key = 2;
+   */
+  key: string;
+
+  /**
+   * années depuis le reference_point
+   *
+   * @generated from field: floc.std.v1.DrinkWindow window = 3;
+   */
+  window?: DrinkWindow | undefined;
+
+  /**
+   * @generated from field: floc.std.v1.ApogeeProfile profile = 4;
+   */
+  profile: ApogeeProfile;
+
+  /**
+   * @generated from field: floc.std.v1.ApogeeReferencePoint reference_point = 5;
+   */
+  referencePoint: ApogeeReferencePoint;
+
+  /**
+   * @generated from field: floc.std.v1.Provenance provenance = 6;
+   */
+  provenance?: Provenance | undefined;
+};
+
+/**
+ * Describes the message floc.dataset.v1.ApogeeRule.
+ * Use `create(ApogeeRuleSchema)` to create a new message.
+ */
+export const ApogeeRuleSchema: GenMessage<ApogeeRule> = /*@__PURE__*/
+  messageDesc(file_floc_dataset_v1_dataset, 5);
+
+/**
+ * Cotation qualitative d'un millésime pour une région (volet 2b). Module la fenêtre
+ * de garde (un grand millésime se garde plus longtemps), de façon BORNÉE côté moteur.
+ * Donnée factuelle/curée, provenance OBLIGATOIRE (« rien d'inventé »).
+ *
+ * @generated from message floc.dataset.v1.VintageRating
+ */
+export type VintageRating = Message<"floc.dataset.v1.VintageRating"> & {
+  /**
+   * slug de région, doit matcher la région du vin (ex. "porto")
+   *
+   * @generated from field: string region_key = 1;
+   */
+  regionKey: string;
+
+  /**
+   * millésime (année absolue)
+   *
+   * @generated from field: int32 vintage = 2;
+   */
+  vintage: number;
+
+  /**
+   * @generated from field: floc.std.v1.VintageQualityTier tier = 3;
+   */
+  tier: VintageQualityTier;
+
+  /**
+   * @generated from field: floc.std.v1.Provenance provenance = 4;
+   */
+  provenance?: Provenance | undefined;
+};
+
+/**
+ * Describes the message floc.dataset.v1.VintageRating.
+ * Use `create(VintageRatingSchema)` to create a new message.
+ */
+export const VintageRatingSchema: GenMessage<VintageRating> = /*@__PURE__*/
+  messageDesc(file_floc_dataset_v1_dataset, 6);
+
+/**
+ * Table d'apogée distribuée (tout-en-un ; petit jeu chargé en mémoire par l'app).
+ *
+ * @generated from message floc.dataset.v1.ApogeeTable
+ */
+export type ApogeeTable = Message<"floc.dataset.v1.ApogeeTable"> & {
+  /**
+   * @generated from field: repeated floc.dataset.v1.ApogeeRule rules = 1;
+   */
+  rules: ApogeeRule[];
+
+  /**
+   * modulateurs qualité-millésime (volet 2b ; épars)
+   *
+   * @generated from field: repeated floc.dataset.v1.VintageRating vintage_ratings = 2;
+   */
+  vintageRatings: VintageRating[];
+};
+
+/**
+ * Describes the message floc.dataset.v1.ApogeeTable.
+ * Use `create(ApogeeTableSchema)` to create a new message.
+ */
+export const ApogeeTableSchema: GenMessage<ApogeeTable> = /*@__PURE__*/
+  messageDesc(file_floc_dataset_v1_dataset, 7);
 

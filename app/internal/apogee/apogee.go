@@ -4,14 +4,7 @@
 // la maturité est calculée dynamiquement à partir de l'année courante.
 package apogee
 
-import (
-	"encoding/csv"
-	"math"
-	"strconv"
-	"strings"
-
-	_ "embed"
-)
+import "math"
 
 // ── Paramètres globaux (lèvent O-2 ; identiques au POC) ──────────────────────
 
@@ -65,8 +58,11 @@ type Bottle struct {
 	Grape          string // slug, ex. pinot_noir (optionnel)
 	Region         string // slug, ex. bourgogne (optionnel)
 	Appellation    string // slug, ex. gevrey_chambertin (optionnel)
+	Cru            string // slug de niveau hiérarchique dérivé, ex. bourgogne_grand_cru_rouge (optionnel)
+	Style          string // slug de raffinement de style, ex. champagne_millesime (optionnel)
 	Override       *Override
 	VintageQuality *float64 // modulateur optionnel (1.1 = grand millésime)
+	DrinkUntil     *int     // borne haute par-vin (années depuis le millésime) d'une source externe (ex. Vinatis), si connue
 }
 
 type Override struct {
@@ -93,46 +89,97 @@ type Result struct {
 	Window      Window
 }
 
-// ── Table de référence (embarquée) ───────────────────────────────────────────
-
-//go:embed reference_table.csv
-var referenceCSV []byte
-
-// Table indexe les règles par (keyLevel, key).
-type Table struct{ index map[string]rule }
+// Table indexe les règles par (keyLevel, key) et les cotations de millésime par région.
+type Table struct {
+	index         map[string]rule
+	vintageFactor map[string]map[int]float64 // region_key → vintage → facteur d'étirement borné
+}
 
 func key(level, k string) string { return level + "\x00" + k }
 
-// Options : configuration du moteur d'apogée. Vide aujourd'hui (la table est
-// embarquée) ; extensible (ex. chemin CSV override) sans casser les appelants.
-type Options struct{}
+// Rule : une règle de fenêtre de garde fournie au moteur (slugs FR déjà résolus).
+// Image applicative de floc.dataset.v1.ApogeeRule, découplée du proto.
+type Rule struct {
+	KeyLevel   string // "type" | "grape" | "region+grape" | "appellation"
+	Key        string
+	DrinkFrom  int
+	DrinkTo    int
+	Profile    string // "fast_aging" | "early_bell" | "standard_bell" | "late_bell" | "twin_peak"
+	Confidence string // "OFFICIAL" | "HIGH" | "MEDIUM" | "LOW" | "INFERRED"
+}
 
-// New charge la table embarquée (seedée, citée). Panique si le CSV embarqué est
-// corrompu — c'est un asset de build, son intégrité est non négociable.
-func New(_ Options) *Table {
-	r := csv.NewReader(strings.NewReader(string(referenceCSV)))
-	rows, err := r.ReadAll()
-	if err != nil {
-		panic("apogee: table de référence embarquée illisible: " + err.Error())
+// VintageRating : cotation qualitative d'un millésime pour une région (volet 2b).
+// Image applicative de floc.dataset.v1.VintageRating, découplée du proto.
+type VintageRating struct {
+	RegionKey string
+	Vintage   int
+	Tier      string // "EXCEPTIONAL" | "EXCELLENT" | "GOOD" | "AVERAGE" | "WEAK"
+}
+
+// tierFactor : facteur d'étirement de la fenêtre par palier de millésime, BORNÉ par
+// construction (garde-fou : [0.80, 1.25]) — un grand millésime allonge la garde sans la
+// faire exploser ; un millésime faible la raccourcit. Palier inconnu/GOOD → 1.0 (neutre).
+func tierFactor(tier string) float64 {
+	switch tier {
+	case "EXCEPTIONAL":
+		return 1.25
+	case "EXCELLENT":
+		return 1.15
+	case "AVERAGE":
+		return 0.90
+	case "WEAK":
+		return 0.80
+	default:
+		return 1.0
 	}
-	idx := make(map[string]rule, len(rows))
-	for i, row := range rows {
-		if i == 0 || len(row) < 7 { // en-tête / ligne courte
-			continue
-		}
-		from, _ := strconv.Atoi(strings.TrimSpace(row[2]))
-		to, _ := strconv.Atoi(strings.TrimSpace(row[3]))
-		ru := rule{
-			keyLevel:   strings.TrimSpace(row[0]),
-			key:        strings.TrimSpace(row[1]),
-			drinkFrom:  from,
-			drinkTo:    to,
-			profile:    strings.TrimSpace(row[4]),
-			confidence: strings.TrimSpace(row[6]),
-		}
-		idx[key(ru.keyLevel, ru.key)] = ru
+}
+
+// Options : configuration du moteur. Rules = table distribuée (dataset). Le socle
+// des 6 types (baseTypeRules) est toujours ajouté pour garantir « 0 UNKNOWN » même
+// sans dump ; les Rules fournies le recouvrent pour les mêmes clés.
+type Options struct {
+	Rules          []Rule
+	VintageRatings []VintageRating
+}
+
+// baseTypeRules : socle minimal des 6 types, en dur (filet « 0 UNKNOWN »). Mêmes
+// valeurs que les lignes 'type' de la table distribuée — qui les recouvre quand le
+// dump est présent. Seul vestige volontaire de données dans le binaire.
+func baseTypeRules() []Rule {
+	return []Rule{
+		{"type", "rouge", 2, 8, "standard_bell", "LOW"},
+		{"type", "blanc_sec", 1, 5, "early_bell", "LOW"},
+		{"type", "rose", 0, 2, "fast_aging", "LOW"},
+		{"type", "petillant", 1, 4, "early_bell", "LOW"},
+		{"type", "doux", 3, 15, "late_bell", "LOW"},
+		{"type", "orange", 1, 8, "standard_bell", "MEDIUM"},
 	}
-	return &Table{index: idx}
+}
+
+// New construit la table de lookup. Le socle des types est posé en premier, puis la
+// table distribuée le recouvre/complète (dernier écrit gagne par clé).
+func New(opts Options) *Table {
+	idx := make(map[string]rule, len(opts.Rules)+6)
+	put := func(r Rule) {
+		idx[key(r.KeyLevel, r.Key)] = rule{
+			keyLevel: r.KeyLevel, key: r.Key, drinkFrom: r.DrinkFrom,
+			drinkTo: r.DrinkTo, profile: r.Profile, confidence: r.Confidence,
+		}
+	}
+	for _, r := range baseTypeRules() {
+		put(r)
+	}
+	for _, r := range opts.Rules {
+		put(r)
+	}
+	vf := make(map[string]map[int]float64, len(opts.VintageRatings))
+	for _, vr := range opts.VintageRatings {
+		if vf[vr.RegionKey] == nil {
+			vf[vr.RegionKey] = map[int]float64{}
+		}
+		vf[vr.RegionKey][vr.Vintage] = tierFactor(vr.Tier)
+	}
+	return &Table{index: idx, vintageFactor: vf}
 }
 
 func (t *Table) lookup(level, k string) (rule, bool) {
@@ -143,14 +190,28 @@ func (t *Table) lookup(level, k string) (rule, bool) {
 // candidateKeys : clés candidates, du + spécifique au + générique (Annexe A).
 func candidateKeys(b Bottle) [][2]string {
 	var keys [][2]string
+	// Style : raffinement prioritaire (ex. champagne millésimé) sur l'appellation générique.
+	if b.Style != "" {
+		keys = append(keys, [2]string{"style", b.Style})
+	}
 	if b.Appellation != "" {
 		keys = append(keys, [2]string{"appellation", b.Appellation})
+	}
+	// Cru : repli de niveau hiérarchique quand l'appellation précise n'est pas dans la table.
+	if b.Cru != "" {
+		keys = append(keys, [2]string{"cru", b.Cru})
 	}
 	if b.Region != "" && b.Grape != "" {
 		keys = append(keys, [2]string{"region+grape", b.Region + "+" + b.Grape})
 	}
 	if b.Grape != "" {
 		keys = append(keys, [2]string{"grape", b.Grape})
+	}
+	// Filet grossier : région × couleur (style régional dominant), juste au-dessus du
+	// socle. Capte les vins sans appellation/cépage fiable mais à région connue
+	// (New World surtout). Confiance volontairement MEDIUM/LOW dans la table.
+	if b.Region != "" && b.WineTypeKey != "" {
+		keys = append(keys, [2]string{"region+color", b.Region + "+" + b.WineTypeKey})
 	}
 	keys = append(keys, [2]string{"type", b.WineTypeKey}) // socle
 	return keys
@@ -173,12 +234,22 @@ func defaultProfile(b Bottle) string {
 	}
 }
 
-// applyVintageQuality étire (grand millésime) ou rétrécit la fenêtre ; pivot = drinkFrom.
-func applyVintageQuality(from, to int, b Bottle) (int, int) {
-	if b.VintageQuality == nil {
+// stretchWindow étire (grand millésime) ou rétrécit (faible) la fenêtre ; pivot = drinkFrom.
+// Priorité : override déclaratif (b.VintageQuality) ; sinon cotation de millésime de la
+// matrice (région + année, volet 2b) ; sinon neutre. L'effet de la matrice est borné (tierFactor).
+func (t *Table) stretchWindow(from, to int, b Bottle) (int, int) {
+	factor := 1.0
+	if b.VintageQuality != nil {
+		factor = *b.VintageQuality
+	} else if byYear, ok := t.vintageFactor[b.Region]; ok {
+		if f, ok := byYear[b.Vintage]; ok {
+			factor = f
+		}
+	}
+	if factor == 1.0 {
 		return from, to
 	}
-	span := float64(to-from) * (*b.VintageQuality)
+	span := float64(to-from) * factor
 	return from, from + int(math.Round(span))
 }
 
@@ -196,20 +267,30 @@ func (t *Table) resolveWindow(b Bottle) Window {
 			Profile: prof, Source: "override", Confidence: "OFFICIAL", Resolved: true,
 		}
 	}
-	// 2. (API externe BYO-key : non câblée dans ce squelette — différée.)
-
-	// 3. Table de référence, du + spécifique au + générique.
+	// 2. Table de référence, du + spécifique au + générique.
+	w := Window{Source: "unknown", Resolved: false}
 	for _, kv := range candidateKeys(b) {
 		if r, ok := t.lookup(kv[0], kv[1]); ok {
-			from, to := applyVintageQuality(r.drinkFrom, r.drinkTo, b)
-			return Window{
+			from, to := t.stretchWindow(r.drinkFrom, r.drinkTo, b)
+			w = Window{
 				DrinkFrom: from, DrinkTo: to, Profile: r.profile,
 				Source: "reference:" + r.keyLevel, Confidence: r.confidence, Resolved: true,
 			}
+			break
 		}
 	}
-	// Fail loud : inatteignable en pratique ('type' couvre 100 %).
-	return Window{Source: "unknown", Resolved: false}
+	// 3. Donnée par-vin externe (ex. Vinatis "to_drink_until") : un FAIT sur CE vin
+	// précis → fixe la borne haute réelle, en conservant l'entrée + le profil de la
+	// référence sourcée. Prime sur la table (mais pas sur l'override déclaratif).
+	if b.DrinkUntil != nil && w.Resolved {
+		w.DrinkTo = *b.DrinkUntil
+		if w.DrinkFrom > w.DrinkTo {
+			w.DrinkFrom = w.DrinkTo // fenêtre dégénérée → point unique
+		}
+		w.Source = "external"
+		w.Confidence = "HIGH"
+	}
+	return w // Fail loud : 'unknown' inatteignable en pratique ('type' couvre 100 %).
 }
 
 // ── Étage 2 : courbe non-linéaire ────────────────────────────────────────────

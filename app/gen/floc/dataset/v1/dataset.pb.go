@@ -514,16 +514,17 @@ func (x *SourceManifest) GetIsMaintained() bool {
 
 // En-tête global d'un dump. Porte la version du format (le contrat).
 type DatasetManifest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	SchemaVersion  string                 `protobuf:"bytes,1,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`    // semver du format canonique
-	DatasetVersion string                 `protobuf:"bytes,2,opt,name=dataset_version,json=datasetVersion,proto3" json:"dataset_version,omitempty"` // version du build distribué
-	GeneratedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=generated_at,json=generatedAt,proto3" json:"generated_at,omitempty"`
-	Sources        []*SourceManifest      `protobuf:"bytes,4,rep,name=sources,proto3" json:"sources,omitempty"`
-	DefaultLang    string                 `protobuf:"bytes,5,opt,name=default_lang,json=defaultLang,proto3" json:"default_lang,omitempty"` // BCP-47
-	WineCount      uint64                 `protobuf:"varint,6,opt,name=wine_count,json=wineCount,proto3" json:"wine_count,omitempty"`
-	VintageCount   uint64                 `protobuf:"varint,7,opt,name=vintage_count,json=vintageCount,proto3" json:"vintage_count,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	SchemaVersion   string                 `protobuf:"bytes,1,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`    // semver du format canonique
+	DatasetVersion  string                 `protobuf:"bytes,2,opt,name=dataset_version,json=datasetVersion,proto3" json:"dataset_version,omitempty"` // version du build distribué
+	GeneratedAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=generated_at,json=generatedAt,proto3" json:"generated_at,omitempty"`
+	Sources         []*SourceManifest      `protobuf:"bytes,4,rep,name=sources,proto3" json:"sources,omitempty"`
+	DefaultLang     string                 `protobuf:"bytes,5,opt,name=default_lang,json=defaultLang,proto3" json:"default_lang,omitempty"` // BCP-47
+	WineCount       uint64                 `protobuf:"varint,6,opt,name=wine_count,json=wineCount,proto3" json:"wine_count,omitempty"`
+	VintageCount    uint64                 `protobuf:"varint,7,opt,name=vintage_count,json=vintageCount,proto3" json:"vintage_count,omitempty"`
+	ApogeeRuleCount uint64                 `protobuf:"varint,8,opt,name=apogee_rule_count,json=apogeeRuleCount,proto3" json:"apogee_rule_count,omitempty"` // nb de règles d'apogée distribuées
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *DatasetManifest) Reset() {
@@ -605,6 +606,13 @@ func (x *DatasetManifest) GetVintageCount() uint64 {
 	return 0
 }
 
+func (x *DatasetManifest) GetApogeeRuleCount() uint64 {
+	if x != nil {
+		return x.ApogeeRuleCount
+	}
+	return 0
+}
+
 // Conteneur "tout-en-un" — pour petits jeux/tests uniquement.
 // Pour la distribution réelle, préférer un flux length-delimited :
 //
@@ -666,6 +674,217 @@ func (x *WineCatalog) GetWines() []*Wine {
 func (x *WineCatalog) GetVintages() []*WineVintage {
 	if x != nil {
 		return x.Vintages
+	}
+	return nil
+}
+
+// Une règle de fenêtre de garde (étage 1 du moteur d'apogée). Remplace une ligne
+// de l'ancien reference_table.csv embarqué côté app. La provenance est OBLIGATOIRE
+// (principe « rien d'inventé »).
+type ApogeeRule struct {
+	state          protoimpl.MessageState  `protogen:"open.v1"`
+	KeyLevel       v1.ApogeeKeyLevel       `protobuf:"varint,1,opt,name=key_level,json=keyLevel,proto3,enum=floc.std.v1.ApogeeKeyLevel" json:"key_level,omitempty"`
+	Key            string                  `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`       // slug normalisé (ex. "gevrey_chambertin")
+	Window         *v1.DrinkWindow         `protobuf:"bytes,3,opt,name=window,proto3" json:"window,omitempty"` // années depuis le reference_point
+	Profile        v1.ApogeeProfile        `protobuf:"varint,4,opt,name=profile,proto3,enum=floc.std.v1.ApogeeProfile" json:"profile,omitempty"`
+	ReferencePoint v1.ApogeeReferencePoint `protobuf:"varint,5,opt,name=reference_point,json=referencePoint,proto3,enum=floc.std.v1.ApogeeReferencePoint" json:"reference_point,omitempty"`
+	Provenance     *v1.Provenance          `protobuf:"bytes,6,opt,name=provenance,proto3" json:"provenance,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ApogeeRule) Reset() {
+	*x = ApogeeRule{}
+	mi := &file_floc_dataset_v1_dataset_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApogeeRule) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApogeeRule) ProtoMessage() {}
+
+func (x *ApogeeRule) ProtoReflect() protoreflect.Message {
+	mi := &file_floc_dataset_v1_dataset_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApogeeRule.ProtoReflect.Descriptor instead.
+func (*ApogeeRule) Descriptor() ([]byte, []int) {
+	return file_floc_dataset_v1_dataset_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ApogeeRule) GetKeyLevel() v1.ApogeeKeyLevel {
+	if x != nil {
+		return x.KeyLevel
+	}
+	return v1.ApogeeKeyLevel(0)
+}
+
+func (x *ApogeeRule) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *ApogeeRule) GetWindow() *v1.DrinkWindow {
+	if x != nil {
+		return x.Window
+	}
+	return nil
+}
+
+func (x *ApogeeRule) GetProfile() v1.ApogeeProfile {
+	if x != nil {
+		return x.Profile
+	}
+	return v1.ApogeeProfile(0)
+}
+
+func (x *ApogeeRule) GetReferencePoint() v1.ApogeeReferencePoint {
+	if x != nil {
+		return x.ReferencePoint
+	}
+	return v1.ApogeeReferencePoint(0)
+}
+
+func (x *ApogeeRule) GetProvenance() *v1.Provenance {
+	if x != nil {
+		return x.Provenance
+	}
+	return nil
+}
+
+// Cotation qualitative d'un millésime pour une région (volet 2b). Module la fenêtre
+// de garde (un grand millésime se garde plus longtemps), de façon BORNÉE côté moteur.
+// Donnée factuelle/curée, provenance OBLIGATOIRE (« rien d'inventé »).
+type VintageRating struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RegionKey     string                 `protobuf:"bytes,1,opt,name=region_key,json=regionKey,proto3" json:"region_key,omitempty"` // slug de région, doit matcher la région du vin (ex. "porto")
+	Vintage       int32                  `protobuf:"varint,2,opt,name=vintage,proto3" json:"vintage,omitempty"`                     // millésime (année absolue)
+	Tier          v1.VintageQualityTier  `protobuf:"varint,3,opt,name=tier,proto3,enum=floc.std.v1.VintageQualityTier" json:"tier,omitempty"`
+	Provenance    *v1.Provenance         `protobuf:"bytes,4,opt,name=provenance,proto3" json:"provenance,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VintageRating) Reset() {
+	*x = VintageRating{}
+	mi := &file_floc_dataset_v1_dataset_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VintageRating) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VintageRating) ProtoMessage() {}
+
+func (x *VintageRating) ProtoReflect() protoreflect.Message {
+	mi := &file_floc_dataset_v1_dataset_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VintageRating.ProtoReflect.Descriptor instead.
+func (*VintageRating) Descriptor() ([]byte, []int) {
+	return file_floc_dataset_v1_dataset_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *VintageRating) GetRegionKey() string {
+	if x != nil {
+		return x.RegionKey
+	}
+	return ""
+}
+
+func (x *VintageRating) GetVintage() int32 {
+	if x != nil {
+		return x.Vintage
+	}
+	return 0
+}
+
+func (x *VintageRating) GetTier() v1.VintageQualityTier {
+	if x != nil {
+		return x.Tier
+	}
+	return v1.VintageQualityTier(0)
+}
+
+func (x *VintageRating) GetProvenance() *v1.Provenance {
+	if x != nil {
+		return x.Provenance
+	}
+	return nil
+}
+
+// Table d'apogée distribuée (tout-en-un ; petit jeu chargé en mémoire par l'app).
+type ApogeeTable struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Rules          []*ApogeeRule          `protobuf:"bytes,1,rep,name=rules,proto3" json:"rules,omitempty"`
+	VintageRatings []*VintageRating       `protobuf:"bytes,2,rep,name=vintage_ratings,json=vintageRatings,proto3" json:"vintage_ratings,omitempty"` // modulateurs qualité-millésime (volet 2b ; épars)
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ApogeeTable) Reset() {
+	*x = ApogeeTable{}
+	mi := &file_floc_dataset_v1_dataset_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApogeeTable) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApogeeTable) ProtoMessage() {}
+
+func (x *ApogeeTable) ProtoReflect() protoreflect.Message {
+	mi := &file_floc_dataset_v1_dataset_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApogeeTable.ProtoReflect.Descriptor instead.
+func (*ApogeeTable) Descriptor() ([]byte, []int) {
+	return file_floc_dataset_v1_dataset_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ApogeeTable) GetRules() []*ApogeeRule {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+func (x *ApogeeTable) GetVintageRatings() []*VintageRating {
+	if x != nil {
+		return x.VintageRatings
 	}
 	return nil
 }
@@ -735,7 +954,7 @@ const file_floc_dataset_v1_dataset_proto_rawDesc = "" +
 	"snapshotAt\x122\n" +
 	"\alicense\x18\x04 \x01(\x0e2\x18.floc.std.v1.LicenseCodeR\alicense\x12 \n" +
 	"\vattribution\x18\x05 \x01(\tR\vattribution\x12#\n" +
-	"\ris_maintained\x18\x06 \x01(\bR\fisMaintained\"\xc2\x02\n" +
+	"\ris_maintained\x18\x06 \x01(\bR\fisMaintained\"\xee\x02\n" +
 	"\x0fDatasetManifest\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\tR\rschemaVersion\x12'\n" +
 	"\x0fdataset_version\x18\x02 \x01(\tR\x0edatasetVersion\x12=\n" +
@@ -744,11 +963,33 @@ const file_floc_dataset_v1_dataset_proto_rawDesc = "" +
 	"\fdefault_lang\x18\x05 \x01(\tR\vdefaultLang\x12\x1d\n" +
 	"\n" +
 	"wine_count\x18\x06 \x01(\x04R\twineCount\x12#\n" +
-	"\rvintage_count\x18\a \x01(\x04R\fvintageCount\"\xb2\x01\n" +
+	"\rvintage_count\x18\a \x01(\x04R\fvintageCount\x12*\n" +
+	"\x11apogee_rule_count\x18\b \x01(\x04R\x0fapogeeRuleCount\"\xb2\x01\n" +
 	"\vWineCatalog\x12<\n" +
 	"\bmanifest\x18\x01 \x01(\v2 .floc.dataset.v1.DatasetManifestR\bmanifest\x12+\n" +
 	"\x05wines\x18\x02 \x03(\v2\x15.floc.dataset.v1.WineR\x05wines\x128\n" +
-	"\bvintages\x18\x03 \x03(\v2\x1c.floc.dataset.v1.WineVintageR\bvintagesB4Z2github.com/floc/floc/gen/floc/dataset/v1;datasetv1b\x06proto3"
+	"\bvintages\x18\x03 \x03(\v2\x1c.floc.dataset.v1.WineVintageR\bvintages\"\xc5\x02\n" +
+	"\n" +
+	"ApogeeRule\x128\n" +
+	"\tkey_level\x18\x01 \x01(\x0e2\x1b.floc.std.v1.ApogeeKeyLevelR\bkeyLevel\x12\x10\n" +
+	"\x03key\x18\x02 \x01(\tR\x03key\x120\n" +
+	"\x06window\x18\x03 \x01(\v2\x18.floc.std.v1.DrinkWindowR\x06window\x124\n" +
+	"\aprofile\x18\x04 \x01(\x0e2\x1a.floc.std.v1.ApogeeProfileR\aprofile\x12J\n" +
+	"\x0freference_point\x18\x05 \x01(\x0e2!.floc.std.v1.ApogeeReferencePointR\x0ereferencePoint\x127\n" +
+	"\n" +
+	"provenance\x18\x06 \x01(\v2\x17.floc.std.v1.ProvenanceR\n" +
+	"provenance\"\xb6\x01\n" +
+	"\rVintageRating\x12\x1d\n" +
+	"\n" +
+	"region_key\x18\x01 \x01(\tR\tregionKey\x12\x18\n" +
+	"\avintage\x18\x02 \x01(\x05R\avintage\x123\n" +
+	"\x04tier\x18\x03 \x01(\x0e2\x1f.floc.std.v1.VintageQualityTierR\x04tier\x127\n" +
+	"\n" +
+	"provenance\x18\x04 \x01(\v2\x17.floc.std.v1.ProvenanceR\n" +
+	"provenance\"\x89\x01\n" +
+	"\vApogeeTable\x121\n" +
+	"\x05rules\x18\x01 \x03(\v2\x1b.floc.dataset.v1.ApogeeRuleR\x05rules\x12G\n" +
+	"\x0fvintage_ratings\x18\x02 \x03(\v2\x1e.floc.dataset.v1.VintageRatingR\x0evintageRatingsB4Z2github.com/floc/floc/gen/floc/dataset/v1;datasetv1b\x06proto3"
 
 var (
 	file_floc_dataset_v1_dataset_proto_rawDescOnce sync.Once
@@ -762,62 +1003,80 @@ func file_floc_dataset_v1_dataset_proto_rawDescGZIP() []byte {
 	return file_floc_dataset_v1_dataset_proto_rawDescData
 }
 
-var file_floc_dataset_v1_dataset_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_floc_dataset_v1_dataset_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_floc_dataset_v1_dataset_proto_goTypes = []any{
 	(*Wine)(nil),                  // 0: floc.dataset.v1.Wine
 	(*WineVintage)(nil),           // 1: floc.dataset.v1.WineVintage
 	(*SourceManifest)(nil),        // 2: floc.dataset.v1.SourceManifest
 	(*DatasetManifest)(nil),       // 3: floc.dataset.v1.DatasetManifest
 	(*WineCatalog)(nil),           // 4: floc.dataset.v1.WineCatalog
-	(*v1.ExternalId)(nil),         // 5: floc.std.v1.ExternalId
-	(*v1.Term)(nil),               // 6: floc.std.v1.Term
-	(v1.WineType)(0),              // 7: floc.std.v1.WineType
-	(v1.WineColor)(0),             // 8: floc.std.v1.WineColor
-	(*v1.Classification)(nil),     // 9: floc.std.v1.Classification
-	(*v1.Appellation)(nil),        // 10: floc.std.v1.Appellation
-	(*v1.Grape)(nil),              // 11: floc.std.v1.Grape
-	(*v1.MediaRef)(nil),           // 12: floc.std.v1.MediaRef
-	(v1.SourceCode)(0),            // 13: floc.std.v1.SourceCode
-	(v1.Confidence)(0),            // 14: floc.std.v1.Confidence
-	(v1.WineStatus)(0),            // 15: floc.std.v1.WineStatus
-	(*timestamppb.Timestamp)(nil), // 16: google.protobuf.Timestamp
-	(*v1.VintageQuality)(nil),     // 17: floc.std.v1.VintageQuality
-	(*v1.AgingWindow)(nil),        // 18: floc.std.v1.AgingWindow
-	(v1.LicenseCode)(0),           // 19: floc.std.v1.LicenseCode
+	(*ApogeeRule)(nil),            // 5: floc.dataset.v1.ApogeeRule
+	(*VintageRating)(nil),         // 6: floc.dataset.v1.VintageRating
+	(*ApogeeTable)(nil),           // 7: floc.dataset.v1.ApogeeTable
+	(*v1.ExternalId)(nil),         // 8: floc.std.v1.ExternalId
+	(*v1.Term)(nil),               // 9: floc.std.v1.Term
+	(v1.WineType)(0),              // 10: floc.std.v1.WineType
+	(v1.WineColor)(0),             // 11: floc.std.v1.WineColor
+	(*v1.Classification)(nil),     // 12: floc.std.v1.Classification
+	(*v1.Appellation)(nil),        // 13: floc.std.v1.Appellation
+	(*v1.Grape)(nil),              // 14: floc.std.v1.Grape
+	(*v1.MediaRef)(nil),           // 15: floc.std.v1.MediaRef
+	(v1.SourceCode)(0),            // 16: floc.std.v1.SourceCode
+	(v1.Confidence)(0),            // 17: floc.std.v1.Confidence
+	(v1.WineStatus)(0),            // 18: floc.std.v1.WineStatus
+	(*timestamppb.Timestamp)(nil), // 19: google.protobuf.Timestamp
+	(*v1.VintageQuality)(nil),     // 20: floc.std.v1.VintageQuality
+	(*v1.AgingWindow)(nil),        // 21: floc.std.v1.AgingWindow
+	(v1.LicenseCode)(0),           // 22: floc.std.v1.LicenseCode
+	(v1.ApogeeKeyLevel)(0),        // 23: floc.std.v1.ApogeeKeyLevel
+	(*v1.DrinkWindow)(nil),        // 24: floc.std.v1.DrinkWindow
+	(v1.ApogeeProfile)(0),         // 25: floc.std.v1.ApogeeProfile
+	(v1.ApogeeReferencePoint)(0),  // 26: floc.std.v1.ApogeeReferencePoint
+	(*v1.Provenance)(nil),         // 27: floc.std.v1.Provenance
+	(v1.VintageQualityTier)(0),    // 28: floc.std.v1.VintageQualityTier
 }
 var file_floc_dataset_v1_dataset_proto_depIdxs = []int32{
-	5,  // 0: floc.dataset.v1.Wine.external_ids:type_name -> floc.std.v1.ExternalId
-	6,  // 1: floc.dataset.v1.Wine.name:type_name -> floc.std.v1.Term
-	6,  // 2: floc.dataset.v1.Wine.producer:type_name -> floc.std.v1.Term
-	7,  // 3: floc.dataset.v1.Wine.wine_type:type_name -> floc.std.v1.WineType
-	8,  // 4: floc.dataset.v1.Wine.color:type_name -> floc.std.v1.WineColor
-	9,  // 5: floc.dataset.v1.Wine.classifications:type_name -> floc.std.v1.Classification
-	6,  // 6: floc.dataset.v1.Wine.region:type_name -> floc.std.v1.Term
-	6,  // 7: floc.dataset.v1.Wine.subregion:type_name -> floc.std.v1.Term
-	10, // 8: floc.dataset.v1.Wine.appellation:type_name -> floc.std.v1.Appellation
-	11, // 9: floc.dataset.v1.Wine.grapes:type_name -> floc.std.v1.Grape
-	12, // 10: floc.dataset.v1.Wine.media:type_name -> floc.std.v1.MediaRef
-	13, // 11: floc.dataset.v1.Wine.primary_source:type_name -> floc.std.v1.SourceCode
-	14, // 12: floc.dataset.v1.Wine.record_confidence:type_name -> floc.std.v1.Confidence
-	15, // 13: floc.dataset.v1.Wine.status:type_name -> floc.std.v1.WineStatus
-	16, // 14: floc.dataset.v1.Wine.created_at:type_name -> google.protobuf.Timestamp
-	16, // 15: floc.dataset.v1.Wine.updated_at:type_name -> google.protobuf.Timestamp
-	17, // 16: floc.dataset.v1.WineVintage.vintage_quality:type_name -> floc.std.v1.VintageQuality
-	18, // 17: floc.dataset.v1.WineVintage.aging_window:type_name -> floc.std.v1.AgingWindow
-	12, // 18: floc.dataset.v1.WineVintage.media:type_name -> floc.std.v1.MediaRef
-	13, // 19: floc.dataset.v1.SourceManifest.source:type_name -> floc.std.v1.SourceCode
-	16, // 20: floc.dataset.v1.SourceManifest.snapshot_at:type_name -> google.protobuf.Timestamp
-	19, // 21: floc.dataset.v1.SourceManifest.license:type_name -> floc.std.v1.LicenseCode
-	16, // 22: floc.dataset.v1.DatasetManifest.generated_at:type_name -> google.protobuf.Timestamp
+	8,  // 0: floc.dataset.v1.Wine.external_ids:type_name -> floc.std.v1.ExternalId
+	9,  // 1: floc.dataset.v1.Wine.name:type_name -> floc.std.v1.Term
+	9,  // 2: floc.dataset.v1.Wine.producer:type_name -> floc.std.v1.Term
+	10, // 3: floc.dataset.v1.Wine.wine_type:type_name -> floc.std.v1.WineType
+	11, // 4: floc.dataset.v1.Wine.color:type_name -> floc.std.v1.WineColor
+	12, // 5: floc.dataset.v1.Wine.classifications:type_name -> floc.std.v1.Classification
+	9,  // 6: floc.dataset.v1.Wine.region:type_name -> floc.std.v1.Term
+	9,  // 7: floc.dataset.v1.Wine.subregion:type_name -> floc.std.v1.Term
+	13, // 8: floc.dataset.v1.Wine.appellation:type_name -> floc.std.v1.Appellation
+	14, // 9: floc.dataset.v1.Wine.grapes:type_name -> floc.std.v1.Grape
+	15, // 10: floc.dataset.v1.Wine.media:type_name -> floc.std.v1.MediaRef
+	16, // 11: floc.dataset.v1.Wine.primary_source:type_name -> floc.std.v1.SourceCode
+	17, // 12: floc.dataset.v1.Wine.record_confidence:type_name -> floc.std.v1.Confidence
+	18, // 13: floc.dataset.v1.Wine.status:type_name -> floc.std.v1.WineStatus
+	19, // 14: floc.dataset.v1.Wine.created_at:type_name -> google.protobuf.Timestamp
+	19, // 15: floc.dataset.v1.Wine.updated_at:type_name -> google.protobuf.Timestamp
+	20, // 16: floc.dataset.v1.WineVintage.vintage_quality:type_name -> floc.std.v1.VintageQuality
+	21, // 17: floc.dataset.v1.WineVintage.aging_window:type_name -> floc.std.v1.AgingWindow
+	15, // 18: floc.dataset.v1.WineVintage.media:type_name -> floc.std.v1.MediaRef
+	16, // 19: floc.dataset.v1.SourceManifest.source:type_name -> floc.std.v1.SourceCode
+	19, // 20: floc.dataset.v1.SourceManifest.snapshot_at:type_name -> google.protobuf.Timestamp
+	22, // 21: floc.dataset.v1.SourceManifest.license:type_name -> floc.std.v1.LicenseCode
+	19, // 22: floc.dataset.v1.DatasetManifest.generated_at:type_name -> google.protobuf.Timestamp
 	2,  // 23: floc.dataset.v1.DatasetManifest.sources:type_name -> floc.dataset.v1.SourceManifest
 	3,  // 24: floc.dataset.v1.WineCatalog.manifest:type_name -> floc.dataset.v1.DatasetManifest
 	0,  // 25: floc.dataset.v1.WineCatalog.wines:type_name -> floc.dataset.v1.Wine
 	1,  // 26: floc.dataset.v1.WineCatalog.vintages:type_name -> floc.dataset.v1.WineVintage
-	27, // [27:27] is the sub-list for method output_type
-	27, // [27:27] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	23, // 27: floc.dataset.v1.ApogeeRule.key_level:type_name -> floc.std.v1.ApogeeKeyLevel
+	24, // 28: floc.dataset.v1.ApogeeRule.window:type_name -> floc.std.v1.DrinkWindow
+	25, // 29: floc.dataset.v1.ApogeeRule.profile:type_name -> floc.std.v1.ApogeeProfile
+	26, // 30: floc.dataset.v1.ApogeeRule.reference_point:type_name -> floc.std.v1.ApogeeReferencePoint
+	27, // 31: floc.dataset.v1.ApogeeRule.provenance:type_name -> floc.std.v1.Provenance
+	28, // 32: floc.dataset.v1.VintageRating.tier:type_name -> floc.std.v1.VintageQualityTier
+	27, // 33: floc.dataset.v1.VintageRating.provenance:type_name -> floc.std.v1.Provenance
+	5,  // 34: floc.dataset.v1.ApogeeTable.rules:type_name -> floc.dataset.v1.ApogeeRule
+	6,  // 35: floc.dataset.v1.ApogeeTable.vintage_ratings:type_name -> floc.dataset.v1.VintageRating
+	36, // [36:36] is the sub-list for method output_type
+	36, // [36:36] is the sub-list for method input_type
+	36, // [36:36] is the sub-list for extension type_name
+	36, // [36:36] is the sub-list for extension extendee
+	0,  // [0:36] is the sub-list for field type_name
 }
 
 func init() { file_floc_dataset_v1_dataset_proto_init() }
@@ -833,7 +1092,7 @@ func file_floc_dataset_v1_dataset_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_floc_dataset_v1_dataset_proto_rawDesc), len(file_floc_dataset_v1_dataset_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

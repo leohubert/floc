@@ -645,6 +645,248 @@ func (ApogeeSource) EnumDescriptor() ([]byte, []int) {
 	return file_floc_std_v1_std_proto_rawDescGZIP(), []int{9}
 }
 
+// Profil de courbe de maturité (étage 2 du moteur d'apogée). Le nom porte la forme
+// de la cloche ; les positions de pics vivent dans le moteur (logique de tracé).
+type ApogeeProfile int32
+
+const (
+	ApogeeProfile_APOGEE_PROFILE_UNSPECIFIED   ApogeeProfile = 0
+	ApogeeProfile_APOGEE_PROFILE_FAST_AGING    ApogeeProfile = 1 // pic précoce 0.15
+	ApogeeProfile_APOGEE_PROFILE_EARLY_BELL    ApogeeProfile = 2 // pic 0.35
+	ApogeeProfile_APOGEE_PROFILE_STANDARD_BELL ApogeeProfile = 3 // pic 0.50
+	ApogeeProfile_APOGEE_PROFILE_LATE_BELL     ApogeeProfile = 4 // pic tardif 0.70
+	ApogeeProfile_APOGEE_PROFILE_TWIN_PEAK     ApogeeProfile = 5 // double pic 0.20 / 0.75
+)
+
+// Enum value maps for ApogeeProfile.
+var (
+	ApogeeProfile_name = map[int32]string{
+		0: "APOGEE_PROFILE_UNSPECIFIED",
+		1: "APOGEE_PROFILE_FAST_AGING",
+		2: "APOGEE_PROFILE_EARLY_BELL",
+		3: "APOGEE_PROFILE_STANDARD_BELL",
+		4: "APOGEE_PROFILE_LATE_BELL",
+		5: "APOGEE_PROFILE_TWIN_PEAK",
+	}
+	ApogeeProfile_value = map[string]int32{
+		"APOGEE_PROFILE_UNSPECIFIED":   0,
+		"APOGEE_PROFILE_FAST_AGING":    1,
+		"APOGEE_PROFILE_EARLY_BELL":    2,
+		"APOGEE_PROFILE_STANDARD_BELL": 3,
+		"APOGEE_PROFILE_LATE_BELL":     4,
+		"APOGEE_PROFILE_TWIN_PEAK":     5,
+	}
+)
+
+func (x ApogeeProfile) Enum() *ApogeeProfile {
+	p := new(ApogeeProfile)
+	*p = x
+	return p
+}
+
+func (x ApogeeProfile) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ApogeeProfile) Descriptor() protoreflect.EnumDescriptor {
+	return file_floc_std_v1_std_proto_enumTypes[10].Descriptor()
+}
+
+func (ApogeeProfile) Type() protoreflect.EnumType {
+	return &file_floc_std_v1_std_proto_enumTypes[10]
+}
+
+func (x ApogeeProfile) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ApogeeProfile.Descriptor instead.
+func (ApogeeProfile) EnumDescriptor() ([]byte, []int) {
+	return file_floc_std_v1_std_proto_rawDescGZIP(), []int{10}
+}
+
+// Niveau de clé de la cascade de résolution (du + générique au + spécifique).
+type ApogeeKeyLevel int32
+
+const (
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_UNSPECIFIED  ApogeeKeyLevel = 0
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_TYPE         ApogeeKeyLevel = 1
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_GRAPE        ApogeeKeyLevel = 2
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_REGION_GRAPE ApogeeKeyLevel = 3
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_APPELLATION  ApogeeKeyLevel = 4
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_CRU          ApogeeKeyLevel = 5 // niveau hiérarchique dérivé du nom (Bourgogne/Alsace : grand cru, 1er cru, village, régional)
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_STYLE        ApogeeKeyLevel = 6 // raffinement de style (ex. champagne millésimé) prioritaire sur l'appellation générique
+	ApogeeKeyLevel_APOGEE_KEY_LEVEL_REGION_COLOR ApogeeKeyLevel = 7 // filet grossier région×couleur (style régional dominant, confiance MEDIUM/LOW) — juste au-dessus du socle 'type'
+)
+
+// Enum value maps for ApogeeKeyLevel.
+var (
+	ApogeeKeyLevel_name = map[int32]string{
+		0: "APOGEE_KEY_LEVEL_UNSPECIFIED",
+		1: "APOGEE_KEY_LEVEL_TYPE",
+		2: "APOGEE_KEY_LEVEL_GRAPE",
+		3: "APOGEE_KEY_LEVEL_REGION_GRAPE",
+		4: "APOGEE_KEY_LEVEL_APPELLATION",
+		5: "APOGEE_KEY_LEVEL_CRU",
+		6: "APOGEE_KEY_LEVEL_STYLE",
+		7: "APOGEE_KEY_LEVEL_REGION_COLOR",
+	}
+	ApogeeKeyLevel_value = map[string]int32{
+		"APOGEE_KEY_LEVEL_UNSPECIFIED":  0,
+		"APOGEE_KEY_LEVEL_TYPE":         1,
+		"APOGEE_KEY_LEVEL_GRAPE":        2,
+		"APOGEE_KEY_LEVEL_REGION_GRAPE": 3,
+		"APOGEE_KEY_LEVEL_APPELLATION":  4,
+		"APOGEE_KEY_LEVEL_CRU":          5,
+		"APOGEE_KEY_LEVEL_STYLE":        6,
+		"APOGEE_KEY_LEVEL_REGION_COLOR": 7,
+	}
+)
+
+func (x ApogeeKeyLevel) Enum() *ApogeeKeyLevel {
+	p := new(ApogeeKeyLevel)
+	*p = x
+	return p
+}
+
+func (x ApogeeKeyLevel) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ApogeeKeyLevel) Descriptor() protoreflect.EnumDescriptor {
+	return file_floc_std_v1_std_proto_enumTypes[11].Descriptor()
+}
+
+func (ApogeeKeyLevel) Type() protoreflect.EnumType {
+	return &file_floc_std_v1_std_proto_enumTypes[11]
+}
+
+func (x ApogeeKeyLevel) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ApogeeKeyLevel.Descriptor instead.
+func (ApogeeKeyLevel) EnumDescriptor() ([]byte, []int) {
+	return file_floc_std_v1_std_proto_rawDescGZIP(), []int{11}
+}
+
+// Origine du compte d'âge d'une fenêtre de garde. UNSPECIFIED = depuis le millésime
+// (comportement par défaut). Les autres valeurs sont réservées aux volets ultérieurs
+// (vins sans millésime : champagne NV, tawny…).
+type ApogeeReferencePoint int32
+
+const (
+	ApogeeReferencePoint_APOGEE_REFERENCE_POINT_UNSPECIFIED        ApogeeReferencePoint = 0
+	ApogeeReferencePoint_APOGEE_REFERENCE_POINT_SINCE_VINTAGE      ApogeeReferencePoint = 1
+	ApogeeReferencePoint_APOGEE_REFERENCE_POINT_AFTER_RELEASE      ApogeeReferencePoint = 2
+	ApogeeReferencePoint_APOGEE_REFERENCE_POINT_AFTER_DISGORGEMENT ApogeeReferencePoint = 3
+)
+
+// Enum value maps for ApogeeReferencePoint.
+var (
+	ApogeeReferencePoint_name = map[int32]string{
+		0: "APOGEE_REFERENCE_POINT_UNSPECIFIED",
+		1: "APOGEE_REFERENCE_POINT_SINCE_VINTAGE",
+		2: "APOGEE_REFERENCE_POINT_AFTER_RELEASE",
+		3: "APOGEE_REFERENCE_POINT_AFTER_DISGORGEMENT",
+	}
+	ApogeeReferencePoint_value = map[string]int32{
+		"APOGEE_REFERENCE_POINT_UNSPECIFIED":        0,
+		"APOGEE_REFERENCE_POINT_SINCE_VINTAGE":      1,
+		"APOGEE_REFERENCE_POINT_AFTER_RELEASE":      2,
+		"APOGEE_REFERENCE_POINT_AFTER_DISGORGEMENT": 3,
+	}
+)
+
+func (x ApogeeReferencePoint) Enum() *ApogeeReferencePoint {
+	p := new(ApogeeReferencePoint)
+	*p = x
+	return p
+}
+
+func (x ApogeeReferencePoint) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ApogeeReferencePoint) Descriptor() protoreflect.EnumDescriptor {
+	return file_floc_std_v1_std_proto_enumTypes[12].Descriptor()
+}
+
+func (ApogeeReferencePoint) Type() protoreflect.EnumType {
+	return &file_floc_std_v1_std_proto_enumTypes[12]
+}
+
+func (x ApogeeReferencePoint) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ApogeeReferencePoint.Descriptor instead.
+func (ApogeeReferencePoint) EnumDescriptor() ([]byte, []int) {
+	return file_floc_std_v1_std_proto_rawDescGZIP(), []int{12}
+}
+
+// Niveau qualitatif d'un millésime pour une région (modulateur d'apogée du volet 2b).
+// Paliers (plutôt qu'un score brut) : plus robustes entre sources hétérogènes (Porto
+// déclaré, classifications officielles espagnoles, vintage charts). Le moteur les mappe
+// vers un facteur d'étirement de fenêtre BORNÉ (garde-fou : l'effet ne peut pas exploser).
+type VintageQualityTier int32
+
+const (
+	VintageQualityTier_VINTAGE_QUALITY_TIER_UNSPECIFIED VintageQualityTier = 0
+	VintageQualityTier_VINTAGE_QUALITY_TIER_EXCEPTIONAL VintageQualityTier = 1 // millésime de garde exceptionnel
+	VintageQualityTier_VINTAGE_QUALITY_TIER_EXCELLENT   VintageQualityTier = 2
+	VintageQualityTier_VINTAGE_QUALITY_TIER_GOOD        VintageQualityTier = 3 // ~neutre
+	VintageQualityTier_VINTAGE_QUALITY_TIER_AVERAGE     VintageQualityTier = 4
+	VintageQualityTier_VINTAGE_QUALITY_TIER_WEAK        VintageQualityTier = 5 // à boire plus tôt
+)
+
+// Enum value maps for VintageQualityTier.
+var (
+	VintageQualityTier_name = map[int32]string{
+		0: "VINTAGE_QUALITY_TIER_UNSPECIFIED",
+		1: "VINTAGE_QUALITY_TIER_EXCEPTIONAL",
+		2: "VINTAGE_QUALITY_TIER_EXCELLENT",
+		3: "VINTAGE_QUALITY_TIER_GOOD",
+		4: "VINTAGE_QUALITY_TIER_AVERAGE",
+		5: "VINTAGE_QUALITY_TIER_WEAK",
+	}
+	VintageQualityTier_value = map[string]int32{
+		"VINTAGE_QUALITY_TIER_UNSPECIFIED": 0,
+		"VINTAGE_QUALITY_TIER_EXCEPTIONAL": 1,
+		"VINTAGE_QUALITY_TIER_EXCELLENT":   2,
+		"VINTAGE_QUALITY_TIER_GOOD":        3,
+		"VINTAGE_QUALITY_TIER_AVERAGE":     4,
+		"VINTAGE_QUALITY_TIER_WEAK":        5,
+	}
+)
+
+func (x VintageQualityTier) Enum() *VintageQualityTier {
+	p := new(VintageQualityTier)
+	*p = x
+	return p
+}
+
+func (x VintageQualityTier) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (VintageQualityTier) Descriptor() protoreflect.EnumDescriptor {
+	return file_floc_std_v1_std_proto_enumTypes[13].Descriptor()
+}
+
+func (VintageQualityTier) Type() protoreflect.EnumType {
+	return &file_floc_std_v1_std_proto_enumTypes[13]
+}
+
+func (x VintageQualityTier) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use VintageQualityTier.Descriptor instead.
+func (VintageQualityTier) EnumDescriptor() ([]byte, []int) {
+	return file_floc_std_v1_std_proto_rawDescGZIP(), []int{13}
+}
+
 // Provenance d'une donnée à enjeu. Principe : "pas de chiffre inventé".
 type Provenance struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1670,7 +1912,35 @@ const file_floc_std_v1_std_proto_rawDesc = "" +
 	"\x16APOGEE_SOURCE_OVERRIDE\x10\x01\x12\x1a\n" +
 	"\x16APOGEE_SOURCE_EXTERNAL\x10\x02\x12\x1b\n" +
 	"\x17APOGEE_SOURCE_REFERENCE\x10\x03\x12\x19\n" +
-	"\x15APOGEE_SOURCE_UNKNOWN\x10\x04B,Z*github.com/floc/floc/gen/floc/std/v1;stdv1b\x06proto3"
+	"\x15APOGEE_SOURCE_UNKNOWN\x10\x04*\xcb\x01\n" +
+	"\rApogeeProfile\x12\x1e\n" +
+	"\x1aAPOGEE_PROFILE_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19APOGEE_PROFILE_FAST_AGING\x10\x01\x12\x1d\n" +
+	"\x19APOGEE_PROFILE_EARLY_BELL\x10\x02\x12 \n" +
+	"\x1cAPOGEE_PROFILE_STANDARD_BELL\x10\x03\x12\x1c\n" +
+	"\x18APOGEE_PROFILE_LATE_BELL\x10\x04\x12\x1c\n" +
+	"\x18APOGEE_PROFILE_TWIN_PEAK\x10\x05*\x87\x02\n" +
+	"\x0eApogeeKeyLevel\x12 \n" +
+	"\x1cAPOGEE_KEY_LEVEL_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15APOGEE_KEY_LEVEL_TYPE\x10\x01\x12\x1a\n" +
+	"\x16APOGEE_KEY_LEVEL_GRAPE\x10\x02\x12!\n" +
+	"\x1dAPOGEE_KEY_LEVEL_REGION_GRAPE\x10\x03\x12 \n" +
+	"\x1cAPOGEE_KEY_LEVEL_APPELLATION\x10\x04\x12\x18\n" +
+	"\x14APOGEE_KEY_LEVEL_CRU\x10\x05\x12\x1a\n" +
+	"\x16APOGEE_KEY_LEVEL_STYLE\x10\x06\x12!\n" +
+	"\x1dAPOGEE_KEY_LEVEL_REGION_COLOR\x10\a*\xc1\x01\n" +
+	"\x14ApogeeReferencePoint\x12&\n" +
+	"\"APOGEE_REFERENCE_POINT_UNSPECIFIED\x10\x00\x12(\n" +
+	"$APOGEE_REFERENCE_POINT_SINCE_VINTAGE\x10\x01\x12(\n" +
+	"$APOGEE_REFERENCE_POINT_AFTER_RELEASE\x10\x02\x12-\n" +
+	")APOGEE_REFERENCE_POINT_AFTER_DISGORGEMENT\x10\x03*\xe4\x01\n" +
+	"\x12VintageQualityTier\x12$\n" +
+	" VINTAGE_QUALITY_TIER_UNSPECIFIED\x10\x00\x12$\n" +
+	" VINTAGE_QUALITY_TIER_EXCEPTIONAL\x10\x01\x12\"\n" +
+	"\x1eVINTAGE_QUALITY_TIER_EXCELLENT\x10\x02\x12\x1d\n" +
+	"\x19VINTAGE_QUALITY_TIER_GOOD\x10\x03\x12 \n" +
+	"\x1cVINTAGE_QUALITY_TIER_AVERAGE\x10\x04\x12\x1d\n" +
+	"\x19VINTAGE_QUALITY_TIER_WEAK\x10\x05B,Z*github.com/floc/floc/gen/floc/std/v1;stdv1b\x06proto3"
 
 var (
 	file_floc_std_v1_std_proto_rawDescOnce sync.Once
@@ -1684,7 +1954,7 @@ func file_floc_std_v1_std_proto_rawDescGZIP() []byte {
 	return file_floc_std_v1_std_proto_rawDescData
 }
 
-var file_floc_std_v1_std_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
+var file_floc_std_v1_std_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
 var file_floc_std_v1_std_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_floc_std_v1_std_proto_goTypes = []any{
 	(SourceCode)(0),               // 0: floc.std.v1.SourceCode
@@ -1697,42 +1967,46 @@ var file_floc_std_v1_std_proto_goTypes = []any{
 	(WineStatus)(0),               // 7: floc.std.v1.WineStatus
 	(MaturityStatus)(0),           // 8: floc.std.v1.MaturityStatus
 	(ApogeeSource)(0),             // 9: floc.std.v1.ApogeeSource
-	(*Provenance)(nil),            // 10: floc.std.v1.Provenance
-	(*Alias)(nil),                 // 11: floc.std.v1.Alias
-	(*Term)(nil),                  // 12: floc.std.v1.Term
-	(*ExternalId)(nil),            // 13: floc.std.v1.ExternalId
-	(*Classification)(nil),        // 14: floc.std.v1.Classification
-	(*Grape)(nil),                 // 15: floc.std.v1.Grape
-	(*Appellation)(nil),           // 16: floc.std.v1.Appellation
-	(*MediaRef)(nil),              // 17: floc.std.v1.MediaRef
-	(*VintageQuality)(nil),        // 18: floc.std.v1.VintageQuality
-	(*DrinkWindow)(nil),           // 19: floc.std.v1.DrinkWindow
-	(*AgingWindow)(nil),           // 20: floc.std.v1.AgingWindow
-	(*LabelFields)(nil),           // 21: floc.std.v1.LabelFields
-	nil,                           // 22: floc.std.v1.Term.LabelsI18nEntry
-	(*timestamppb.Timestamp)(nil), // 23: google.protobuf.Timestamp
+	(ApogeeProfile)(0),            // 10: floc.std.v1.ApogeeProfile
+	(ApogeeKeyLevel)(0),           // 11: floc.std.v1.ApogeeKeyLevel
+	(ApogeeReferencePoint)(0),     // 12: floc.std.v1.ApogeeReferencePoint
+	(VintageQualityTier)(0),       // 13: floc.std.v1.VintageQualityTier
+	(*Provenance)(nil),            // 14: floc.std.v1.Provenance
+	(*Alias)(nil),                 // 15: floc.std.v1.Alias
+	(*Term)(nil),                  // 16: floc.std.v1.Term
+	(*ExternalId)(nil),            // 17: floc.std.v1.ExternalId
+	(*Classification)(nil),        // 18: floc.std.v1.Classification
+	(*Grape)(nil),                 // 19: floc.std.v1.Grape
+	(*Appellation)(nil),           // 20: floc.std.v1.Appellation
+	(*MediaRef)(nil),              // 21: floc.std.v1.MediaRef
+	(*VintageQuality)(nil),        // 22: floc.std.v1.VintageQuality
+	(*DrinkWindow)(nil),           // 23: floc.std.v1.DrinkWindow
+	(*AgingWindow)(nil),           // 24: floc.std.v1.AgingWindow
+	(*LabelFields)(nil),           // 25: floc.std.v1.LabelFields
+	nil,                           // 26: floc.std.v1.Term.LabelsI18nEntry
+	(*timestamppb.Timestamp)(nil), // 27: google.protobuf.Timestamp
 }
 var file_floc_std_v1_std_proto_depIdxs = []int32{
 	0,  // 0: floc.std.v1.Provenance.source:type_name -> floc.std.v1.SourceCode
-	23, // 1: floc.std.v1.Provenance.retrieved_at:type_name -> google.protobuf.Timestamp
+	27, // 1: floc.std.v1.Provenance.retrieved_at:type_name -> google.protobuf.Timestamp
 	3,  // 2: floc.std.v1.Provenance.confidence:type_name -> floc.std.v1.Confidence
 	4,  // 3: floc.std.v1.Provenance.method:type_name -> floc.std.v1.ProvenanceMethod
-	10, // 4: floc.std.v1.Alias.provenance:type_name -> floc.std.v1.Provenance
-	11, // 5: floc.std.v1.Term.aliases:type_name -> floc.std.v1.Alias
-	22, // 6: floc.std.v1.Term.labels_i18n:type_name -> floc.std.v1.Term.LabelsI18nEntry
-	10, // 7: floc.std.v1.Term.provenance:type_name -> floc.std.v1.Provenance
+	14, // 4: floc.std.v1.Alias.provenance:type_name -> floc.std.v1.Provenance
+	15, // 5: floc.std.v1.Term.aliases:type_name -> floc.std.v1.Alias
+	26, // 6: floc.std.v1.Term.labels_i18n:type_name -> floc.std.v1.Term.LabelsI18nEntry
+	14, // 7: floc.std.v1.Term.provenance:type_name -> floc.std.v1.Provenance
 	0,  // 8: floc.std.v1.ExternalId.source:type_name -> floc.std.v1.SourceCode
-	10, // 9: floc.std.v1.Classification.provenance:type_name -> floc.std.v1.Provenance
-	12, // 10: floc.std.v1.Grape.name:type_name -> floc.std.v1.Term
-	10, // 11: floc.std.v1.Grape.provenance:type_name -> floc.std.v1.Provenance
-	12, // 12: floc.std.v1.Appellation.name:type_name -> floc.std.v1.Term
-	10, // 13: floc.std.v1.Appellation.provenance:type_name -> floc.std.v1.Provenance
+	14, // 9: floc.std.v1.Classification.provenance:type_name -> floc.std.v1.Provenance
+	16, // 10: floc.std.v1.Grape.name:type_name -> floc.std.v1.Term
+	14, // 11: floc.std.v1.Grape.provenance:type_name -> floc.std.v1.Provenance
+	16, // 12: floc.std.v1.Appellation.name:type_name -> floc.std.v1.Term
+	14, // 13: floc.std.v1.Appellation.provenance:type_name -> floc.std.v1.Provenance
 	5,  // 14: floc.std.v1.MediaRef.kind:type_name -> floc.std.v1.MediaKind
 	6,  // 15: floc.std.v1.MediaRef.license:type_name -> floc.std.v1.LicenseCode
-	10, // 16: floc.std.v1.MediaRef.provenance:type_name -> floc.std.v1.Provenance
-	10, // 17: floc.std.v1.VintageQuality.provenance:type_name -> floc.std.v1.Provenance
-	19, // 18: floc.std.v1.AgingWindow.window:type_name -> floc.std.v1.DrinkWindow
-	10, // 19: floc.std.v1.AgingWindow.provenance:type_name -> floc.std.v1.Provenance
+	14, // 16: floc.std.v1.MediaRef.provenance:type_name -> floc.std.v1.Provenance
+	14, // 17: floc.std.v1.VintageQuality.provenance:type_name -> floc.std.v1.Provenance
+	23, // 18: floc.std.v1.AgingWindow.window:type_name -> floc.std.v1.DrinkWindow
+	14, // 19: floc.std.v1.AgingWindow.provenance:type_name -> floc.std.v1.Provenance
 	2,  // 20: floc.std.v1.LabelFields.color:type_name -> floc.std.v1.WineColor
 	1,  // 21: floc.std.v1.LabelFields.wine_type:type_name -> floc.std.v1.WineType
 	22, // [22:22] is the sub-list for method output_type
@@ -1755,7 +2029,7 @@ func file_floc_std_v1_std_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_floc_std_v1_std_proto_rawDesc), len(file_floc_std_v1_std_proto_rawDesc)),
-			NumEnums:      10,
+			NumEnums:      14,
 			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,

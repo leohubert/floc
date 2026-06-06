@@ -129,6 +129,52 @@ enum ApogeeSource {
   APOGEE_SOURCE_UNKNOWN = 4;      // aucune estimation possible
 }
 
+// Profil de courbe de maturité (étage 2 du moteur d'apogée). Le nom porte la forme
+// de la cloche ; les positions de pics vivent dans le moteur (logique de tracé).
+enum ApogeeProfile {
+  APOGEE_PROFILE_UNSPECIFIED = 0;
+  APOGEE_PROFILE_FAST_AGING = 1;     // pic précoce 0.15
+  APOGEE_PROFILE_EARLY_BELL = 2;     // pic 0.35
+  APOGEE_PROFILE_STANDARD_BELL = 3;  // pic 0.50
+  APOGEE_PROFILE_LATE_BELL = 4;      // pic tardif 0.70
+  APOGEE_PROFILE_TWIN_PEAK = 5;      // double pic 0.20 / 0.75
+}
+
+// Niveau de clé de la cascade de résolution (du + générique au + spécifique).
+enum ApogeeKeyLevel {
+  APOGEE_KEY_LEVEL_UNSPECIFIED = 0;
+  APOGEE_KEY_LEVEL_TYPE = 1;
+  APOGEE_KEY_LEVEL_GRAPE = 2;
+  APOGEE_KEY_LEVEL_REGION_GRAPE = 3;
+  APOGEE_KEY_LEVEL_APPELLATION = 4;
+  APOGEE_KEY_LEVEL_CRU = 5;    // niveau hiérarchique dérivé du nom (Bourgogne/Alsace : grand cru, 1er cru, village, régional)
+  APOGEE_KEY_LEVEL_STYLE = 6;  // raffinement de style (ex. champagne millésimé) prioritaire sur l'appellation générique
+  APOGEE_KEY_LEVEL_REGION_COLOR = 7;  // filet grossier région×couleur (style régional dominant, confiance MEDIUM/LOW) — juste au-dessus du socle 'type'
+}
+
+// Origine du compte d'âge d'une fenêtre de garde. UNSPECIFIED = depuis le millésime
+// (comportement par défaut). Les autres valeurs sont réservées aux volets ultérieurs
+// (vins sans millésime : champagne NV, tawny…).
+enum ApogeeReferencePoint {
+  APOGEE_REFERENCE_POINT_UNSPECIFIED = 0;
+  APOGEE_REFERENCE_POINT_SINCE_VINTAGE = 1;
+  APOGEE_REFERENCE_POINT_AFTER_RELEASE = 2;
+  APOGEE_REFERENCE_POINT_AFTER_DISGORGEMENT = 3;
+}
+
+// Niveau qualitatif d'un millésime pour une région (modulateur d'apogée du volet 2b).
+// Paliers (plutôt qu'un score brut) : plus robustes entre sources hétérogènes (Porto
+// déclaré, classifications officielles espagnoles, vintage charts). Le moteur les mappe
+// vers un facteur d'étirement de fenêtre BORNÉ (garde-fou : l'effet ne peut pas exploser).
+enum VintageQualityTier {
+  VINTAGE_QUALITY_TIER_UNSPECIFIED = 0;
+  VINTAGE_QUALITY_TIER_EXCEPTIONAL = 1;  // millésime de garde exceptionnel
+  VINTAGE_QUALITY_TIER_EXCELLENT = 2;
+  VINTAGE_QUALITY_TIER_GOOD = 3;         // ~neutre
+  VINTAGE_QUALITY_TIER_AVERAGE = 4;
+  VINTAGE_QUALITY_TIER_WEAK = 5;         // à boire plus tôt
+}
+
 // ─────────────────────────────────────────────────────────────────────────
 // Messages réutilisables (partagés)
 // ─────────────────────────────────────────────────────────────────────────

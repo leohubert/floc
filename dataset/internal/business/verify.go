@@ -20,13 +20,14 @@ import (
 // VerifyReport : synthèse de la vérification du dump (couverture + invariants).
 // Failures non vide ⇒ Verify renvoie aussi une erreur (fail loud).
 type VerifyReport struct {
-	Manifest     *datasetv1.DatasetManifest
-	WineCount    int
-	VintageCount int
-	GrapePct     float64
-	GeoPct       float64
-	MediaPct     float64
-	Failures     []string
+	Manifest        *datasetv1.DatasetManifest
+	WineCount       int
+	VintageCount    int
+	GrapePct        float64
+	GeoPct          float64
+	MediaPct        float64
+	ApogeeRuleCount int
+	Failures        []string
 }
 
 // Verify décode le dump, vérifie les invariants (§11.4) et calcule la couverture.
@@ -47,6 +48,13 @@ func (b *business) Verify(_ context.Context, dir string) (*VerifyReport, error) 
 	if err := readAll(filepath.Join(dir, "vintages.pb.gz"), func() proto.Message { return &datasetv1.WineVintage{} },
 		func(m proto.Message) { vintages = append(vintages, m.(*datasetv1.WineVintage)) }); err != nil {
 		return nil, err
+	}
+
+	var apogee datasetv1.ApogeeTable
+	if _, statErr := os.Stat(filepath.Join(dir, "apogee.pb.gz")); statErr == nil {
+		if err := readOne(filepath.Join(dir, "apogee.pb.gz"), &apogee); err != nil {
+			return nil, err
+		}
 	}
 
 	var fail []string
@@ -92,6 +100,28 @@ func (b *business) Verify(_ context.Context, dir string) (*VerifyReport, error) 
 	check(manifest.WineCount == uint64(len(wines)), "manifest.wine_count != nb réel")
 	check(manifest.VintageCount == uint64(len(vintages)), "manifest.vintage_count != nb réel")
 
+	apogeeKeys := map[string]bool{}
+	apogeeTypes := map[string]bool{}
+	for _, r := range apogee.Rules {
+		k := r.KeyLevel.String() + "/" + r.Key
+		check(!apogeeKeys[k], "ApogeeRule clé dupliquée: "+k)
+		apogeeKeys[k] = true
+		check(r.Key != "", "ApogeeRule clé vide")
+		check(r.Profile != stdv1.ApogeeProfile_APOGEE_PROFILE_UNSPECIFIED, "ApogeeRule profil non défini: "+k)
+		check(r.GetProvenance() != nil, "ApogeeRule sans provenance: "+k)
+		check(r.GetWindow() != nil && r.GetWindow().GetDrinkFromYear() <= r.GetWindow().GetDrinkToYear(),
+			"ApogeeRule fenêtre incohérente: "+k)
+		if r.KeyLevel == stdv1.ApogeeKeyLevel_APOGEE_KEY_LEVEL_TYPE {
+			apogeeTypes[r.Key] = true
+		}
+	}
+	if len(apogee.Rules) > 0 {
+		for _, t := range []string{"rouge", "blanc_sec", "rose", "petillant", "doux", "orange"} {
+			check(apogeeTypes[t], "ApogeeTable socle de type manquant: "+t)
+		}
+		check(manifest.ApogeeRuleCount == uint64(len(apogee.Rules)), "manifest.apogee_rule_count != nb réel")
+	}
+
 	pct := func(n int) float64 {
 		if len(wines) == 0 {
 			return 0
@@ -99,13 +129,14 @@ func (b *business) Verify(_ context.Context, dir string) (*VerifyReport, error) 
 		return 100 * float64(n) / float64(len(wines))
 	}
 	report := &VerifyReport{
-		Manifest:     &manifest,
-		WineCount:    len(wines),
-		VintageCount: len(vintages),
-		GrapePct:     pct(withGrape),
-		GeoPct:       pct(withGeo),
-		MediaPct:     pct(withMedia),
-		Failures:     fail,
+		Manifest:        &manifest,
+		WineCount:       len(wines),
+		VintageCount:    len(vintages),
+		GrapePct:        pct(withGrape),
+		GeoPct:          pct(withGeo),
+		MediaPct:        pct(withMedia),
+		ApogeeRuleCount: len(apogee.Rules),
+		Failures:        fail,
 	}
 	if len(fail) > 0 {
 		return report, fmt.Errorf("%d invariant(s) violé(s)", len(fail))
