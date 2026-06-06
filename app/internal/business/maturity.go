@@ -1,6 +1,7 @@
 package business
 
 import (
+	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -17,13 +18,13 @@ func (b *business) fillMaturity(bottle *bottlev1.CellarBottle) {
 	if bottle == nil {
 		return
 	}
-	bottle.Maturity = computeMaturity(b.Apogee, bottle, time.Now().Year())
+	bottle.Maturity = computeMaturity(b.Apogee, b.AgingWindows, bottle, time.Now().Year())
 }
 
 // computeMaturity calcule la maturité d'une bouteille via le moteur d'apogée et
 // renvoie le message proto Maturity (dérivé, lecture seule). Jamais nil.
-func computeMaturity(table *apogee.Table, b *bottlev1.CellarBottle, todayYear int) *bottlev1.Maturity {
-	res := table.Maturity(toApogeeBottle(b), todayYear)
+func computeMaturity(table *apogee.Table, aging map[string]int, b *bottlev1.CellarBottle, todayYear int) *bottlev1.Maturity {
+	res := table.Maturity(toApogeeBottle(b, aging), todayYear)
 
 	m := &bottlev1.Maturity{
 		Status:       toMaturityStatus(res.Status),
@@ -44,7 +45,8 @@ func computeMaturity(table *apogee.Table, b *bottlev1.CellarBottle, todayYear in
 }
 
 // toApogeeBottle projette le résumé dénormalisé sur l'entrée du moteur (slugs FR).
-func toApogeeBottle(b *bottlev1.CellarBottle) apogee.Bottle {
+// aging : fenêtre de garde par-vin (dataset), clé wineID\x00millésime → borne haute.
+func toApogeeBottle(b *bottlev1.CellarBottle, aging map[string]int) apogee.Bottle {
 	w := b.Wine
 	ab := apogee.Bottle{Vintage: int(b.Vintage)}
 	if w != nil {
@@ -71,6 +73,12 @@ func toApogeeBottle(b *bottlev1.CellarBottle) apogee.Bottle {
 		ab.Override = &apogee.Override{
 			DrinkFrom: int(*b.Override.Window.DrinkFromYear) - int(b.Vintage),
 			DrinkTo:   int(*b.Override.Window.DrinkToYear) - int(b.Vintage),
+		}
+	}
+	// Garde par-vin (dataset) : borne haute réelle sur CE vin × millésime, si connue.
+	if w != nil && w.WineId != "" && aging != nil {
+		if du, ok := aging[w.WineId+"\x00"+strconv.Itoa(int(b.Vintage))]; ok {
+			ab.DrinkUntil = &du
 		}
 	}
 	return ab

@@ -185,6 +185,7 @@ type Result struct {
 	Enriched          int
 	GrapeAppellations int
 	GrapesEnriched    int
+	GardeEnriched     int // nb de WineVintage enrichis d'une fenêtre de garde par-vin (Vinatis)
 }
 
 // Config : entrées du pipeline. LWINxlsx vide ou absent → LWIN ignoré.
@@ -192,6 +193,7 @@ type Config struct {
 	LWINxlsx    string
 	ApogeeCSV   string // CSV de curation des fenêtres de garde (vide = ignoré)
 	VintagesCSV string // CSV de cotations qualitatives de millésime (vide = ignoré)
+	Garde       bool   // si vrai : scrape Vinatis pour la garde par-vin (WineVintage.aging_window)
 	Client      *Client
 }
 
@@ -265,6 +267,22 @@ func Build(cfg Config) (*Result, error) {
 		if res.GrapeAppellations > 0 { // n'inscrit la source que si elle a contribué
 			sources = append(sources, srcMan(stdv1.SourceCode_SOURCE_CODE_EAMBROSIA, "Documents Uniques UE (cépages autorisés)",
 				stdv1.LicenseCode_LICENSE_CODE_CC_BY, "eAmbrosia (Documents Uniques UE, CC BY 4.0)", true))
+		}
+	}
+
+	// Garde par-vin (Vinatis) : enrichit WineVintage.aging_window, matching haute précision
+	// (zéro faux). Best-effort : échec réseau → ignoré. Opt-in (scraping caviste).
+	if cfg.Garde {
+		if recs, err := FetchVinatisGarde(c); err != nil {
+			log.Printf("Vinatis/garde ignoré : %v", err)
+		} else {
+			res.Vintages, res.GardeEnriched = MatchGarde(res.Wines, res.Vintages, recs)
+			if res.GardeEnriched > 0 {
+				sources = append(sources, srcMan(stdv1.SourceCode_SOURCE_CODE_AGGREGATOR_SCRAPE,
+					"Vinatis (fenêtre de garde par-vin, to_drink_until)",
+					stdv1.LicenseCode_LICENSE_CODE_OTHER, "Vinatis — garde par-vin (scraping, usage perso)", true))
+			}
+			log.Printf("Vinatis : %d produits, %d WineVintage enrichis d'une garde par-vin", len(recs), res.GardeEnriched)
 		}
 	}
 

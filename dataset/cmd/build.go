@@ -25,6 +25,7 @@ func Build(args []string) {
 	out := fs.String("out", "out", "répertoire de sortie du dump")
 	apogee := fs.String("apogee", "data/apogee/reference_table.csv", "CSV de curation des fenêtres de garde (ignoré si absent)")
 	vintages := fs.String("vintages", "data/apogee/vintages.csv", "CSV de cotations de millésime (ignoré si absent)")
+	garde := fs.Bool("garde", false, "scrape Vinatis pour la garde par-vin (aging_window) — opt-in (scraping caviste)")
 	_ = fs.Parse(args)
 
 	if _, err := os.Stat(*lwin); err != nil {
@@ -47,6 +48,7 @@ func Build(args []string) {
 		LWINxlsx:    *lwin,
 		ApogeeCSV:   *apogee,
 		VintagesCSV: *vintages,
+		Garde:       *garde,
 		OutDir:      *out,
 	})
 
@@ -68,5 +70,8 @@ func Build(args []string) {
 	}
 	if res.GrapeAppellations > 0 {
 		fmt.Printf("Cépages : %d appellations avec cépages autorisés → %d vins enrichis de cépages\n", res.GrapeAppellations, res.GrapesEnriched)
+	}
+	if res.GardeEnriched > 0 {
+		fmt.Printf("Garde   : %d WineVintage enrichis d'une fenêtre de garde par-vin (Vinatis)\n", res.GardeEnriched)
 	}
 }

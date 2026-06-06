@@ -79,7 +79,7 @@ func (b *business) PreviewBottle(ctx context.Context, req *bottlev1.PreviewBottl
 		Vintage:  req.Vintage,
 		Override: req.Override,
 	}
-	maturity := computeMaturity(b.Apogee, preview, time.Now().Year())
+	maturity := computeMaturity(b.Apogee, b.AgingWindows, preview, time.Now().Year())
 	return &bottlev1.PreviewBottleResponse{Maturity: maturity}, nil
 }
 

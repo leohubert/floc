@@ -3,6 +3,9 @@ package seed
 import (
 	"os"
 	"path/filepath"
+	"strconv"
+
+	"google.golang.org/protobuf/proto"
 
 	datasetv1 "github.com/floc/floc/gen/floc/dataset/v1"
 	stdv1 "github.com/floc/floc/gen/floc/std/v1"
@@ -92,6 +95,32 @@ func LoadVintageRatings(dir string) ([]apogee.VintageRating, error) {
 			Vintage:   int(vr.Vintage),
 			Tier:      apogeeTierLabel[vr.Tier],
 		})
+	}
+	return out, nil
+}
+
+// LoadAgingWindows décode les fenêtres de garde PAR-VIN de vintages.pb.gz et renvoie la
+// borne haute (années depuis le millésime) par clé "wineID\x00millésime". Alimente
+// Bottle.DrinkUntil. Fichier absent → map vide (le moteur reste sur la table de référence).
+func LoadAgingWindows(dir string) (map[string]int, error) {
+	path := filepath.Join(dir, "vintages.pb.gz")
+	if _, err := os.Stat(path); err != nil {
+		if os.IsNotExist(err) {
+			return map[string]int{}, nil
+		}
+		return nil, err
+	}
+	out := map[string]int{}
+	err := readAll(path,
+		func() proto.Message { return &datasetv1.WineVintage{} },
+		func(m proto.Message) {
+			v := m.(*datasetv1.WineVintage)
+			if w := v.GetAgingWindow().GetWindow(); w != nil && w.DrinkToYear != nil {
+				out[v.WineId+"\x00"+strconv.Itoa(int(v.Vintage))] = int(w.GetDrinkToYear())
+			}
+		})
+	if err != nil {
+		return nil, err
 	}
 	return out, nil
 }

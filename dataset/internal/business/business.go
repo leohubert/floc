@@ -15,6 +15,7 @@ type Options struct {
 	LWINxlsx    string        // fichier LWIN .xlsx (vide = ignoré)
 	ApogeeCSV   string        // CSV de curation des fenêtres de garde (vide = ignoré)
 	VintagesCSV string        // CSV de cotations de millésime (vide = ignoré)
+	Garde       bool          // scrape Vinatis pour la garde par-vin (aging_window)
 	OutDir      string        // répertoire de sortie du dump
 }
 
@@ -23,6 +24,7 @@ type Business interface {
 	Build(ctx context.Context) (*BuildReport, error)
 	Verify(ctx context.Context, dir string) (*VerifyReport, error)
 	Coverage(ctx context.Context, dir string) (*CoverageReport, error)
+	MatchProbe(ctx context.Context, dir, samplePath string) (*MatchProbeReport, error)
 }
 
 type business struct {

@@ -137,6 +137,28 @@ var _ = Describe("Maturity", func() {
 		Expect(r.Window.DrinkTo).To(Equal(15)) // 2002 non coté → fenêtre inchangée
 	})
 
+	It("une garde par-vin externe fixe la borne haute réelle, en gardant l'entrée de la référence", func() {
+		// Vinatis 'to_drink_until' sur CE vin → borne haute réelle ; l'entrée (8) et le
+		// profil restent ceux de l'appellation margaux (8-20). Confiance HIGH, source externe.
+		du := 18
+		r := tbl.Maturity(Bottle{Vintage: 2015, WineTypeKey: "rouge", Appellation: "margaux", DrinkUntil: &du}, today)
+		Expect(r.Window.Source).To(Equal("external"))
+		Expect(r.Window.Confidence).To(Equal("HIGH"))
+		Expect(r.Window.DrinkFrom).To(Equal(8))
+		Expect(r.Window.DrinkTo).To(Equal(18))
+		Expect(r.Window.Profile).To(Equal("late_bell"))
+	})
+
+	It("l'override déclaratif prime sur la garde par-vin externe", func() {
+		du := 18
+		r := tbl.Maturity(Bottle{
+			Vintage: 2015, WineTypeKey: "rouge", Appellation: "margaux", DrinkUntil: &du,
+			Override: &Override{DrinkFrom: 5, DrinkTo: 25},
+		}, today)
+		Expect(r.Window.Source).To(Equal("override"))
+		Expect(r.Window.DrinkTo).To(Equal(25))
+	})
+
 	Context("quand l'utilisateur fixe un override", func() {
 		It("prend la fenêtre de l'override avec la confiance maximale", func() {
 			from, to := int32(2020), int32(2040)

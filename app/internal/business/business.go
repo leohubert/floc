@@ -23,12 +23,15 @@ import (
 
 // Options : dépendances de la couche business (tous les services nécessaires).
 type Options struct {
-	Store   *store.Store
-	Apogee  *apogee.Table
-	Photos  *photo.Store
-	OFF     *off.Client   // client Open Food Facts (lookup code-barres en direct)
-	Notify  notify.Sender // envoi de notifications (Shoutrrr)
-	DumpDir string
+	Store  *store.Store
+	Apogee *apogee.Table
+	// AgingWindows : fenêtre de garde par-vin (dataset), clé "wineID\x00millésime" →
+	// borne haute en années depuis le millésime. Alimente Bottle.DrinkUntil (source externe).
+	AgingWindows map[string]int
+	Photos       *photo.Store
+	OFF          *off.Client   // client Open Food Facts (lookup code-barres en direct)
+	Notify       notify.Sender // envoi de notifications (Shoutrrr)
+	DumpDir      string
 }
 
 // Business : contrat unique de toutes les opérations métier.

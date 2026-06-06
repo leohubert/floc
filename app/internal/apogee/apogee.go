@@ -62,6 +62,7 @@ type Bottle struct {
 	Style          string // slug de raffinement de style, ex. champagne_millesime (optionnel)
 	Override       *Override
 	VintageQuality *float64 // modulateur optionnel (1.1 = grand millésime)
+	DrinkUntil     *int     // borne haute par-vin (années depuis le millésime) d'une source externe (ex. Vinatis), si connue
 }
 
 type Override struct {
@@ -266,20 +267,30 @@ func (t *Table) resolveWindow(b Bottle) Window {
 			Profile: prof, Source: "override", Confidence: "OFFICIAL", Resolved: true,
 		}
 	}
-	// 2. (API externe BYO-key : non câblée dans ce squelette — différée.)
-
-	// 3. Table de référence, du + spécifique au + générique.
+	// 2. Table de référence, du + spécifique au + générique.
+	w := Window{Source: "unknown", Resolved: false}
 	for _, kv := range candidateKeys(b) {
 		if r, ok := t.lookup(kv[0], kv[1]); ok {
 			from, to := t.stretchWindow(r.drinkFrom, r.drinkTo, b)
-			return Window{
+			w = Window{
 				DrinkFrom: from, DrinkTo: to, Profile: r.profile,
 				Source: "reference:" + r.keyLevel, Confidence: r.confidence, Resolved: true,
 			}
+			break
 		}
 	}
-	// Fail loud : inatteignable en pratique ('type' couvre 100 %).
-	return Window{Source: "unknown", Resolved: false}
+	// 3. Donnée par-vin externe (ex. Vinatis "to_drink_until") : un FAIT sur CE vin
+	// précis → fixe la borne haute réelle, en conservant l'entrée + le profil de la
+	// référence sourcée. Prime sur la table (mais pas sur l'override déclaratif).
+	if b.DrinkUntil != nil && w.Resolved {
+		w.DrinkTo = *b.DrinkUntil
+		if w.DrinkFrom > w.DrinkTo {
+			w.DrinkFrom = w.DrinkTo // fenêtre dégénérée → point unique
+		}
+		w.Source = "external"
+		w.Confidence = "HIGH"
+	}
+	return w // Fail loud : 'unknown' inatteignable en pratique ('type' couvre 100 %).
 }
 
 // ── Étage 2 : courbe non-linéaire ────────────────────────────────────────────

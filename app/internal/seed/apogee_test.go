@@ -28,6 +28,50 @@ func writeApogeeDump(t *testing.T, dir string, table *datasetv1.ApogeeTable) {
 	}
 }
 
+func writeVintagesDump(t *testing.T, dir string, vs []*datasetv1.WineVintage) {
+	t.Helper()
+	f, err := os.Create(filepath.Join(dir, "vintages.pb.gz"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close() //nolint:errcheck
+	gz := gzip.NewWriter(f)
+	for _, v := range vs {
+		if _, err := protodelim.MarshalTo(gz, v); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := gz.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestLoadAgingWindows(t *testing.T) {
+	dir := t.TempDir()
+	to := int32(7)
+	writeVintagesDump(t, dir, []*datasetv1.WineVintage{
+		{WineId: "w1", Vintage: 2023, AgingWindow: &stdv1.AgingWindow{Window: &stdv1.DrinkWindow{DrinkToYear: &to}}},
+		{WineId: "w2", Vintage: 2020}, // sans aging_window → ignoré
+	})
+	m, err := LoadAgingWindows(dir)
+	if err != nil {
+		t.Fatalf("LoadAgingWindows: %v", err)
+	}
+	if len(m) != 1 {
+		t.Fatalf("attendu 1 entrée (w2 sans garde ignoré), obtenu %d", len(m))
+	}
+	if m["w1\x002023"] != 7 {
+		t.Errorf("borne haute attendue 7 (années depuis le millésime), obtenu %d", m["w1\x002023"])
+	}
+}
+
+func TestLoadAgingWindowsAbsent(t *testing.T) {
+	m, err := LoadAgingWindows(t.TempDir())
+	if err != nil || len(m) != 0 {
+		t.Fatalf("fichier absent → map vide sans erreur ; obtenu %v / %v", m, err)
+	}
+}
+
 func TestLoadApogeeRules(t *testing.T) {
 	dir := t.TempDir()
 	from, to := int32(8), int32(20)
